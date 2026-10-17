@@ -1,0 +1,12 @@
+--index-url https://download.pytorch.org/whl/cu128
+--extra-index-url https://pypi.org/simple
+
+torch==2.9.1
+accelerate>=1.0,<2
+huggingface-hub>=0.30,<1
+numpy>=1.26,<3
+pillow>=10,<13
+pytest>=8,<10
+safetensors>=0.4,<1
+transformers>=4.51,<5
+-e .

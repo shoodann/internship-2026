@@ -59,18 +59,18 @@ PowerShell aktivasyonu engellense bile sanal ortamın Python executable'ı doğr
 
 ```powershell
 .\.venv-cuda\Scripts\python.exe -m pip install --upgrade pip
-.\.venv-cuda\Scripts\python.exe -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128
-.\.venv-cuda\Scripts\python.exe -m pip install -e ".[analysis,dev]"
+.\.venv-cuda\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv-cuda\Scripts\python.exe -m pip check
 ```
+
+`requirements.txt`; PyTorch 2.9.1 CUDA 12.8 wheel'ini, Transformers, Accelerate, Hugging Face Hub, NumPy, Safetensors, Pillow, pytest ve projeyi editable modda kurar. Yani ayrıca `pip install -e .` çalıştırmak gerekmez.
 
 Linux karşılığı:
 
 ```bash
 python3.12 -m venv .venv-cuda
 .venv-cuda/bin/python -m pip install --upgrade pip
-.venv-cuda/bin/python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128
-.venv-cuda/bin/python -m pip install -e ".[analysis,dev]"
+.venv-cuda/bin/python -m pip install -r requirements.txt
 .venv-cuda/bin/python -m pip check
 ```
 
@@ -92,6 +92,39 @@ $env:HF_HUB_DISABLE_XET = "1"
 ```
 
 Varsayılan Windows cache konumu `C:\Users\<kullanıcı>\.cache\huggingface\hub` dizinidir. Model ağırlıkları Git deposuna eklenmez.
+
+## Kurulumu uçtan uca doğrulama
+
+Model indirildikten sonra şu tek komutla ortamı doğrula:
+
+```powershell
+.\.venv-cuda\Scripts\python.exe scripts\verify_setup.py
+```
+
+Linux:
+
+```bash
+.venv-cuda/bin/python scripts/verify_setup.py
+```
+
+Script aşağıdakileri birbirinden bağımsız `PASS`, `WARN` veya `FAIL` olarak raporlar:
+
+- Desteklenen Python sürümü ve doğru sanal ortam executable'ı
+- Gerekli Python paketleri ve sürümleri
+- `nvidia-smi`, NVIDIA sürücüsü ve görünen GPU
+- PyTorch CUDA erişimi ve CUDA runtime 12.8+
+- RTX 5090 algılama, toplam VRAM ve BF16 desteği
+- Qwen3-8B'nin yerel Hugging Face cache'inden yüklenmesi
+- GPU üzerinde gerçek bir forward pass
+- Logits, tüm hidden state'ler ve katman bazlı KV-cache erişimi
+
+En az bir `FAIL` varsa script exit code `1` döndürür ve deneylere başlanmamalıdır. Yalnızca hızlı sistem kontrolü istenirse büyük modeli yüklemeden çalıştırılabilir:
+
+```powershell
+.\.venv-cuda\Scripts\python.exe scripts\verify_setup.py --skip-model-test
+```
+
+Başka bir model sınanacaksa `--model HuggingFace/model-id` verilebilir.
 
 ## Proje yapısı
 
