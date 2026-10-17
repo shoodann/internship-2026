@@ -242,12 +242,12 @@ Her deney farklı `--output` klasörüne yazılmalıdır. Model ağırlıkları,
 
 ## Deney sonuçlarını GitHub'a taşıma
 
-Komutlardaki `--output experiments/qwen3-8b/<deney-kimliği>` klasörü yoksa script tarafından otomatik oluşturulur. Qwen3-8B'nin nihai CSV, PNG, HTML, Markdown ve alignment `.pt` artefact'ları bu dalda Git tarafından izlenebilir. `.partial.csv`, çalışma logları ve PID dosyaları ise yarım koşuları repoya taşımamak için ignore edilir.
+Komutlardaki `--output experiments/qwen3-8b/<deney-kimliği>` klasörü yoksa script tarafından otomatik oluşturulur. Hem önceki Qwen3-0.6B deneylerinin hem de yeni Qwen3-8B deneylerinin nihai CSV, PNG, HTML, Markdown ve alignment `.pt` artefact'ları bu dalda Git tarafından izlenebilir. `.partial.csv`, çalışma logları ve PID dosyaları ise yarım koşuları repoya taşımamak için ignore edilir.
 
 Deney tamamlandıktan ve ham cevaplar kontrol edildikten sonra:
 
 ```powershell
-git add experiments/qwen3-8b experiment-log.md presentation-notes.md
+git add experiments/qwen3-0.6b experiments/qwen3-8b experiment-log.md presentation-notes.md
 git status
 git commit -m "Add Qwen3-8B experiment results"
 git push origin cuda-rtx5090
