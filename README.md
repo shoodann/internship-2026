@@ -285,3 +285,29 @@ Qwen3-8B için $4096 \times 4096$ FP32 alignment matrisi yaklaşık 64 MiB'dir v
 - Sunum için seçilmiş bulgular: [`presentation-notes.md`](presentation-notes.md)
 - Ek çalışma notları: [`EXPERIMENTS.md`](EXPERIMENTS.md)
 - İlk 0.6B karşılaştırması: [`experiments/qwen3-0.6b/full-comparison-001-analysis/analysis.md`](experiments/qwen3-0.6b/full-comparison-001-analysis/analysis.md)
+
+Kendime not:
+
+En son burada kalındı:
+
+(base) PS C:\Users\PC_7467\Desktop\LatCom\internship-2026> .\.venv-cuda\Scripts\hf.exe download Qwen/Qwen3-8B --max-workers 1
+Fetching 15 files:   0%|                                                                                    | 0/15 [00:00<?, ?it/s]C:\Users\PC_7467\Desktop\LatCom\internship-2026\.venv-cuda\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Symlink not supported. Copying file from C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B\blobs\6634c8cc3133b3848ec74b9f275acaaa1ea618ab to C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B\snapshots\b968826d9c46dd6066d109eabc6255188de91218\LICENSE
+Fetching 15 files:  13%|██████████▏                                                                 | 2/15 [00:00<00:01,  9.17it/s]Downloading 'model-00001-of-00005.safetensors' to 'C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B\blobs\31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f.incomplete' (resume from 283115520/3996250744)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+model-00001-of-00005.safetensors: 100%|███████████████████████████████████████████████████████| 4.00G/4.00G [07:31<00:00, 8.23MB/s]
+Download complete. Moving file to C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B\blobs\31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f
+Symlink not supported. Moving file from C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B\blobs\31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f to C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B\snapshots\b968826d9c46dd6066d109eabc6255188de91218\model-00001-of-00005.safetensors
+Fetching 15 files:  47%|███████████████████████████████████▍                                        | 7/15 [07:32<08:36, 64.60s/it]Downloading 'model-00002-of-00005.safetensors' to 'C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B\blobs\5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282.incomplete' (resume from 230686720/3993160032)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+model-00002-of-00005.safetensors: 100%|███████████████████████████████████████████████████████| 3.99G/3.99G [07:58<00:00, 7.86MB/s]
+Download complete. Moving file to C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B\blobs\5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282
+Symlink not supported. Moving file from C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B\blobs\5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282 to C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B\snapshots\b968826d9c46dd6066d109eabc6255188de91218\model-00002-of-00005.safetensors
+Fetching 15 files:  53%|████████████████████████████████████████                                   | 8/15 [15:31<13:34, 116.43s/it]Downloading 'model-00003-of-00005.safetensors' to 'C:\Users\PC_7467\.cache\huggingface\hub\models--Qwen--Qwen3-8B\blobs\c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836.incomplete' (resume from 241172480/3959604768)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+
+model-00003-of-00005.safetensors:  77%|██████████████████████████████████████████▏            | 3.04G/3.96G [05:49<01:51, 8.21MB/s]
+
+Tekrardan "(base) PS C:\Users\PC_7467\Desktop\LatCom\internship-2026> .\.venv-cuda\Scripts\hf.exe download Qwen/Qwen3-8B --max-workers 1" komutunun çalıştırılması gerek. Sonra kaldığın yerden devam edebilirsin. 
