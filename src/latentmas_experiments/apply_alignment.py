@@ -68,7 +68,7 @@ def apply_alignment(model_id: str, prompt: str, backend: str, alignment_path: Pa
 
     print(f"[2/6] Loading local model: {model_id}")
     device = select_device(backend)
-    dtype = torch.float16 if backend == "directml" else torch.float32
+    dtype = torch.bfloat16 if backend == "cuda" else torch.float32
     tokenizer = AutoTokenizer.from_pretrained(model_id, local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
@@ -128,10 +128,10 @@ def apply_alignment(model_id: str, prompt: str, backend: str, alignment_path: Pa
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="Qwen/Qwen3-0.6B")
-    parser.add_argument("--backend", choices=("directml", "cpu"), default="directml")
-    parser.add_argument("--alignment", default="experiments/qwen3-0.6b/alignment-001/alignment_matrix.pt")
-    parser.add_argument("--output", default="experiments/qwen3-0.6b/alignment-application-001")
+    parser.add_argument("--model", default="Qwen/Qwen3-8B")
+    parser.add_argument("--backend", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--alignment", default="experiments/qwen3-8b/alignment-001/alignment_matrix.pt")
+    parser.add_argument("--output", default="experiments/qwen3-8b/alignment-application-001")
     parser.add_argument(
         "--prompt",
         default="Find the smallest positive integer n such that n leaves remainder 2 when divided by 5, remainder 3 when divided by 7, and is divisible by 9. Explain your reasoning.",

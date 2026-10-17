@@ -2,7 +2,8 @@
 
 The paper formula estimates beta with a forward pass. The official-repository
 formula omits beta because its runtime normalizes each latent vector separately.
-CPU FP16 mode allows matrices for models that do not fit in DirectML VRAM.
+The CUDA path uses Blackwell-friendly BF16 model weights while solving the
+ridge system in FP32 for numerical stability.
 """
 
 import argparse
@@ -103,7 +104,7 @@ def compute_alignment(
 
     print(f"[1/7] Selecting backend: {backend}")
     device = select_device(backend)
-    dtype_map = {"float16": torch.float16, "float32": torch.float32}
+    dtype_map = {"bfloat16": torch.bfloat16, "float16": torch.float16, "float32": torch.float32}
     dtype = dtype_map[model_dtype]
 
     print(f"[2/7] Loading local model: {model_id}")
@@ -192,14 +193,14 @@ def compute_alignment(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="Qwen/Qwen3-0.6B")
+    parser.add_argument("--model", default="Qwen/Qwen3-8B")
     parser.add_argument("--prompt", default="What is 17 multiplied by 23?")
-    parser.add_argument("--backend", choices=("directml", "cpu"), default="directml")
+    parser.add_argument("--backend", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--formula", choices=("paper", "official"), default="paper")
-    parser.add_argument("--model-dtype", choices=("float16", "float32"), default="float16")
+    parser.add_argument("--model-dtype", choices=("bfloat16", "float16", "float32"), default="bfloat16")
     parser.add_argument("--ridge-lambda", type=float, default=1e-4)
     parser.add_argument("--chunk-size", type=int, default=4096)
-    parser.add_argument("--output", default="experiments/qwen3-0.6b/alignment-001")
+    parser.add_argument("--output", default="experiments/qwen3-8b/alignment-001")
     args = parser.parse_args()
     compute_alignment(
         model_id=args.model,

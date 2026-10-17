@@ -1,4 +1,4 @@
-"""Capture one DirectML forward pass and save hidden-state, KV-cache, and logit measurements as CSV files."""
+"""Capture one CUDA forward pass and save hidden-state, KV-cache, and logit measurements as CSV files."""
 
 import argparse
 from pathlib import Path
@@ -70,14 +70,15 @@ def distribution_rows(input_embeddings: torch.Tensor, output_hidden: torch.Tenso
     return rows
 
 
-def run(model_id: str, prompt: str, output_dir: Path) -> None:
-    print("[1/5] Selecting DirectML backend")
-    device = select_device("directml")
+def run(model_id: str, prompt: str, backend: str, output_dir: Path) -> None:
+    print(f"[1/5] Selecting backend: {backend}")
+    device = select_device(backend)
+    dtype = torch.bfloat16 if backend == "cuda" else torch.float32
     print(f"[2/5] Loading local model: {model_id}")
     tokenizer = AutoTokenizer.from_pretrained(model_id, local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
-        dtype=torch.float16,
+        dtype=dtype,
         low_cpu_mem_usage=True,
         local_files_only=True,
     ).to(device).eval()
@@ -107,7 +108,7 @@ def run(model_id: str, prompt: str, output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     write_csv(output_dir / "metadata.csv", [{
         "model": model_id,
-        "backend": "DirectML",
+        "backend": backend,
         "device": str(device),
         "dtype": str(next(model.parameters()).dtype),
         "prompt": prompt,
@@ -184,11 +185,12 @@ def run(model_id: str, prompt: str, output_dir: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="Qwen/Qwen3-0.6B")
+    parser.add_argument("--model", default="Qwen/Qwen3-8B")
+    parser.add_argument("--backend", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--prompt", default="What is 17 multiplied by 23?")
-    parser.add_argument("--output", default="experiments/qwen3-0.6b/forward-pass-001")
+    parser.add_argument("--output", default="experiments/qwen3-8b/forward-pass-001")
     args = parser.parse_args()
-    run(args.model, args.prompt, Path(args.output))
+    run(args.model, args.prompt, args.backend, Path(args.output))
 
 
 if __name__ == "__main__":

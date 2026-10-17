@@ -25,7 +25,7 @@ latentmas-latent-reasoning = "latentmas_experiments.run_latent_reasoning:main"
 
 [project.optional-dependencies]
 cpu = ["torch>=2.6,<3"]
-directml = ["torch-directml"]
+cuda = ["torch>=2.7,<3"]
 analysis = ["pillow>=10,<13"]
 dev = ["pytest>=8,<10"]
 

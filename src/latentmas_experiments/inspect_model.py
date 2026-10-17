@@ -7,12 +7,10 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 def select_device(backend: str) -> torch.device:
-    if backend == "directml":
-        try:
-            import torch_directml
-        except ImportError as error:
-            raise RuntimeError("Install the DirectML environment first.") from error
-        return torch_directml.device()
+    if backend == "cuda":
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA is unavailable. Install a CUDA-enabled PyTorch build and check the NVIDIA driver.")
+        return torch.device("cuda")
     if backend == "cpu":
         return torch.device("cpu")
     raise ValueError(f"Unsupported backend: {backend}")
@@ -21,7 +19,7 @@ def select_device(backend: str) -> torch.device:
 def inspect_model(model_id: str, prompt: str, backend: str) -> None:
     print(f"[1/4] Selecting backend: {backend}")
     device = select_device(backend)
-    dtype = torch.float16 if backend == "directml" else torch.float32
+    dtype = torch.bfloat16 if backend == "cuda" else torch.float32
 
     print(f"[2/4] Loading model: {model_id}")
     tokenizer = AutoTokenizer.from_pretrained(model_id)
@@ -65,9 +63,9 @@ def inspect_model(model_id: str, prompt: str, backend: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="Qwen/Qwen3-4B")
+    parser.add_argument("--model", default="Qwen/Qwen3-8B")
     parser.add_argument("--prompt", default="What is 17 multiplied by 23?")
-    parser.add_argument("--backend", choices=("directml", "cpu"), default="directml")
+    parser.add_argument("--backend", choices=("cuda", "cpu"), default="cuda")
     args = parser.parse_args()
     inspect_model(args.model, args.prompt, args.backend)
 

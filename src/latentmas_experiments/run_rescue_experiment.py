@@ -1,4 +1,4 @@
-"""Run a preregistered Qwen3-0.6B rescue experiment close to the official LatentMAS flow.
+"""Run a preregistered CUDA experiment close to the official LatentMAS flow.
 
 The experiment compares seeded direct and text controls against a three-expert
 latent KV-cache chain across a fixed step sweep. It records every answer and
@@ -192,7 +192,7 @@ def run(args):
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(
         args.model,
-        dtype=torch.float16,
+        dtype=torch.bfloat16 if args.backend == "cuda" else torch.float32,
         low_cpu_mem_usage=True,
         local_files_only=True,
     ).to(device).eval()
@@ -296,9 +296,9 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="Qwen/Qwen3-0.6B")
-    parser.add_argument("--backend", choices=("directml", "cpu"), default="directml")
-    parser.add_argument("--alignment", type=Path, default=Path("experiments/qwen3-0.6b/alignment-official-001/alignment_matrix.pt"))
+    parser.add_argument("--model", default="Qwen/Qwen3-8B")
+    parser.add_argument("--backend", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--alignment", type=Path, default=Path("experiments/qwen3-8b/alignment-official-001/alignment_matrix.pt"))
     parser.add_argument("--task-ids", nargs="+", default=["discount-001", "rate-001", "fraction-001", "production-001", "probability-001", "algebra-001"])
     parser.add_argument("--step-sweep", type=int, nargs="+", default=[1, 5, 10, 20, 40])
     parser.add_argument("--seeds", type=int, nargs="+", default=[11, 22, 33])
@@ -307,7 +307,7 @@ def main():
     parser.add_argument("--top-p", type=float, default=0.95)
     parser.add_argument("--max-answer-tokens", type=int, default=1024)
     parser.add_argument("--max-text-tokens", type=int, default=1024)
-    parser.add_argument("--output", type=Path, default=Path("experiments/qwen3-0.6b/rescue-001"))
+    parser.add_argument("--output", type=Path, default=Path("experiments/qwen3-8b/rescue-001"))
     run(parser.parse_args())
 
 
