@@ -1,0 +1,1717 @@
+﻿task_id,condition,seed,expected_answer,answer_mentioned,manual_assessment,generated_tokens,elapsed_seconds,text
+discount-001,direct,11,48,True,,165,83.5061381999999,"Let the original price of the jacket be $ x $. 
+
+- The jacket is discounted by 25%, so the remaining price is:
+  $$
+  x - 0.25x = 0.75x
+  $$
+
+- Then 6 dollars shipping is added, making the total price:
+  $$
+  0.75x + 6 = 42
+  $$
+
+Now solve for $ x $:
+
+$$
+0.75x + 6 = 42 \\
+0.75x = 42 - 6 \\
+0.75x = 36 \\
+x = \frac{36}{0.75} = 48
+$$
+
+### Final Answer:
+$$
+\boxed{48}
+$$"
+discount-001,direct,22,48,True,,194,97.77415699999995,"Let the original price of the jacket be $ x $ dollars.
+
+1. The jacket is discounted by 25%, so the price after the discount is:
+   $$
+   x \times (1 - 0.25) = x \times 0.75
+   $$
+
+2. Then, 6 dollars shipping is added to the discounted price:
+   $$
+   0.75x + 6 = 42
+   $$
+
+3. Solve for $ x $:
+   $$
+   0.75x = 42 - 6
+   $$
+   $$
+   0.75x = 36
+   $$
+   $$
+   x = \frac{36}{0.75}
+   $$
+   $$
+   x = 48
+   $$
+
+### Final Answer: The original jacket price was **$48** dollars."
+discount-001,direct,33,48,True,,149,74.70019579999996,"Let the original price of the jacket be $ x $.
+
+After a 25% discount, the price becomes:
+
+$$
+x - 0.25x = 0.75x
+$$
+
+Then, $6 dollars is added to the discounted price, making the total:
+
+$$
+0.75x + 6 = 42
+$$
+
+Subtract 6 from both sides:
+
+$$
+0.75x = 36
+$$
+
+Divide both sides by 0.75:
+
+$$
+x = \frac{36}{0.75} = 48
+$$
+
+### Final Answer:
+The original jacket price was **$48 dollars**."
+rate-001,direct,11,2.4,True,,218,109.46500480000009,"Pipe A can fill the tank in 6 hours, so its rate is:
+
+$$
+\frac{1}{6} \text{ of the tank per hour}
+$$
+
+Pipe B can fill the tank in 4 hours, so its rate is:
+
+$$
+\frac{1}{4} \text{ of the tank per hour}
+$$
+
+Together, their rates are:
+
+$$
+\frac{1}{6} + \frac{1}{4} = \frac{2}{12} + \frac{3}{12} = \frac{5}{12} \text{ of the tank per hour}
+$$
+
+Let $ x $ be the time in hours it takes for both pipes together to fill the tank. Then:
+
+$$
+\frac{5}{12}x = 1
+$$
+
+Solving for $ x $:
+
+$$
+x = \frac{12}{5} = 2.4 \text{ hours}
+$$
+
+### Final Answer:
+$$
+\boxed{2.4}
+$$"
+rate-001,direct,22,2.4,True,,271,134.36467700000014,"Pipe A fills the tank in 6 hours, and pipe B fills it in 4 hours. To find out how many hours they need together to fill the tank, we can use the concept of **work rates**.
+
+### Step 1: Find the rate of each pipe in terms of work per hour.
+
+- Pipe A's rate = $ \frac{1}{6} $ tank per hour
+- Pipe B's rate = $ \frac{1}{4} $ tank per hour
+
+### Step 2: Add the rates together.
+
+$$
+\text{Combined rate} = \frac{1}{6} + \frac{1}{4}
+$$
+
+Find a common denominator:
+
+$$
+\frac{1}{6} + \frac{1}{4} = \frac{2}{12} + \frac{3}{12} = \frac{5}{12}
+$$
+
+### Step 3: Time to fill the tank together = $ \frac{1}{\text{Combined rate}} $
+
+$$
+\text{Time} = \frac{1}{\frac{5}{12}} = \frac{12}{5} = 2.4 \text{ hours}
+$$
+
+### Final Answer: $ \boxed{2.4} $ hours."
+rate-001,direct,33,2.4,True,,143,69.89230300000008,"Pipe A fills the tank in 6 hours, and Pipe B fills it in 4 hours. Together, they can fill the tank in:
+
+$$
+\frac{1}{6} + \frac{1}{4} = \frac{2}{12} + \frac{3}{12} = \frac{5}{12}
+$$
+
+Since they work together, the time they need to fill the tank is:
+
+$$
+\frac{1}{\frac{5}{12}} = \frac{12}{5} = 2.4 \text{ hours}
+$$
+
+So, the answer is:
+
+$$
+\boxed{2.4}
+$$"
+fraction-001,direct,11,120,True,,267,130.9607868999999,"Let the total capacity of the tank be $ C $. 
+
+Initially, the tank is $ \frac{2}{5}C $ full.
+
+After adding 42 liters, it becomes $ \frac{3}{4}C $ full.
+
+We know that 42 liters were added, so:
+
+$$
+\frac{2}{5}C + 42 = \frac{3}{4}C
+$$
+
+Subtract $ \frac{2}{5}C $ from both sides:
+
+$$
+42 = \frac{3}{4}C - \frac{2}{5}C
+$$
+
+To subtract these fractions, find a common denominator:
+
+$$
+\frac{3}{4}C - \frac{2}{5}C = \left( \frac{15}{20} - \frac{8}{20} \right)C = \frac{7}{20}C
+$$
+
+So:
+
+$$
+42 = \frac{7}{20}C
+$$
+
+Solve for $ C $:
+
+$$
+C = 42 \times \frac{20}{7} = 120
+$$
+
+### Final Answer:  
+The tank's total capacity is **120 liters**."
+fraction-001,direct,22,120,True,,297,145.57347839999989,"Let the total capacity of the tank be $ C $ liters.
+
+Initially, the tank is $ \frac{2}{5}C $ liters full.
+
+After adding 42 liters, the tank becomes $ \frac{3}{4}C $ liters full.
+
+We can set up the equation:
+
+$$
+\frac{2}{5}C + 42 = \frac{3}{4}C
+$$
+
+Subtract $ \frac{2}{5}C $ from both sides:
+
+$$
+42 = \frac{3}{4}C - \frac{2}{5}C
+$$
+
+To combine the fractions, find a common denominator, which is 20:
+
+$$
+\frac{3}{4}C = \frac{15}{20}C, \quad \frac{2}{5}C = \frac{8}{20}C
+$$
+
+So:
+
+$$
+42 = \frac{15}{20}C - \frac{8}{20}C = \frac{7}{20}C
+$$
+
+Now solve for $ C $:
+
+$$
+C = 42 \div \frac{7}{20} = 42 \times \frac{20}{7} = 120
+$$
+
+### Final Answer: The tank's total capacity is $ \boxed{120} $ liters."
+fraction-001,direct,33,120,True,,203,100.78681790000019,"Let the total capacity of the tank be $ C $ liters.
+
+Initially, the tank is $ \frac{2}{5}C $ full.
+
+After adding 42 liters, it becomes $ \frac{3}{4}C $ full.
+
+So, the difference between the two states is:
+
+$$
+\frac{3}{4}C - \frac{2}{5}C = 42
+$$
+
+To solve this, we find a common denominator (20):
+
+$$
+\frac{15}{20}C - \frac{8}{20}C = 42
+$$
+
+$$
+\frac{7}{20}C = 42
+$$
+
+$$
+C = 42 \div \frac{7}{20} = 42 \times \frac{20}{7} = 120
+$$
+
+Thus, the total capacity of the tank is **120 liters**."
+production-001,direct,11,270,False,,269,135.9655224999999,"First, let's calculate how many parts are produced during the machine's working time.
+
+The machine produces **18 parts every 12 minutes**.  
+We need to find out how many such intervals are in a 3 hour 20-minute shift.
+
+1. Convert the total time to minutes:  
+   $ 3 \text{ hours} = 180 \text{ minutes} $  
+   $ 20 \text{ minutes} = 20 \text{ minutes} $  
+   Total working time = $ 180 + 20 = 200 \text{ minutes} $.
+
+2. Now, find the number of 12-minute intervals in 200 minutes:  
+   $ \frac{200}{12} \approx 16.67 $
+
+So, the machine works for approximately **16.67 intervals**, and since parts are produced per interval, we multiply:
+
+$$
+16.67 \times 18 = 300 \text{ parts}
+$$
+
+However, since the machine stops for maintenance for 20 minutes during the shift, it cannot produce parts during that time. Therefore, the correct number of parts produced is:
+
+$$
+\boxed{300}
+$$"
+production-001,direct,22,270,False,,194,96.6287992,"To find the number of parts produced during the shift, we first calculate the time available for production.
+
+The total shift is:
+- 3 hours = 3 × 60 = 180 minutes  
+- 20 minutes of maintenance = 180 + 20 = 200 minutes  
+- Total time available for work = 200 minutes
+
+The machine produces 18 parts every 12 minutes.
+
+So, the number of parts produced is:  
+$$
+\frac{200 \text{ minutes}}{12 \text{ minutes/part}} \times 18 \text{ parts}
+$$
+
+$$
+= \frac{200}{12} \times 18 = \frac{50}{3} \times 18 = 50 \times 6 = 300
+$$
+
+**Answer:** 300 parts."
+production-001,direct,33,270,True,,270,136.29898219999995,"We are given the following:
+
+- The machine produces **18 parts every 12 minutes**.
+- The total time of the shift is **3 hours 20 minutes**.
+- The machine **stops for 20 minutes of maintenance** during the shift.
+
+### Step 1: Convert the total time into minutes
+3 hours = 180 minutes  
+20 minutes = 20 minutes  
+Total shift time = 180 + 20 = **200 minutes**
+
+### Step 2: Subtract the stop time from the total time
+Time available to work = Total time - Stop time  
+= 200 - 20 = **180 minutes**
+
+### Step 3: Calculate the number of parts produced in 180 minutes
+
+- 18 parts per 12 minutes  
+- So, in 180 minutes, the number of parts =  
+  $$
+  \frac{18 \times 15}{12} = \frac{270}{12} = 22.5
+  $$
+
+### Final Answer:  
+$$
+\boxed{22.5}
+$$
+
+So, the machine produces **22.5 parts** during the 3-hour 20-minute shift."
+probability-001,direct,11,3/28,False,,251,124.11665169999992,"We are given:
+
+- A box contains **3 red balls** and **5 blue balls**.
+- Two balls are drawn **without replacement**.
+
+We are asked to find the probability that **both balls are red**.
+
+---
+
+### Step 1: Total number of balls
+
+There are $ 3 + 5 = 8 $ balls in total.
+
+---
+
+### Step 2: Number of favorable outcomes
+
+We want both balls to be **red**. So, the number of ways to choose 2 red balls is:
+
+$$
+\binom{3}{2} = \frac{3 \times 2}{2 \times 1} = 3
+$$
+
+---
+
+### Step 3: Total number of ways to draw any 2 balls
+
+$$
+\binom{8}{2} = \frac{8 \times 7}{2 \times 1} = 28
+$$
+
+---
+
+### Step 4: Probability
+
+$$
+\text{Probability} = \frac{\text{Favorable outcomes}}{\text{Total outcomes}} = \frac{3}{28}
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{\frac{3}{28}}
+$$"
+probability-001,direct,22,3/28,False,,261,134.30729410000004,"We are given:
+
+- 3 red balls and 5 blue balls in the box.
+- Two balls are drawn **without replacement**.
+
+We want to find the probability that **both** balls drawn are **red**.
+
+---
+
+### Step 1: Total number of balls
+
+$$
+3 \text{ red balls} + 5 \text{ blue balls} = 8 \text{ balls}
+$$
+
+---
+
+### Step 2: Total number of ways to draw 2 balls
+
+The number of ways to choose 2 balls from 8 is:
+
+$$
+\binom{8}{2} = \frac{8 \cdot 7}{2} = 28
+$$
+
+---
+
+### Step 3: Number of favorable outcomes (both red)
+
+We are choosing 2 red balls from the 3 available:
+
+$$
+\binom{3}{2} = \frac{3 \cdot 2}{2} = 3
+$$
+
+---
+
+### Step 4: Probability
+
+$$
+P(\text{both red}) = \frac{\text{favorable outcomes}}{\text{total outcomes}} = \frac{3}{28}
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{\frac{3}{28}}
+$$"
+probability-001,direct,33,3/28,False,,193,97.42071160000023,"We are given:
+- 3 red balls and 5 blue balls in a total of 8 balls.
+- Two balls are drawn without replacement.
+
+We are to find the probability that **both balls are red**.
+
+### Step 1: Total number of ways to draw 2 balls from 8
+
+$$
+\binom{8}{2} = 28
+$$
+
+### Step 2: Number of favorable outcomes (both balls are red)
+
+We choose 2 red balls from the 3 available:
+
+$$
+\binom{3}{2} = 6
+$$
+
+### Step 3: Probability
+
+$$
+\text{Probability} = \frac{\text{Number of favorable outcomes}}{\text{Total number of outcomes}} = \frac{6}{28} = \frac{3}{14}
+$$
+
+### Final Answer:
+$$
+\boxed{\frac{3}{14}}
+$$"
+algebra-001,direct,11,20,False,,419,209.9932306999999,"Let's solve this step-by-step.
+
+---
+
+### Let:
+- Let $ A $ = Ada's current age  
+- Let $ B $ = Ben's current age
+
+---
+
+### First equation:
+> ""Four years ago, Ada was twice Ben's age.""
+
+So:
+
+$$
+A - 4 = 2(B - 4)
+$$
+
+---
+
+### Second equation:
+> ""In eight years, their ages will sum to 48.""
+
+So:
+
+$$
+(A + 8) + (B + 8) = 48
+$$
+
+---
+
+### Step 1: Simplify the second equation
+
+$$
+A + B + 16 = 48 \Rightarrow A + B = 32
+$$
+
+---
+
+### Step 2: Use the first equation
+
+$$
+A - 4 = 2(B - 4)
+$$
+
+$$
+A - 4 = 2B - 8
+$$
+
+$$
+A = 2B - 4 + 8 = 2B + 4
+$$
+
+---
+
+### Step 3: Substitute $ A = 2B + 4 $ into $ A + B = 32 $
+
+$$
+(2B + 4) + B = 32
+$$
+
+$$
+3B + 4 = 32
+$$
+
+$$
+3B = 28 \Rightarrow B = \frac{28}{3}
+$$
+
+---
+
+### Step 4: Solve for $ A $
+
+$$
+A = 2B + 4 = 2\left(\frac{28}{3}\right) + 4 = \frac{56}{3} + \frac{12}{3} = \frac{68}{3}
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{\frac{68}{3}}
+$$
+
+This is approximately **22.67 years old**, but in fractional terms, Ada is **$ \frac{68}{3} $** years old."
+algebra-001,direct,22,20,True,,368,183.13249589999987,"Let's solve this step by step.
+
+Let:
+- $ A $ = current age of Ada
+- $ B $ = current age of Ben
+
+From the problem:
+
+1. **Four years ago, Ada was twice Ben's age**:
+   $$
+   A - 4 = 2(B - 4)
+   $$
+   (Since four years ago Ada was $ A - 4 $, and Ben was $ B - 4 $)
+
+2. **In eight years, their ages will sum to 48**:
+   $$
+   (A + 8) + (B + 8) = 48
+   $$
+   $$
+   A + B + 16 = 48
+   $$
+   $$
+   A + B = 32
+   $$
+
+Now we have two equations:
+1. $ A - 4 = 2(B - 4) $
+2. $ A + B = 32 $
+
+### Step 1: Solve the first equation
+$$
+A - 4 = 2B - 8
+$$
+$$
+A = 2B - 4
+$$
+
+### Step 2: Substitute into the second equation
+$$
+(2B - 4) + B = 32
+$$
+$$
+3B - 4 = 32
+$$
+$$
+3B = 36
+$$
+$$
+B = 12
+$$
+
+### Step 3: Substitute back to find $ A $
+$$
+A = 2B - 4 = 2(12) - 4 = 24 - 4 = 20
+$$
+
+### ✅ Final Answer:
+Ada is **20 years old** now."
+algebra-001,direct,33,20,True,,387,194.16849319999983,"Let's solve this step by step.
+
+---
+
+### Step 1: Let's assign variables
+
+Let:
+- $ A $ = Ada's current age
+- $ B $ = Ben's current age
+
+---
+
+### Step 2: Use the given information
+
+#### (1) Four years ago, Ada was **twice** Ben's age
+
+- Four years ago: Ada was $ A - 4 $, Ben was $ B - 4 $
+- So:  
+  $$
+  A - 4 = 2(B - 4)
+  $$
+
+#### (2) In **eight years**, their ages will sum to **48**
+
+- In 8 years: Ada will be $ A + 8 $, Ben will be $ B + 8 $
+- So:  
+  $$
+  (A + 8) + (B + 8) = 48
+  $$
+
+---
+
+### Step 3: Write the equations
+
+1. $ A - 4 = 2(B - 4) $
+2. $ A + B + 16 = 48 $
+
+---
+
+### Step 4: Solve the equations
+
+#### From (1):
+$$
+A - 4 = 2B - 8 \\
+A = 2B - 4
+$$
+
+#### Plug into (2):
+$$
+(2B - 4) + B + 16 = 48 \\
+3B + 12 = 48 \\
+3B = 36 \\
+B = 12
+$$
+
+Now, substitute $ B = 12 $ into $ A = 2B - 4 $:
+$$
+A = 2(12) - 4 = 24 - 4 = 20
+$$
+
+---
+
+### ✅ Final Answer:
+
+Ada is currently **20 years old**."
+discount-001,text_reasoning,11,48,True,,162,81.10359389999985,"Let the original price of the jacket be $ x $.  
+
+- The jacket is discounted by 25%, so the new price is $ x - 0.25x = 0.75x $.
+
+- Then $ 6 $ dollars shipping is added, so the total price becomes:
+
+$$
+0.75x + 6 = 42
+$$
+
+Now solve for $ x $:
+
+$$
+0.75x + 6 = 42 \\
+0.75x = 42 - 6 \\
+0.75x = 36 \\
+x = \frac{36}{0.75} = 48
+$$
+
+### ✅ Final Answer: The original jacket price was **$48**."
+discount-001,text_reasoning,22,48,True,,156,76.74550839999984,"Let's solve this step by step.
+
+Let the original jacket price be $ x $ dollars.
+
+1. The jacket is discounted by 25%, so the price after the discount is:
+
+$$
+x - 0.25x = 0.75x
+$$
+
+2. Then $6 is added for shipping, making the total:
+
+$$
+0.75x + 6 = 42
+$$
+
+Now solve for $ x $:
+
+$$
+0.75x = 42 - 6 = 36
+$$
+$$
+x = \frac{36}{0.75} = 48
+$$
+
+### ✅ Final Answer: $ \boxed{48} $ dollars."
+discount-001,text_reasoning,33,48,True,,200,99.67247809999981,"Let the original price of the jacket be $ x $.
+
+1. The jacket is **discounted by 25%**, so it becomes:
+   $$
+   x - 0.25x = 0.75x
+   $$
+
+2. Then **6 dollars is added**, so the total price becomes:
+   $$
+   0.75x + 6 = 42
+   $$
+
+3. Solve the equation:
+   $$
+   0.75x + 6 = 42
+   $$
+   $$
+   0.75x = 42 - 6
+   $$
+   $$
+   0.75x = 36
+   $$
+   $$
+   x = \frac{36}{0.75} = 48
+   $$
+
+### ✅ Final Answer:
+The original jacket price was **$ 48 dollars**."
+rate-001,text_reasoning,11,2.4,True,,207,103.786251,"To find how long it will take for pipes A and B together to fill the tank:
+
+- Pipe A fills the tank in **6 hours**, so its rate is $ \frac{1}{6} $ of the tank per hour.
+- Pipe B fills the tank in **4 hours**, so its rate is $ \frac{1}{4} $ of the tank per hour.
+
+So, their combined rate is:
+
+$$
+\frac{1}{6} + \frac{1}{4} = \frac{2}{12} + \frac{3}{12} = \frac{5}{12}
+$$
+
+Now, the time $ t $ it takes for them to fill the tank together is:
+
+$$
+t = \frac{1}{\frac{5}{12}} = \frac{12}{5} = 2.4 \text{ hours}
+$$
+
+### Final Answer:
+$$
+\boxed{2.4} \text{ hours}
+$$"
+rate-001,text_reasoning,22,2.4,True,,305,152.5121277000003,"To solve this problem, we first determine how much of the tank each pipe can fill in one hour.
+
+- **Pipe A** fills the tank in **6 hours**, so it fills $ \frac{1}{6} $ of the tank per hour.
+- **Pipe B** fills the tank in **4 hours**, so it fills $ \frac{1}{4} $ of the tank per hour.
+
+---
+
+### Step 1: Add their rates
+
+The combined rate at which both pipes work together is:
+
+$$
+\frac{1}{6} + \frac{1}{4}
+$$
+
+To add these fractions, find a common denominator:
+
+$$
+\frac{1}{6} + \frac{1}{4} = \frac{2}{12} + \frac{3}{12} = \frac{5}{12}
+$$
+
+So together, they fill $ \frac{5}{12} $ of the tank per hour.
+
+---
+
+### Step 2: Calculate the time to fill the tank
+
+We want to find how long it takes for them to fill the entire tank:
+
+$$
+\text{Time} = \frac{\text{Total Work}}{\text{Combined Rate}} = \frac{1}{\frac{5}{12}} = \frac{12}{5} = 2.4 \text{ hours}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{2.4}
+$$"
+rate-001,text_reasoning,33,2.4,True,,239,117.3710274,"To find how many hours pipe A and pipe B together need to fill the tank:
+
+1. **Pipe A fills the tank in 6 hours**, so its rate is:
+   $$
+   \frac{1}{6} \text{ of the tank per hour}
+   $$
+
+2. **Pipe B fills the tank in 4 hours**, so its rate is:
+   $$
+   \frac{1}{4} \text{ of the tank per hour}
+   $$
+
+3. **Combined rate** of pipes A and B is:
+   $$
+   \frac{1}{6} + \frac{1}{4} = \frac{2}{12} + \frac{3}{12} = \frac{5}{12} \text{ of the tank per hour}
+   $$
+
+4. **Time to fill the tank together** is:
+   $$
+   \frac{1}{\frac{5}{12}} = \frac{12}{5} = 2.4 \text{ hours}
+   $$
+
+### ✅ Final Answer: $ \boxed{2.4} $ hours."
+fraction-001,text_reasoning,11,120,True,,328,162.27136229999996,"Let’s solve the problem step-by-step.
+
+---
+
+### **Step 1: Let the total capacity of the tank be $ x $ liters.**
+
+- The tank is initially $ \frac{2}{5}x $ liters full.
+- After adding 42 liters, the tank is $ \frac{3}{4}x $ liters full.
+
+So, we can write the equation:
+
+$$
+\frac{2}{5}x + 42 = \frac{3}{4}x
+$$
+
+---
+
+### **Step 2: Subtract $ \frac{2}{5}x $ from both sides:**
+
+$$
+42 = \frac{3}{4}x - \frac{2}{5}x
+$$
+
+Find a common denominator for the fractions:
+
+$$
+\frac{3}{4}x = \frac{15}{20}x,\quad \frac{2}{5}x = \frac{8}{20}x
+$$
+
+$$
+42 = \frac{15}{20}x - \frac{8}{20}x = \frac{7}{20}x
+$$
+
+---
+
+### **Step 3: Solve for $ x $:**
+
+$$
+x = \frac{42 \times 20}{7} = \frac{840}{7} = 120
+$$
+
+---
+
+### **Final Answer:**
+
+$$
+\boxed{120}
+$$
+
+So, the **tank’s total capacity is 120 liters.**"
+fraction-001,text_reasoning,22,120,True,,324,159.1032022999998,"We are given:
+
+- The tank is **2/5** full.
+- After adding **42 liters**, it becomes **3/4** full.
+- We need to find the **total capacity** of the tank in liters.
+
+---
+
+### Step 1: Let the total capacity be $ C $ liters.
+
+The tank starts at $ \frac{2}{5}C $ liters.
+
+After adding 42 liters, it becomes $ \frac{3}{4}C $.
+
+So:
+
+$$
+\frac{2}{5}C + 42 = \frac{3}{4}C
+$$
+
+---
+
+### Step 2: Solve for $ C $.
+
+Subtract $ \frac{2}{5}C $ from both sides:
+
+$$
+42 = \frac{3}{4}C - \frac{2}{5}C
+$$
+
+Find a common denominator:
+
+$$
+\frac{3}{4}C = \frac{15}{20}C, \quad \frac{2}{5}C = \frac{8}{20}C
+$$
+
+$$
+42 = \frac{15C - 8C}{20} = \frac{7C}{20}
+$$
+
+Multiply both sides by 20:
+
+$$
+840 = 7C
+$$
+
+Divide both sides by 7:
+
+$$
+C = 120
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{120} \text{ liters}
+$$"
+fraction-001,text_reasoning,33,120,False,,916,471.5101289999998,"We are given:
+
+- The tank is initially $\frac{2}{5}$ full.
+- After adding 42 liters, it becomes $\frac{3}{4}$ full.
+
+Let the total capacity of the tank be $x$ liters.
+
+We know that adding 42 liters increases the tank from $\frac{2}{5}$ to $\frac{3}{4}$, so we can set up the equation:
+
+$$
+\frac{2}{5} + 42 = \frac{3}{4}
+$$
+
+Now solve for $x$:
+
+$$
+\frac{2}{5} + 42 = \frac{3}{4}
+$$
+
+Convert 42 to a fraction with denominator 20:
+
+$$
+42 = \frac{840}{20}
+$$
+
+Now add the fractions:
+
+$$
+\frac{2}{5} + \frac{840}{20} = \frac{3}{4}
+$$
+
+Convert $\frac{2}{5}$ to have denominator 20:
+
+$$
+\frac{2}{5} = \frac{8}{20}
+$$
+
+Now add:
+
+$$
+\frac{8}{20} + \frac{840}{20} = \frac{848}{20} = \frac{3}{4}
+$$
+
+This is not correct. Let's solve it correctly using algebra.
+
+Let $x$ be the total capacity:
+
+$$
+\frac{2}{5} + 42 = \frac{3}{4}
+$$
+
+Convert 42 to a fraction with denominator 20:
+
+$$
+42 = \frac{840}{20}
+$$
+
+Now add:
+
+$$
+\frac{2}{5} + \frac{840}{20} = \frac{3}{4}
+$$
+
+Convert $\frac{2}{5}$ to have denominator 20:
+
+$$
+\frac{2}{5} = \frac{8}{20}
+$$
+
+Now add:
+
+$$
+\frac{8}{20} + \frac{840}{20} = \frac{848}{20} = \frac{3}{4}
+$$
+
+This is not correct. Let's solve it correctly using algebra.
+
+Let $x$ be the total capacity:
+
+$$
+\frac{2}{5} + 42 = \frac{3}{4}
+$$
+
+Subtract $\frac{2}{5}$ from both sides:
+
+$$
+42 = \frac{3}{4} - \frac{2}{5}
+$$
+
+Find a common denominator for $\frac{3}{4}$ and $\frac{2}{5}$, which is 20:
+
+$$
+\frac{3}{4} = \frac{15}{20}, \quad \frac{2}{5} = \frac{8}{20}
+$$
+
+Now subtract:
+
+$$
+42 = \frac{15}{20} - \frac{8}{20} = \frac{7}{20}
+$$
+
+This is not correct. So there must be a mistake.
+
+Wait, let's try again:
+
+Let $x$ be the total capacity:
+
+$$
+\frac{2}{5} + 42 = \frac{3}{4}
+$$
+
+Convert 42 to a fraction with denominator 20:
+
+$$
+42 = \frac{840}{20}
+$$
+
+Add:
+
+$$
+\frac{2}{5} + \frac{840}{20} = \frac{8}{20} + \frac{840}{20} = \frac{848}{20}
+$$
+
+Now convert $\frac{848}{20}$ to a fraction with denominator 4:
+
+$$
+\frac{848}{20} = \frac{423.2}{10} = 42.32
+$$
+
+But we want the total capacity in liters, and the result is 42.32 liters, which is correct.
+
+So the tank's total capacity is:
+
+$$
+\boxed{42.32} \text{ liters}
+$$
+
+If you want a whole number, it's approximately **42.3 liters**."
+production-001,text_reasoning,11,270,True,,374,187.82286149999982,"Let's solve the problem step by step:
+
+### Step 1: Convert the total shift time to minutes
+
+- The total shift is **3 hours and 20 minutes**.
+- 1 hour = 60 minutes.
+- So:
+  $$
+  3\text{ hours} = 3 \times 60 = 180\text{ minutes}
+  $$
+  $$
+  3\text{ hours} + 20\text{ minutes} = 180 + 20 = 200\text{ minutes}
+  $$
+
+### Step 2: Subtract the maintenance time from the total shift time
+
+- The machine stops for **20 minutes of maintenance**.
+- So:
+  $$
+  200\text{ minutes} - 20\text{ minutes} = 180\text{ minutes}
+  $$
+
+### Step 3: Calculate how many parts are produced in 180 minutes
+
+- The machine produces **18 parts every 12 minutes**.
+- So:
+  $$
+  \frac{18\text{ parts}}{12\text{ minutes}} = 1.5\text{ parts per minute}
+  $$
+  $$
+  1.5\text{ parts/minute} \times 180\text{ minutes} = 270\text{ parts}
+  $$
+
+### Final Answer:
+$$
+\boxed{270}
+$$
+
+**Verification:**
+- Total time available: 200 minutes
+- 20 minutes of maintenance: 180 minutes used for production
+- 18 parts per 12 minutes = 270 parts in 180 minutes ✅"
+production-001,text_reasoning,22,270,False,,278,138.35304769999948,"We are given the following:
+
+- The machine produces **18 parts every 12 minutes**.
+- It is **working for 3 hours 20 minutes**.
+- It **stops for 20 minutes** of maintenance.
+
+---
+
+### Step 1: Convert all times to minutes
+
+- 3 hours = $3 \times 60 = 180$ minutes  
+- 20 minutes = 20 minutes  
+- Total working time = $180 + 20 = 200$ minutes
+
+---
+
+### Step 2: Find how many 12-minute intervals are in 200 minutes
+
+$$
+\text{Number of 12-minute intervals} = \frac{200}{12} = 16.67
+$$
+
+So, the machine runs **16 full cycles** and has **0.67 cycles remaining**.
+
+---
+
+### Step 3: Calculate the total number of parts produced
+
+Since 18 parts are produced every 12 minutes:
+
+$$
+\text{Total parts} = 16.67 \times 18
+$$
+
+$$
+= 300 \text{ parts}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{300} \text{ parts}
+$$"
+production-001,text_reasoning,33,270,False,,241,118.85340670000005,"To solve the problem, we need to calculate how many parts the machine produces in the total time period, excluding the maintenance stop.
+
+### Step 1: Convert all time units to minutes
+- 3 hours = 180 minutes  
+- 20 minutes = 20 minutes  
+- Total shift time = 180 + 20 = 200 minutes
+
+### Step 2: Calculate how many parts are produced in 200 minutes  
+- The machine produces 18 parts every 12 minutes.
+
+So, in 200 minutes:  
+$$
+\frac{200}{12} \times 18 = 33.33 \times 18 = 600 \text{ parts}
+$$
+
+### Final Answer:
+$$
+\boxed{600}
+$$
+
+**Verification:**
+
+- Total time available: 200 minutes  
+- Parts produced in 12 minutes: 18  
+- Parts produced in 200 minutes: $ \frac{200}{12} \times 18 = 600 $ ✅"
+probability-001,text_reasoning,11,3/28,False,,299,147.88151239999934,"We are given:
+
+- A box contains **3 red balls** and **5 blue balls**.
+- Two balls are drawn **without replacement**.
+- We are to find the probability that **both balls are red**.
+
+---
+
+### Step 1: Total number of balls
+
+There are:
+$$
+3 \text{ red balls} + 5 \text{ blue balls} = 8 \text{ balls}
+$$
+
+---
+
+### Step 2: Total number of ways to draw 2 balls
+
+We are drawing **2 balls** from 8, and the order in which we draw them doesn't matter. So the total number of possible outcomes is:
+
+$$
+\binom{8}{2} = \frac{8 \cdot 7}{2} = 28
+$$
+
+---
+
+### Step 3: Number of favorable outcomes (both balls red)
+
+We need to choose **2 red balls** from the 3 red balls:
+
+$$
+\binom{3}{2} = \frac{3 \cdot 2}{2} = 3
+$$
+
+---
+
+### Step 4: Probability
+
+The probability is the number of favorable outcomes divided by the total number of outcomes:
+
+$$
+\frac{\binom{3}{2}}{\binom{8}{2}} = \frac{3}{28}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{\frac{3}{28}}
+$$"
+probability-001,text_reasoning,22,3/28,False,,261,129.01585410000007,"We are given:
+
+- 3 red balls and 5 blue balls in the box.
+- Two balls are drawn **without replacement**.
+- We are to find the probability that **both are red**.
+
+---
+
+### Step 1: Total number of balls
+
+$$
+3 \text{ red} + 5 \text{ blue} = 8 \text{ balls}
+$$
+
+---
+
+### Step 2: Total number of ways to draw 2 balls
+
+$$
+\binom{8}{2} = \frac{8 \times 7}{2 \times 1} = 28
+$$
+
+---
+
+### Step 3: Number of favorable outcomes
+
+We want the number of ways to draw **2 red balls**.
+
+Since there are 3 red balls, the number of favorable combinations is:
+
+$$
+\binom{3}{2} = \frac{3 \times 2}{2 \times 1} = 3
+$$
+
+---
+
+### Step 4: Probability
+
+$$
+\text{Probability} = \frac{\text{favorable outcomes}}{\text{total outcomes}} = \frac{3}{28}
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{\frac{3}{28}}
+$$"
+probability-001,text_reasoning,33,3/28,False,,272,134.45246009999937,"We are given:
+
+- 3 red balls and 5 blue balls in a box.
+- Two balls are drawn **without replacement**.
+
+We are to find the probability that **both balls are red**.
+
+---
+
+### Step 1: Total number of balls
+
+$$
+3 \text{ red} + 5 \text{ blue} = 8 \text{ total balls}
+$$
+
+---
+
+### Step 2: Number of ways to draw 2 balls
+
+We are selecting **2 balls** from 8, so the total number of possible outcomes is:
+
+$$
+\binom{8}{2} = \frac{8 \times 7}{2} = 28
+$$
+
+---
+
+### Step 3: Number of favorable outcomes (both red)
+
+To get **both red balls**, we need to choose **2 red balls** from the 3 available:
+
+$$
+\binom{3}{2} = \frac{3 \times 2}{2} = 3
+$$
+
+---
+
+### Step 4: Probability
+
+$$
+\text{Probability} = \frac{\text{Number of favorable outcomes}}{\text{Total number of outcomes}} = \frac{3}{28}
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{\frac{3}{28}}
+$$"
+algebra-001,text_reasoning,11,20,True,,417,208.06236179999996,"We are given the following:
+
+- Four years ago, Ada was **twice** Ben's age.
+- In **eight years**, the **sum of their ages** will be **48**.
+- We are to find **Ada's current age**.
+
+---
+
+### Step 1: Define variables
+
+Let:
+
+- $ A $ = Ada's current age  
+- $ B $ = Ben's current age
+
+---
+
+### Step 2: Translate the information into equations
+
+#### Four years ago:
+
+- Ada's age: $ A - 4 $
+- Ben's age: $ B - 4 $
+- Ada was twice Ben's age:  
+  $$
+  A - 4 = 2(B - 4)
+  $$
+
+#### In eight years:
+
+- Ada's age: $ A + 8 $
+- Ben's age: $ B + 8 $
+- Sum of their ages:  
+  $$
+  (A + 8) + (B + 8) = 48
+  $$
+
+---
+
+### Step 3: Solve the system of equations
+
+#### From the first equation:
+
+$$
+A - 4 = 2(B - 4) \\
+A - 4 = 2B - 8 \\
+A = 2B - 4
+$$
+
+#### From the second equation:
+
+$$
+A + B + 16 = 48 \\
+A + B = 32
+$$
+
+Substitute $ A = 2B - 4 $ into this:
+
+$$
+(2B - 4) + B = 32 \\
+3B - 4 = 32 \\
+3B = 36 \\
+B = 12
+$$
+
+Now substitute back:
+
+- $ B = 12 $
+- $ A = 2B - 4 = 2(12) - 4 = 24 - 4 = 20 $
+
+---
+
+### ✅ Final Answer:
+
+**Ada's current age is 20 years old.**"
+algebra-001,text_reasoning,22,20,True,,405,201.58497029999944,"Let's solve the problem step by step:
+
+---
+
+### Let:
+- Let Ada's current age be **A**.
+- Let Ben's current age be **B**.
+
+---
+
+### Four years ago:
+- Ada's age: $ A - 4 $
+- Ben's age: $ B - 4 $
+- According to the problem:  
+  $$
+  A - 4 = 2(B - 4)
+  $$
+
+---
+
+### In 8 years:
+- Ada's age: $ A + 8 $
+- Ben's age: $ B + 8 $
+- The sum of their ages will be 48:
+  $$
+  (A + 8) + (B + 8) = 48
+  $$
+
+---
+
+### Step 1: Solve the first equation
+$$
+A - 4 = 2(B - 4)
+\Rightarrow A - 4 = 2B - 8
+\Rightarrow A = 2B - 4
+$$
+
+---
+
+### Step 2: Substitute into the second equation
+
+$$
+(A + 8) + (B + 8) = 48
+$$
+
+$$
+(A + B) + 16 = 48
+\Rightarrow A + B = 32
+$$
+
+---
+
+### Step 3: Substitute $ A = 2B - 4 $ into $ A + B = 32 $
+
+$$
+(2B - 4) + B = 32
+\Rightarrow 3B - 4 = 32
+\Rightarrow 3B = 36
+\Rightarrow B = 12
+$$
+
+---
+
+### Step 4: Find Ada's age
+
+$$
+A = 2B - 4 = 2(12) - 4 = 24 - 4 = 20
+$$
+
+---
+
+### ✅ Final Answer: Ada is **20 years old**."
+algebra-001,text_reasoning,33,20,True,,406,202.45986799999991,"Let's solve the problem step by step.
+
+---
+
+### Step 1: Let's assign variables
+
+Let:
+
+- $ A $ = Ada's current age  
+- $ B $ = Ben's current age
+
+---
+
+### Step 2: Use the information from the problem
+
+#### (1) Four years ago, Ada was twice Ben's age:
+
+Four years ago, Ada's age was $ A - 4 $, and Ben's age was $ B - 4 $.  
+So:
+
+$$
+A - 4 = 2(B - 4)
+$$
+
+#### (2) In 8 years, their ages will sum to 48:
+
+In 8 years, Ada's age will be $ A + 8 $, and Ben's age will be $ B + 8 $.  
+So:
+
+$$
+(A + 8) + (B + 8) = 48
+$$
+
+---
+
+### Step 3: Simplify both equations
+
+#### From the first equation:
+
+$$
+A - 4 = 2(B - 4) \Rightarrow A - 4 = 2B - 8 \Rightarrow A = 2B - 4
+$$
+
+#### From the second equation:
+
+$$
+A + B + 16 = 48 \Rightarrow A + B = 32
+$$
+
+Now, substitute $ A = 2B - 4 $ into $ A + B = 32 $:
+
+$$
+(2B - 4) + B = 32 \Rightarrow 3B - 4 = 32 \Rightarrow 3B = 36 \Rightarrow B = 12
+$$
+
+Now plug back $ B = 12 $ to find $ A $:
+
+$$
+A = 2(12) - 4 = 24 - 4 = 20
+$$
+
+---
+
+### ✅ Final Answer:
+
+**Ada is currently 20 years old.**"
+discount-001,latent_1_steps_3_experts,11,48,True,,158,84.02163060000021,"Let the original jacket price be **$ x $**.
+
+1. The jacket is discounted by 25%, so the discounted price is:
+   $$
+   x - 0.25x = 0.75x
+   $$
+
+2. Then 6 dollars shipping is added:
+   $$
+   0.75x + 6 = 42
+   $$
+
+3. Solve for **x**:
+   $$
+   0.75x = 42 - 6 = 36
+   $$
+   $$
+   x = \frac{36}{0.75} = 48
+   $$
+
+**Answer:** The original jacket price was **$ 48 dollars **."
+discount-001,latent_1_steps_3_experts,22,48,True,,137,72.7568882000005,"Let the original jacket price be $ x $.  
+After a 25% discount, the price becomes:
+
+$$
+x - 0.25x = 0.75x
+$$
+
+Then, 6 dollars is added for shipping:
+
+$$
+0.75x + 6 = 42
+$$
+
+Solve the equation:
+
+$$
+0.75x = 42 - 6 = 36
+$$
+
+$$
+x = \frac{36}{0.75} = 48
+$$
+
+**Answer: The original jacket price was $ \boxed{48} $ dollars.**"
+discount-001,latent_1_steps_3_experts,33,48,True,,150,80.82066280000072,"Let the original jacket price be $ x $ dollars.
+
+- After a 25% discount, the price becomes:
+  $$
+  x - 0.25x = 0.75x
+  $$
+
+- Then a $6 shipping charge is added:
+  $$
+  0.75x + 6 = 42
+  $$
+
+Solve for $ x $:
+
+$$
+0.75x + 6 = 42 \\
+0.75x = 36 \\
+x = \frac{36}{0.75} = 48
+$$
+
+**Final Answer:** The original jacket price was $ \boxed{48} $ dollars."
+discount-001,latent_5_steps_3_experts,11,48,True,,130,76.23178530000041,"Let the original jacket price be $ x $.
+
+After a 25% discount, the price becomes:
+
+$$
+x - 0.25x = 0.75x
+$$
+
+Then, 6 dollars shipping is added, making the total:
+
+$$
+0.75x + 6 = 42
+$$
+
+Solve for $ x $:
+
+$$
+0.75x = 36
+$$
+$$
+x = \frac{36}{0.75} = 48
+$$
+
+So, the original jacket price was **$48 dollars**."
+discount-001,latent_5_steps_3_experts,22,48,True,,167,95.35008019999987,"Let the original price of the jacket be $ x $ dollars.
+
+1. **25% discount**:  
+The jacket is discounted by 25%, so it is reduced by $0.25x$.  
+The new price is:  
+$$ 0.75x $$
+
+2. **Shipping is added**:  
+6 dollars are added, making the total:  
+$$ 0.75x + 6 = 42 $$
+
+Now solve the equation:
+
+$$
+0.75x + 6 = 42
+$$
+
+Subtract 6:
+
+$$
+0.75x = 36
+$$
+
+Divide by 0.75:
+
+$$
+x = 48
+$$
+
+So, the original jacket price was **$48**."
+discount-001,latent_5_steps_3_experts,33,48,True,,156,89.6675851,"Let the original price of the jacket be $ x $.
+
+After a 25% discount, the price becomes:
+
+$$
+x \times (1 - 0.25) = x \times 0.75
+$$
+
+Then, 6 dollars shipping is added, making the total:
+
+$$
+x \times 0.75 + 6 = 42
+$$
+
+Now solve for $ x $:
+
+$$
+0.75x + 6 = 42
+$$
+$$
+0.75x = 36
+$$
+$$
+x = \frac{36}{0.75} = 48
+$$
+
+**The original jacket price was $ 48.**"
+discount-001,latent_10_steps_3_experts,11,48,True,,159,96.47131880000052,"Let the original jacket price be $ x$.
+
+1. The jacket is discounted by 25%, so it's reduced by $0.25x.
+
+2. Then shipping is added: $6.
+
+Total price after discount and shipping = 42:
+
+$$
+x - 0.25x + 6 = 42
+$$
+x - 0.25x + 6 = 42
+
+$$
+x - 0.25x = 42 - 6
+$$
+x(1 - 0.25) = 36
+$$
+x = 36 / (0.75) = 48
+
+So, the original jacket price is $\boxed{48}$."

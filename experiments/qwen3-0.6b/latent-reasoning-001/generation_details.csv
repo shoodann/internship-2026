@@ -1,0 +1,12 @@
+﻿task_id,condition,expected_answer,correct,visible_reasoning_steps,format_compliant,generated_tokens,elapsed_seconds,text
+crt-001,direct,297,False,0,True,4,2.225062900000921,FINAL: 1
+crt-001,latent_5_steps,297,False,0,False,24,15.589715800000704,"smallest positive integer $ n $ that is divisible by 9, leaves remainder 2 when divided by 5, and"
+crt-001,text_5_steps,297,False,5,True,192,91.79163770000014,"STEP 1: Let $ n $ be the smallest positive integer satisfying the conditions.
+
+STEP 2: Since $ n $ is divisible by 9, we can write $ n = 9k $ for some integer $ k $.
+
+STEP 3: Since $ n $ leaves remainder 2 when divided by 5, we have $ 9k \equiv 2 \pmod{5} $.
+
+STEP 4: Simplify the congruence: $ 9k \equiv 2 \pmod{5} $, and since $ 9 \equiv 4 \pmod{5} $, this becomes $ 4k \equiv 2 \pmod{5} $.
+
+STEP 5: Solve for $ k $: $ 4k \equiv 2 \pmod{5} $, and multiply both sides by the modular inverse of 4 modulo 5, which is 4 ("

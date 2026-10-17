@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="360" viewBox="0 0 1160 360">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="42" font-family="Arial" font-size="24" font-weight="600" fill="#111827">Qwen3-0.6B forward pass architecture</text>
+<text x="30" y="72" font-family="Arial" font-size="15" fill="#4b5563">KV cache is produced independently at every decoder layer.</text>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6b7280"/></marker></defs>
+<rect x="30" y="120" width="155" height="105" rx="10" fill="#eff6ff" stroke="#64748b"/>
+<text x="107.5" y="151" text-anchor="middle" font-family="Arial" font-size="15" font-weight="600" fill="#111827">Token IDs</text>
+<text x="107.5" y="178" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">sequence</text>
+<line x1="185" y1="172.5" x2="209" y2="172.5" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="213" y="120" width="155" height="105" rx="10" fill="#eff6ff" stroke="#64748b"/>
+<text x="290.5" y="151" text-anchor="middle" font-family="Arial" font-size="15" font-weight="600" fill="#111827">Embedding</text>
+<text x="290.5" y="178" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">151936 → 1024</text>
+<line x1="368" y1="172.5" x2="392" y2="172.5" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="396" y="120" width="155" height="105" rx="10" fill="#ede9fe" stroke="#64748b"/>
+<text x="473.5" y="151" text-anchor="middle" font-family="Arial" font-size="15" font-weight="600" fill="#111827">Decoder Block × 28</text>
+<text x="473.5" y="178" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">RMSNorm → GQA/RoPE → Residual</text>
+<text x="473.5" y="196" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">RMSNorm → SwiGLU MLP → Residual</text>
+<line x1="551" y1="172.5" x2="575" y2="172.5" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="579" y="120" width="155" height="105" rx="10" fill="#eff6ff" stroke="#64748b"/>
+<text x="656.5" y="151" text-anchor="middle" font-family="Arial" font-size="15" font-weight="600" fill="#111827">Final RMSNorm</text>
+<text x="656.5" y="178" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">hidden = 1024</text>
+<line x1="734" y1="172.5" x2="758" y2="172.5" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="762" y="120" width="155" height="105" rx="10" fill="#eff6ff" stroke="#64748b"/>
+<text x="839.5" y="151" text-anchor="middle" font-family="Arial" font-size="15" font-weight="600" fill="#111827">LM Head</text>
+<text x="839.5" y="178" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">1024 → 151936</text>
+<line x1="917" y1="172.5" x2="941" y2="172.5" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="945" y="120" width="155" height="105" rx="10" fill="#eff6ff" stroke="#64748b"/>
+<text x="1022.5" y="151" text-anchor="middle" font-family="Arial" font-size="15" font-weight="600" fill="#111827">Logits</text>
+<text x="1022.5" y="178" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">next-token scores</text>
+<path d="M 421 225 V 285 H 526 V 225" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="473.5" y="315" text-anchor="middle" font-family="Arial" font-size="14" font-weight="600" fill="#6d28d9">Layer-wise K/V cache</text>
+<text x="473.5" y="338" text-anchor="middle" font-family="Arial" font-size="12" fill="#4b5563">[batch, kv_heads, sequence, head_dim]</text>
+</svg>

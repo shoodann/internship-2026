@@ -1,0 +1,2 @@
+﻿model,backend,alignment,alignment_formula,task_ids,experts,step_sweep,seeds,temperature,top_p,thinking_prefix
+Qwen/Qwen3-0.6B,directml,C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\experiments\qwen3-0.6b\alignment-official-001\alignment_matrix.pt,official,"discount-001,rate-001,fraction-001,production-001,probability-001,algebra-001","analyst,verifier,critic","1,5,10","11,22,33",0.7,0.95,disabled

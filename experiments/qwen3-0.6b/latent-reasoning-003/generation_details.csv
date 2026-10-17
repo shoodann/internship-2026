@@ -1,0 +1,54 @@
+﻿task_id,condition,expected_answer,correct,answer_present_anywhere,format_compliant,generated_tokens,elapsed_seconds,text
+workshop-001,direct,120,False,False,True,4,2.3044393999999784,FINAL: 1
+workshop-001,latent_10_steps_judger,120,False,False,True,4,8.022933000000023,FINAL: 1
+workshop-001,text_reasoning,120,False,False,False,347,166.23499230000004,"Let the total number of items in the full order be $ x $.
+
+- In the morning, the workshop completed $ \frac{3}{8}x $ items.
+- In the afternoon, it completed 45 more items, so the total items completed so far are $ \frac{3}{8}x + 45 $.
+- After that, $ \frac{3}{4}x $ of the order was completed.
+
+So, the total number of items completed is:
+
+$$
+\frac{3}{8}x + 45 + \frac{3}{4}x = x
+$$
+
+Now, combine the terms:
+
+$$
+\left( \frac{3}{8}x + \frac{3}{4}x \right) + 45 = x
+$$
+
+Convert $ \frac{3}{4}x $ to eighths:
+
+$$
+\frac{3}{8}x + \frac{6}{8}x = \frac{9}{8}x
+$$
+
+So:
+
+$$
+\frac{9}{8}x + 45 = x
+$$
+
+Subtract $ \frac{9}{8}x $ from both sides:
+
+$$
+45 = x - \frac{9}{8}x = \frac{8}{8}x - \frac{9}{8}x = -\frac{1}{8}x
+$$
+
+Multiply both sides by $ -8 $:
+
+$$
+45 \times 8 = x
+$$
+
+$$
+x = 360
+$$
+
+### Final Answer:
+
+$$
+\boxed{360}
+$$"

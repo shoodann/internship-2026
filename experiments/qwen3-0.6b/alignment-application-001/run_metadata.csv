@@ -1,0 +1,2 @@
+﻿model,backend,prompt,token_count,alignment_matrix,beta,ridge_lambda
+Qwen/Qwen3-0.6B,directml,"Find the smallest positive integer n such that n leaves remainder 2 when divided by 5, remainder 3 when divided by 7, and is divisible by 9. Explain your reasoning.",47,C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\experiments\qwen3-0.6b\alignment-001\alignment_matrix.pt,173.78804673841285,0.0001

@@ -1,0 +1,307 @@
+﻿condition,seed,expert,task_id,latent_step,rank,token_id,token_text,probability
+latent_1_steps_3_experts,11,analyst,algebra-001,1,1,271,"
+
+",0.9655166864395142
+latent_1_steps_3_experts,11,analyst,algebra-001,1,2,198,"
+",0.02573014795780182
+latent_1_steps_3_experts,11,analyst,algebra-001,1,3,2303,"  
+",0.008618519641458988
+latent_1_steps_3_experts,11,analyst,algebra-001,1,4,6771, Let,6.580320768989623e-05
+latent_1_steps_3_experts,11,analyst,algebra-001,1,5,18611,"  
+
+",2.8747293981723487e-05
+latent_1_steps_3_experts,11,verifier,algebra-001,1,1,6771, Let,0.4068670868873596
+latent_1_steps_3_experts,11,verifier,algebra-001,1,2,271,"
+
+",0.3590589463710785
+latent_1_steps_3_experts,11,verifier,algebra-001,1,3,2303,"  
+",0.1473574936389923
+latent_1_steps_3_experts,11,verifier,algebra-001,1,4,1205, We,0.07644806057214737
+latent_1_steps_3_experts,11,verifier,algebra-001,1,5,2014, To,0.003806124906986952
+latent_1_steps_3_experts,11,critic,algebra-001,1,1,6771, Let,0.4498542547225952
+latent_1_steps_3_experts,11,critic,algebra-001,1,2,2014, To,0.13297666609287262
+latent_1_steps_3_experts,11,critic,algebra-001,1,3,2303,"  
+",0.10684975236654282
+latent_1_steps_3_experts,11,critic,algebra-001,1,4,271,"
+
+",0.09139344096183777
+latent_1_steps_3_experts,11,critic,algebra-001,1,5,576, The,0.04250189661979675
+latent_5_steps_3_experts,11,analyst,algebra-001,1,1,271,"
+
+",0.9655166864395142
+latent_5_steps_3_experts,11,analyst,algebra-001,1,2,198,"
+",0.02573014795780182
+latent_5_steps_3_experts,11,analyst,algebra-001,1,3,2303,"  
+",0.008618519641458988
+latent_5_steps_3_experts,11,analyst,algebra-001,1,4,6771, Let,6.580320768989623e-05
+latent_5_steps_3_experts,11,analyst,algebra-001,1,5,18611,"  
+
+",2.8747293981723487e-05
+latent_5_steps_3_experts,11,analyst,algebra-001,2,1,129100, нужно,0.2301204949617386
+latent_5_steps_3_experts,11,analyst,algebra-001,2,2,139834, дав,0.17235228419303894
+latent_5_steps_3_experts,11,analyst,algebra-001,2,3,30181,нач,0.16317987442016602
+latent_5_steps_3_experts,11,analyst,algebra-001,2,4,10474,х,0.09668087214231491
+latent_5_steps_3_experts,11,analyst,algebra-001,2,5,72542, нач,0.041908055543899536
+latent_5_steps_3_experts,11,analyst,algebra-001,3,1,139834, дав,0.4530321955680847
+latent_5_steps_3_experts,11,analyst,algebra-001,3,2,38379, раз,0.0844598039984703
+latent_5_steps_3_experts,11,analyst,algebra-001,3,3,6709, н,0.037772759795188904
+latent_5_steps_3_experts,11,analyst,algebra-001,3,4,16104,им,0.027851887047290802
+latent_5_steps_3_experts,11,analyst,algebra-001,3,5,23763,ам,0.02220545895397663
+latent_5_steps_3_experts,11,analyst,algebra-001,4,1,139834, дав,0.24108529090881348
+latent_5_steps_3_experts,11,analyst,algebra-001,4,2,34789, Н,0.23734760284423828
+latent_5_steps_3_experts,11,analyst,algebra-001,4,3,3780,у,0.0600108727812767
+latent_5_steps_3_experts,11,analyst,algebra-001,4,4,30181,нач,0.05421530455350876
+latent_5_steps_3_experts,11,analyst,algebra-001,4,5,14497,ог,0.031377412378787994
+latent_5_steps_3_experts,11,analyst,algebra-001,5,1,34348, О,0.26592662930488586
+latent_5_steps_3_experts,11,analyst,algebra-001,5,2,28400,асс,0.12960228323936462
+latent_5_steps_3_experts,11,analyst,algebra-001,5,3,14746,ок,0.11437362432479858
+latent_5_steps_3_experts,11,analyst,algebra-001,5,4,59276, Е,0.1126004159450531
+latent_5_steps_3_experts,11,analyst,algebra-001,5,5,42796, И,0.06829560548067093
+latent_5_steps_3_experts,11,verifier,algebra-001,1,1,271,"
+
+",0.9782299995422363
+latent_5_steps_3_experts,11,verifier,algebra-001,1,2,198,"
+",0.015566479414701462
+latent_5_steps_3_experts,11,verifier,algebra-001,1,3,1406,"
+
+
+",0.002663110615685582
+latent_5_steps_3_experts,11,verifier,algebra-001,1,4,2303,"  
+",0.0015412901993840933
+latent_5_steps_3_experts,11,verifier,algebra-001,1,5,6771, Let,0.0005326556274667382
+latent_5_steps_3_experts,11,verifier,algebra-001,2,1,124983,نش,0.09139009565114975
+latent_5_steps_3_experts,11,verifier,algebra-001,2,2,27910,َ,0.07756176590919495
+latent_5_steps_3_experts,11,verifier,algebra-001,2,3,124009,ما,0.046677492558956146
+latent_5_steps_3_experts,11,verifier,algebra-001,2,4,11798,ن,0.03606957197189331
+latent_5_steps_3_experts,11,verifier,algebra-001,2,5,64604,ُ,0.030137253925204277
+latent_5_steps_3_experts,11,verifier,algebra-001,3,1,126196, مع,0.11647563427686691
+latent_5_steps_3_experts,11,verifier,algebra-001,3,2,72542, нач,0.09731903672218323
+latent_5_steps_3_experts,11,verifier,algebra-001,3,3,56794, ل,0.04386512562632561
+latent_5_steps_3_experts,11,verifier,algebra-001,3,4,50243, ن,0.036082468926906586
+latent_5_steps_3_experts,11,verifier,algebra-001,3,5,68238, ح,0.03580167144536972
+latent_5_steps_3_experts,11,verifier,algebra-001,4,1,126196, مع,0.4979521334171295
+latent_5_steps_3_experts,11,verifier,algebra-001,4,2,72542, нач,0.0355122946202755
+latent_5_steps_3_experts,11,verifier,algebra-001,4,3,124476, بال,0.034419696778059006
+latent_5_steps_3_experts,11,verifier,algebra-001,4,4,77273, في,0.033622365444898605
+latent_5_steps_3_experts,11,verifier,algebra-001,4,5,128248, على,0.01842353492975235
+latent_5_steps_3_experts,11,verifier,algebra-001,5,1,126196, مع,0.5133416652679443
+latent_5_steps_3_experts,11,verifier,algebra-001,5,2,77273, في,0.04246814176440239
+latent_5_steps_3_experts,11,verifier,algebra-001,5,3,125700, الآ,0.03131404146552086
+latent_5_steps_3_experts,11,verifier,algebra-001,5,4,17005,encil,0.020217865705490112
+latent_5_steps_3_experts,11,verifier,algebra-001,5,5,126212, بين,0.019595826044678688
+latent_5_steps_3_experts,11,critic,algebra-001,1,1,271,"
+
+",0.43237563967704773
+latent_5_steps_3_experts,11,critic,algebra-001,1,2,198,"
+",0.2971671521663666
+latent_5_steps_3_experts,11,critic,algebra-001,1,3,2303,"  
+",0.08252033591270447
+latent_5_steps_3_experts,11,critic,algebra-001,1,4,151645,<|im_end|>,0.06037316843867302
+latent_5_steps_3_experts,11,critic,algebra-001,1,5,51149, Ada,0.02439296431839466
+latent_5_steps_3_experts,11,critic,algebra-001,2,1,27910,َ,0.06508007645606995
+latent_5_steps_3_experts,11,critic,algebra-001,2,2,79820,دي,0.056986019015312195
+latent_5_steps_3_experts,11,critic,algebra-001,2,3,31382,ال,0.053533412516117096
+latent_5_steps_3_experts,11,critic,algebra-001,2,4,29825,ح,0.0531168133020401
+latent_5_steps_3_experts,11,critic,algebra-001,2,5,124865,الة,0.04234841465950012
+latent_5_steps_3_experts,11,critic,algebra-001,3,1,126196, مع,0.07140316069126129
+latent_5_steps_3_experts,11,critic,algebra-001,3,2,68238, ح,0.07140316069126129
+latent_5_steps_3_experts,11,critic,algebra-001,3,3,123913, الس,0.06552322208881378
+latent_5_steps_3_experts,11,critic,algebra-001,3,4,125777,تب,0.025064868852496147
+latent_5_steps_3_experts,11,critic,algebra-001,3,5,4226, answer,0.02467627264559269
+latent_5_steps_3_experts,11,critic,algebra-001,4,1,126196, مع,0.21772503852844238
+latent_5_steps_3_experts,11,critic,algebra-001,4,2,128307, الذي,0.04782784357666969
+latent_5_steps_3_experts,11,critic,algebra-001,4,3,123913, الس,0.044580455869436264
+latent_5_steps_3_experts,11,critic,algebra-001,4,4,94957, الت,0.042207926511764526
+latent_5_steps_3_experts,11,critic,algebra-001,4,5,141757, الصحيح,0.04027508199214935
+latent_5_steps_3_experts,11,critic,algebra-001,5,1,126196, مع,0.10232219099998474
+latent_5_steps_3_experts,11,critic,algebra-001,5,2,128307, الذي,0.04648195207118988
+latent_5_steps_3_experts,11,critic,algebra-001,5,3,94957, الت,0.04470125585794449
+latent_5_steps_3_experts,11,critic,algebra-001,5,4,125777,تب,0.039758119732141495
+latent_5_steps_3_experts,11,critic,algebra-001,5,5,126212, بين,0.036200180649757385
+latent_10_steps_3_experts,11,analyst,algebra-001,1,1,271,"
+
+",0.9655166864395142
+latent_10_steps_3_experts,11,analyst,algebra-001,1,2,198,"
+",0.02573014795780182
+latent_10_steps_3_experts,11,analyst,algebra-001,1,3,2303,"  
+",0.008618519641458988
+latent_10_steps_3_experts,11,analyst,algebra-001,1,4,6771, Let,6.580320768989623e-05
+latent_10_steps_3_experts,11,analyst,algebra-001,1,5,18611,"  
+
+",2.8747293981723487e-05
+latent_10_steps_3_experts,11,analyst,algebra-001,2,1,129100, нужно,0.2301204949617386
+latent_10_steps_3_experts,11,analyst,algebra-001,2,2,139834, дав,0.17235228419303894
+latent_10_steps_3_experts,11,analyst,algebra-001,2,3,30181,нач,0.16317987442016602
+latent_10_steps_3_experts,11,analyst,algebra-001,2,4,10474,х,0.09668087214231491
+latent_10_steps_3_experts,11,analyst,algebra-001,2,5,72542, нач,0.041908055543899536
+latent_10_steps_3_experts,11,analyst,algebra-001,3,1,139834, дав,0.4530321955680847
+latent_10_steps_3_experts,11,analyst,algebra-001,3,2,38379, раз,0.0844598039984703
+latent_10_steps_3_experts,11,analyst,algebra-001,3,3,6709, н,0.037772759795188904
+latent_10_steps_3_experts,11,analyst,algebra-001,3,4,16104,им,0.027851887047290802
+latent_10_steps_3_experts,11,analyst,algebra-001,3,5,23763,ам,0.02220545895397663
+latent_10_steps_3_experts,11,analyst,algebra-001,4,1,139834, дав,0.24108529090881348
+latent_10_steps_3_experts,11,analyst,algebra-001,4,2,34789, Н,0.23734760284423828
+latent_10_steps_3_experts,11,analyst,algebra-001,4,3,3780,у,0.0600108727812767
+latent_10_steps_3_experts,11,analyst,algebra-001,4,4,30181,нач,0.05421530455350876
+latent_10_steps_3_experts,11,analyst,algebra-001,4,5,14497,ог,0.031377412378787994
+latent_10_steps_3_experts,11,analyst,algebra-001,5,1,34348, О,0.26592662930488586
+latent_10_steps_3_experts,11,analyst,algebra-001,5,2,28400,асс,0.12960228323936462
+latent_10_steps_3_experts,11,analyst,algebra-001,5,3,14746,ок,0.11437362432479858
+latent_10_steps_3_experts,11,analyst,algebra-001,5,4,59276, Е,0.1126004159450531
+latent_10_steps_3_experts,11,analyst,algebra-001,5,5,42796, И,0.06829560548067093
+latent_10_steps_3_experts,11,analyst,algebra-001,6,1,34348, О,0.20910336077213287
+latent_10_steps_3_experts,11,analyst,algebra-001,6,2,34789, Н,0.20586150884628296
+latent_10_steps_3_experts,11,analyst,algebra-001,6,3,42796, И,0.18743903934955597
+latent_10_steps_3_experts,11,analyst,algebra-001,6,4,35379, К,0.10679954290390015
+latent_10_steps_3_experts,11,analyst,algebra-001,6,5,27499, С,0.0424819253385067
+latent_10_steps_3_experts,11,analyst,algebra-001,7,1,35379, К,0.3367493450641632
+latent_10_steps_3_experts,11,analyst,algebra-001,7,2,34348, О,0.19796471297740936
+latent_10_steps_3_experts,11,analyst,algebra-001,7,3,59276, Е,0.13605903089046478
+latent_10_steps_3_experts,11,analyst,algebra-001,7,4,34789, Н,0.07169807702302933
+latent_10_steps_3_experts,11,analyst,algebra-001,7,5,42796, И,0.05245543271303177
+latent_10_steps_3_experts,11,analyst,algebra-001,8,1,35379, К,0.55565345287323
+latent_10_steps_3_experts,11,analyst,algebra-001,8,2,34348, О,0.12398304790258408
+latent_10_steps_3_experts,11,analyst,algebra-001,8,3,34789, Н,0.06954818218946457
+latent_10_steps_3_experts,11,analyst,algebra-001,8,4,59276, Е,0.06846994161605835
+latent_10_steps_3_experts,11,analyst,algebra-001,8,5,50318, Т,0.04088526964187622
+latent_10_steps_3_experts,11,analyst,algebra-001,9,1,35379, К,0.19991102814674377
+latent_10_steps_3_experts,11,analyst,algebra-001,9,2,34789, Н,0.15090076625347137
+latent_10_steps_3_experts,11,analyst,algebra-001,9,3,34348, О,0.12707117199897766
+latent_10_steps_3_experts,11,analyst,algebra-001,9,4,38803, Д,0.04711351543664932
+latent_10_steps_3_experts,11,analyst,algebra-001,9,5,58742, У,0.04530862346291542
+latent_10_steps_3_experts,11,analyst,algebra-001,10,1,34348, О,0.16574719548225403
+latent_10_steps_3_experts,11,analyst,algebra-001,10,2,55091,Е,0.08399658650159836
+latent_10_steps_3_experts,11,analyst,algebra-001,10,3,36155,А,0.06242096796631813
+latent_10_steps_3_experts,11,analyst,algebra-001,10,4,35379, К,0.06193520128726959
+latent_10_steps_3_experts,11,analyst,algebra-001,10,5,42796, И,0.054657623171806335
+latent_10_steps_3_experts,11,verifier,algebra-001,1,1,271,"
+
+",0.6704908609390259
+latent_10_steps_3_experts,11,verifier,algebra-001,1,2,198,"
+",0.21430176496505737
+latent_10_steps_3_experts,11,verifier,algebra-001,1,3,6771, Let,0.08794926106929779
+latent_10_steps_3_experts,11,verifier,algebra-001,1,4,1205, We,0.011008140631020069
+latent_10_steps_3_experts,11,verifier,algebra-001,1,5,2303,"  
+",0.003687265096232295
+latent_10_steps_3_experts,11,verifier,algebra-001,2,1,124983,نش,0.05480260029435158
+latent_10_steps_3_experts,11,verifier,algebra-001,2,2,27910,َ,0.04836312308907509
+latent_10_steps_3_experts,11,verifier,algebra-001,2,3,130260, حل,0.042348168790340424
+latent_10_steps_3_experts,11,verifier,algebra-001,2,4,11798,ن,0.037081293761730194
+latent_10_steps_3_experts,11,verifier,algebra-001,2,5,125666,نج,0.03272412717342377
+latent_10_steps_3_experts,11,verifier,algebra-001,3,1,72542, нач,0.23110581934452057
+latent_10_steps_3_experts,11,verifier,algebra-001,3,2,129614,بدأ,0.10498455166816711
+latent_10_steps_3_experts,11,verifier,algebra-001,3,3,126196, مع,0.07680834084749222
+latent_10_steps_3_experts,11,verifier,algebra-001,3,4,56794, ل,0.03743339702486992
+latent_10_steps_3_experts,11,verifier,algebra-001,3,5,133157,فك,0.024358373135328293
+latent_10_steps_3_experts,11,verifier,algebra-001,4,1,126196, مع,0.32825854420661926
+latent_10_steps_3_experts,11,verifier,algebra-001,4,2,72542, нач,0.14118224382400513
+latent_10_steps_3_experts,11,verifier,algebra-001,4,3,77273, في,0.02114945277571678
+latent_10_steps_3_experts,11,verifier,algebra-001,4,4,125700, الآ,0.019868072122335434
+latent_10_steps_3_experts,11,verifier,algebra-001,4,5,1447,":
+
+",0.019407829269766808
+latent_10_steps_3_experts,11,verifier,algebra-001,5,1,126196, مع,0.4340144991874695
+latent_10_steps_3_experts,11,verifier,algebra-001,5,2,72542, нач,0.03618710860610008
+latent_10_steps_3_experts,11,verifier,algebra-001,5,3,125700, الآ,0.0339946448802948
+latent_10_steps_3_experts,11,verifier,algebra-001,5,4,77273, في,0.026475055143237114
+latent_10_steps_3_experts,11,verifier,algebra-001,5,5,17005,encil,0.022645315155386925
+latent_10_steps_3_experts,11,verifier,algebra-001,6,1,126196, مع,0.39828163385391235
+latent_10_steps_3_experts,11,verifier,algebra-001,6,2,126212, بين,0.049462851136922836
+latent_10_steps_3_experts,11,verifier,algebra-001,6,3,77273, في,0.03269294649362564
+latent_10_steps_3_experts,11,verifier,algebra-001,6,4,125700, الآ,0.03269294649362564
+latent_10_steps_3_experts,11,verifier,algebra-001,6,5,17005,encil,0.02818308398127556
+latent_10_steps_3_experts,11,verifier,algebra-001,7,1,126196, مع,0.2547374665737152
+latent_10_steps_3_experts,11,verifier,algebra-001,7,2,126212, بين,0.08466234803199768
+latent_10_steps_3_experts,11,verifier,algebra-001,7,3,1447,":
+
+",0.03114553727209568
+latent_10_steps_3_experts,11,verifier,algebra-001,7,4,77273, في,0.02880491316318512
+latent_10_steps_3_experts,11,verifier,algebra-001,7,5,17005,encil,0.025222426280379295
+latent_10_steps_3_experts,11,verifier,algebra-001,8,1,126196, مع,0.11141417920589447
+latent_10_steps_3_experts,11,verifier,algebra-001,8,2,126212, بين,0.08409983664751053
+latent_10_steps_3_experts,11,verifier,algebra-001,8,3,1447,":
+
+",0.07026804238557816
+latent_10_steps_3_experts,11,verifier,algebra-001,8,4,271,"
+
+",0.03761177137494087
+latent_10_steps_3_experts,11,verifier,algebra-001,8,5,125777,تب,0.023536846041679382
+latent_10_steps_3_experts,11,verifier,algebra-001,9,1,1447,":
+
+",0.12118956446647644
+latent_10_steps_3_experts,11,verifier,algebra-001,9,2,271,"
+
+",0.06189756840467453
+latent_10_steps_3_experts,11,verifier,algebra-001,9,3,126196, مع,0.04934904724359512
+latent_10_steps_3_experts,11,verifier,algebra-001,9,4,126212, بين,0.04493281990289688
+latent_10_steps_3_experts,11,verifier,algebra-001,9,5,23224,ع,0.029467662796378136
+latent_10_steps_3_experts,11,verifier,algebra-001,10,1,1447,":
+
+",0.1332729309797287
+latent_10_steps_3_experts,11,verifier,algebra-001,10,2,271,"
+
+",0.07245923578739166
+latent_10_steps_3_experts,11,verifier,algebra-001,10,3,1482, current,0.04864683002233505
+latent_10_steps_3_experts,11,verifier,algebra-001,10,4,23224,ع,0.03586992248892784
+latent_10_steps_3_experts,11,verifier,algebra-001,10,5,25,:,0.029737211763858795
+latent_10_steps_3_experts,11,critic,algebra-001,1,1,151645,<|im_end|>,0.42707359790802
+latent_10_steps_3_experts,11,critic,algebra-001,1,2,198,"
+",0.3828262984752655
+latent_10_steps_3_experts,11,critic,algebra-001,1,3,271,"
+
+",0.07421426475048065
+latent_10_steps_3_experts,11,critic,algebra-001,1,4,319,"
+",0.024858664721250534
+latent_10_steps_3_experts,11,critic,algebra-001,1,5,1406,"
+
+
+",0.018473390489816666
+latent_10_steps_3_experts,11,critic,algebra-001,2,1,29825,ح,0.06975138187408447
+latent_10_steps_3_experts,11,critic,algebra-001,2,2,27910,َ,0.06975138187408447
+latent_10_steps_3_experts,11,critic,algebra-001,2,3,126556,وة,0.043309617787599564
+latent_10_steps_3_experts,11,critic,algebra-001,2,4,31382,ال,0.04263816401362419
+latent_10_steps_3_experts,11,critic,algebra-001,2,5,132151, الحل,0.03193450719118118
+latent_10_steps_3_experts,11,critic,algebra-001,3,1,123913, الس,0.07447411119937897
+latent_10_steps_3_experts,11,critic,algebra-001,3,2,68238, ح,0.06941750645637512
+latent_10_steps_3_experts,11,critic,algebra-001,3,3,25,:,0.061260733753442764
+latent_10_steps_3_experts,11,critic,algebra-001,3,4,126196, مع,0.052399083971977234
+latent_10_steps_3_experts,11,critic,algebra-001,3,5,132701, التالي,0.03304768726229668
+latent_10_steps_3_experts,11,critic,algebra-001,4,1,123913, الس,0.09411028027534485
+latent_10_steps_3_experts,11,critic,algebra-001,4,2,91344,اس,0.07386800646781921
+latent_10_steps_3_experts,11,critic,algebra-001,4,3,132701, التالي,0.05116686969995499
+latent_10_steps_3_experts,11,critic,algebra-001,4,4,126196, مع,0.042088720947504044
+latent_10_steps_3_experts,11,critic,algebra-001,4,5,94957, الت,0.03252364322543144
+latent_10_steps_3_experts,11,critic,algebra-001,5,1,91344,اس,0.1538243293762207
+latent_10_steps_3_experts,11,critic,algebra-001,5,2,123913, الس,0.050331126898527145
+latent_10_steps_3_experts,11,critic,algebra-001,5,3,19157,ATER,0.02845464088022709
+latent_10_steps_3_experts,11,critic,algebra-001,5,4,1482, current,0.02491571567952633
+latent_10_steps_3_experts,11,critic,algebra-001,5,5,126196, مع,0.023961208760738373
+latent_10_steps_3_experts,11,critic,algebra-001,6,1,91344,اس,0.2142086923122406
+latent_10_steps_3_experts,11,critic,algebra-001,6,2,19157,ATER,0.10687267780303955
+latent_10_steps_3_experts,11,critic,algebra-001,6,3,123913, الس,0.030381252989172935
+latent_10_steps_3_experts,11,critic,algebra-001,6,4,1482, current,0.02460348792374134
+latent_10_steps_3_experts,11,critic,algebra-001,6,5,45832, suiv,0.018427161499857903
+latent_10_steps_3_experts,11,critic,algebra-001,7,1,91344,اس,0.2696000337600708
+latent_10_steps_3_experts,11,critic,algebra-001,7,2,19157,ATER,0.15481828153133392
+latent_10_steps_3_experts,11,critic,algebra-001,7,3,123913, الس,0.015939725562930107
+latent_10_steps_3_experts,11,critic,algebra-001,7,4,1482, current,0.012221411801874638
+latent_10_steps_3_experts,11,critic,algebra-001,7,5,128842,ادي,0.01184539869427681
+latent_10_steps_3_experts,11,critic,algebra-001,8,1,91344,اس,0.342394083738327
+latent_10_steps_3_experts,11,critic,algebra-001,8,2,19157,ATER,0.12019163370132446
+latent_10_steps_3_experts,11,critic,algebra-001,8,3,128842,ادي,0.02788669988512993
+latent_10_steps_3_experts,11,critic,algebra-001,8,4,73274, ي,0.01002129539847374
+latent_10_steps_3_experts,11,critic,algebra-001,8,5,128342, إن,0.009562386199831963
+latent_10_steps_3_experts,11,critic,algebra-001,9,1,91344,اس,0.34714335203170776
+latent_10_steps_3_experts,11,critic,algebra-001,9,2,19157,ATER,0.07929501682519913
+latent_10_steps_3_experts,11,critic,algebra-001,9,3,128842,ادي,0.04772058501839638
+latent_10_steps_3_experts,11,critic,algebra-001,9,4,271,"
+
+",0.012255659326910973
+latent_10_steps_3_experts,11,critic,algebra-001,9,5,73274, ي,0.012065651826560497
+latent_10_steps_3_experts,11,critic,algebra-001,10,1,91344,اس,0.2853914499282837
+latent_10_steps_3_experts,11,critic,algebra-001,10,2,128842,ادي,0.05489511042833328
+latent_10_steps_3_experts,11,critic,algebra-001,10,3,19157,ATER,0.05320616438984871
+latent_10_steps_3_experts,11,critic,algebra-001,10,4,125955,ائق,0.022883685305714607
+latent_10_steps_3_experts,11,critic,algebra-001,10,5,271,"
+
+",0.021665839478373528

@@ -1,0 +1,6 @@
+﻿condition,correct,total,accuracy
+direct,0,1,0.0
+latent_1_steps,0,1,0.0
+latent_3_steps,0,1,0.0
+latent_5_steps,0,1,0.0
+text_reasoning,0,1,0.0

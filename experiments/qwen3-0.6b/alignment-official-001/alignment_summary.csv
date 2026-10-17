@@ -1,0 +1,2 @@
+﻿model,backend,hidden_size,vocabulary_size,tied_word_embeddings,beta,formula,model_dtype,ridge_lambda,aligned_frobenius_residual,identity_frobenius_residual,relative_residual,alignment_mean,alignment_std,alignment_frobenius_norm
+Qwen/Qwen3-0.6B,directml,1024,151936,True,1.0,official,float16,1e-05,0.00033599940878907596,0.0,inf,0.0009765623835846782,0.031234733760356903,32.0

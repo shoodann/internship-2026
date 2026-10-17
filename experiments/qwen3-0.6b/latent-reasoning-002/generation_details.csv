@@ -1,0 +1,42 @@
+﻿task_id,condition,expected_answer,correct,format_compliant,generated_tokens,elapsed_seconds,text
+discount-001,direct,48,False,True,21,10.3160429999989,"The original jacket price is $42 - 6 = 36$ dollars.
+
+FINAL: <"
+discount-001,latent_1_steps,48,False,False,17,9.053371699999843,": 42 dollars
+
+The original jacket price is 42 dollars."
+discount-001,latent_3_steps,48,False,False,32,17.632812799998646,original jacket price = 42 dollars / (1 - 0.25) = 42 / 0.75 = 56
+discount-001,latent_5_steps,48,False,False,32,19.56220839999878,original jacket price = 42 dollars / (1 - 0.25) = 42 / 0.75 = 56
+discount-001,text_reasoning,48,False,False,203,96.84385100000145,"Let the original price of the jacket be $ x $ dollars.
+
+1. The jacket is discounted by 25%, so the discounted price is:
+   $$
+   x - 0.25x = 0.75x
+   $$
+
+2. Then $6 dollars is added for shipping, making the total price:
+   $$
+   0.75x + 6 = 42
+   $$
+
+3. Solve the equation:
+   $$
+   0.75x + 6 = 42
+   $$
+   $$
+   0.75x = 42 - 6
+   $$
+   $$
+   0.75x = 36
+   $$
+   $$
+   x = \frac{36}{0.75}
+   $$
+   $$
+   x = 48
+   $$
+
+### Final Answer:
+$$
+\boxed{48}
+$$"

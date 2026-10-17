@@ -1,0 +1,8 @@
+﻿component,count,dimension
+Token embedding,1,151936 x 1024
+Decoder layer,28,1024
+Query attention heads,16,128
+Key/value heads,8,128
+MLP intermediate,28,3072
+Final RMSNorm,1,1024
+LM head,1,1024 x 151936

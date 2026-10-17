@@ -1,0 +1,4 @@
+﻿condition,answer_mentioned,total,mention_rate
+latent_1_steps_3_experts,8,18,0.4444444444444444
+latent_5_steps_3_experts,10,18,0.5555555555555556
+latent_10_steps_3_experts,9,18,0.5
