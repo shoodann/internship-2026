@@ -238,7 +238,29 @@ Pilot başarılı olursa görev ve seed listesini genişlet. Her tamamlanan ceva
 - `run_metadata.csv`: Model, prompt, protokol ve flag değerleri
 - `*.partial.csv`: Kesinti durumunda kurtarılabilir ara sonuçlar
 
-Her deney farklı `--output` klasörüne yazılmalıdır. Model ağırlıkları, sanal ortam, loglar, PID, geçici checkpoint ve büyük `.pt` artefact'ları `.gitignore` kapsamındadır.
+Her deney farklı `--output` klasörüne yazılmalıdır. Model ağırlıkları, sanal ortam, loglar, PID ve geçici checkpoint'ler `.gitignore` kapsamındadır. Genel `.pt` artefact'ları ignore edilir; aşağıdaki taşıma akışı için yalnızca `experiments/qwen3-8b/` altındaki `.pt` dosyaları istisnadır.
+
+## Deney sonuçlarını GitHub'a taşıma
+
+Komutlardaki `--output experiments/qwen3-8b/<deney-kimliği>` klasörü yoksa script tarafından otomatik oluşturulur. Qwen3-8B'nin nihai CSV, PNG, HTML, Markdown ve alignment `.pt` artefact'ları bu dalda Git tarafından izlenebilir. `.partial.csv`, çalışma logları ve PID dosyaları ise yarım koşuları repoya taşımamak için ignore edilir.
+
+Deney tamamlandıktan ve ham cevaplar kontrol edildikten sonra:
+
+```powershell
+git add experiments/qwen3-8b experiment-log.md presentation-notes.md
+git status
+git commit -m "Add Qwen3-8B experiment results"
+git push origin cuda-rtx5090
+```
+
+Başka makinede sonuçları almak için:
+
+```powershell
+git switch cuda-rtx5090
+git pull origin cuda-rtx5090
+```
+
+Qwen3-8B için $4096 \times 4096$ FP32 alignment matrisi yaklaşık 64 MiB'dir ve GitHub'ın tek dosya sınırının altındadır. Yeni bir modelin alignment dosyası 100 MiB'ı aşarsa normal Git push yerine Git LFS veya matrisi hedef makinede yeniden hesaplama kullanılmalıdır.
 
 ## Bilimsel yorumlama ilkeleri
 

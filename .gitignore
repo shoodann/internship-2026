@@ -22,6 +22,9 @@ experiments/**/*.stdout.log
 experiments/**/*.stderr.log
 experiments/**/*.pt
 
+# Keep final Qwen3-8B alignment artifacts portable between experiment machines
+!experiments/qwen3-8b/**/*.pt
+
 # Generated local previews
 sites/
 
