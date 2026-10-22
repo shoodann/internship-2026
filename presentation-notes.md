@@ -74,3 +74,10 @@ Sunum hazırlanırken makaledeki her theorem ve remark ayrı ayrı ele alınacak
 - **Mistral 7B Instruct v0.3:** Sade, olgun ve yaygın desteklenen decoder-only mimarisi sayesinde güvenilir bir karşılaştırma ve kontrol modeli olarak kullanılacaktır.
 - **Llama 3.1-8B Instruct:** Makalenin deneylerinde Llama ailesinin de kullanılması nedeniyle paper replication ve model aileleri arası karşılaştırma için kullanılacaktır.
 
+# Qwen3-8B ara bulgusu
+
+- Basit sekiz görevde model direct ve visible-text koşullarını neredeyse tavana taşıdığı için bu veri seti latent reasoning farkını ölçmekte yetersiz kaldı; daha zor, 10 görevlik benchmark-inspired suite'e geçildi.
+- Yarım kalan `full-tasks-001` koşusu yöntem üstünlüğü kanıtlamaz: direct ve text tamamlandı, latent hücrelerin yalnızca 46/72'si üretildi.
+- LaTeX biçimindeki doğru kesirler düz metin `answer_mentioned` kontrolünde yanlış negatif üretti. Slaytta otomatik string eşlemenin değil, normalize edilmiş veya manuel değerlendirmenin esas alınması gerektiği belirtilmeli.
+- Yeni protokol accuracy yanında model/alignment yükleme süresi, koşul süresi, prompt/latent/output token bütçesi ve throughput raporlayacak. Böylece latent yaklaşımın yalnızca doğruluğu değil hesaplama maliyeti de karşılaştırılacak.
+

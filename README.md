@@ -205,15 +205,15 @@ Tuning, calibration prompt'larından scale adayları üretir ve seçimi ayrı va
 
 Bu koşu direct, latent+judger ve visible text reasoning sonuçlarını karşılaştırır.
 
-### 6. Kontrollü tam deney
+### 6. Kontrollü zor görev deneyi
 
-Önce tek görev ve tek seed ile protokolü doğrula:
+Varsayılan koşu, benchmark ailelerinden esinlenilerek yeniden yazılmış 10 zor görevi direct, visible text ve latent-1/5/10 koşullarında birer kez çalıştırır. Greedy decoding (`temperature=0`) kullandığı için seed bir deney ekseni değildir; yalnızca geriye dönük CLI uyumluluğu ve yeniden üretilebilirlik metadata'sı olarak tek değer tutulur.
 
 ```powershell
-.\.venv-cuda\Scripts\python.exe -u -m latentmas_experiments.run_rescue_experiment --model Qwen/Qwen3-8B --backend cuda --alignment experiments/qwen3-8b/alignment-official-001/alignment_matrix.pt --task-ids algebra-001 --step-sweep 1 5 10 --seeds 11 --phases direct text latent --temperature 0.7 --top-p 0.95 --max-answer-tokens 1024 --max-text-tokens 1024 --output experiments/qwen3-8b/pilot-001
+.\.venv-cuda\Scripts\python.exe -u -m latentmas_experiments.run_rescue_experiment --model Qwen/Qwen3-8B --backend cuda --alignment experiments/qwen3-8b/alignment-official-001/alignment_matrix.pt --step-sweep 1 5 10 --phases direct text latent --temperature 0 --max-answer-tokens 1024 --max-text-tokens 1024 --output experiments/qwen3-8b/hard-suite-001
 ```
 
-Pilot başarılı olursa görev ve seed listesini genişlet. Her tamamlanan cevap sonrasında `.partial.csv` checkpoint yazılır.
+Önce kısa pilot istenirse aynı komuta `--task-ids hard-crt-001` eklenir. Her tamamlanan cevap sonrasında `.partial.csv` checkpoint yazılır. Zor suite; [MATH](https://github.com/hendrycks/math) yarışma matematiği kapsamı ile [BIG-Bench multistep arithmetic](https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/multistep_arithmetic) yaklaşımını örnek alır, fakat sorular bu proje için yeniden yazılmıştır ve benchmark kayıtlarının doğrudan kopyası değildir.
 
 Önemli flag'ler:
 
@@ -221,9 +221,9 @@ Pilot başarılı olursa görev ve seed listesini genişlet. Her tamamlanan ceva
 - `--backend`: `cuda` veya `cpu`
 - `--task-ids`: `reasoning_tasks.py` içindeki görevler
 - `--step-sweep`: Her expert için latent adım sayıları
-- `--seeds`: Sampling seed listesi
+- `--seeds`: Yalnızca açıkça tekrarlı stochastic çalışma yapılacaksa genişletilen sampling seed listesi; varsayılan tek değerdir
 - `--phases`: `direct`, `text`, `latent` koşullarının alt kümesi
-- `--temperature`, `--top-p`: Sampling parametreleri
+- `--temperature`, `--top-p`: Sampling parametreleri; `temperature=0` deterministik greedy decoding seçer
 - `--max-answer-tokens`, `--max-text-tokens`: Runaway güvenlik tavanları
 - `--output`: Yeni ve benzersiz deney klasörü
 
@@ -231,18 +231,25 @@ Pilot başarılı olursa görev ve seed listesini genişlet. Her tamamlanan ceva
 
 - `alignment_matrix.pt`: Alignment matrisi ve metadata
 - `alignment_summary.csv`: Residual ve matris istatistikleri
-- `generation_details.csv`: Ham model cevapları
-- `accuracy_summary.csv`: Otomatik yardımcı özet; manuel değerlendirme yerine geçmez
+- `generation_details.csv`: Ham cevap, prompt/latent/output token sayıları, toplam hesaplanan token ve koşul süresi
+- `accuracy_summary.csv`: Koşul başına süre, token toplamı, throughput ve otomatik yardımcı başarı özeti; manuel değerlendirme yerine geçmez
 - `latent_step_statistics.csv`: Norm, std, entropy, cosine ve cache uzunluğu
 - `latent_top_tokens.csv`: Her latent adımdaki top-token projeksiyonları
-- `run_metadata.csv`: Model, prompt, protokol ve flag değerleri
+- `run_metadata.csv`: Model, protokol, UTC başlangıç/bitiş zamanı, model/alignment yükleme süresi ve faz süreleri
 - `*.partial.csv`: Kesinti durumunda kurtarılabilir ara sonuçlar
 
-Her deney farklı `--output` klasörüne yazılmalıdır. Model ağırlıkları, sanal ortam, loglar, PID ve geçici checkpoint'ler `.gitignore` kapsamındadır. Genel `.pt` artefact'ları ignore edilir; aşağıdaki taşıma akışı için yalnızca `experiments/qwen3-8b/` altındaki `.pt` dosyaları istisnadır.
+Her deney farklı `--output` klasörüne yazılmalıdır. Model ağırlıkları, sanal ortam, loglar, PID ve geçici checkpoint'ler `.gitignore` kapsamındadır. Nihai alignment `.pt` artefact'ları Git LFS ile taşınır.
 
 ## Deney sonuçlarını GitHub'a taşıma
 
 Komutlardaki `--output experiments/qwen3-8b/<deney-kimliği>` klasörü yoksa script tarafından otomatik oluşturulur. Hem önceki Qwen3-0.6B deneylerinin hem de yeni Qwen3-8B deneylerinin nihai CSV, PNG, HTML, Markdown ve alignment `.pt` artefact'ları bu dalda Git tarafından izlenebilir. `.partial.csv`, çalışma logları ve PID dosyaları ise yarım koşuları repoya taşımamak için ignore edilir.
+
+İlk klonda Git LFS'in kurulu olduğunu doğrula:
+
+```powershell
+git lfs install
+git lfs version
+```
 
 Deney tamamlandıktan ve ham cevaplar kontrol edildikten sonra:
 
@@ -260,7 +267,7 @@ git switch cuda-rtx5090
 git pull origin cuda-rtx5090
 ```
 
-Qwen3-8B için $4096 \times 4096$ FP32 alignment matrisi yaklaşık 64 MiB'dir ve GitHub'ın tek dosya sınırının altındadır. Yeni bir modelin alignment dosyası 100 MiB'ı aşarsa normal Git push yerine Git LFS veya matrisi hedef makinede yeniden hesaplama kullanılmalıdır.
+Qwen3-8B için her $4096 \times 4096$ FP32 alignment matrisi yaklaşık 64 MiB'dir. Tek başına GitHub'ın 100 MiB dosya sınırının altında olsa da geçmişi hızla şişirdiği için `experiments/**/*.pt` dosyaları `.gitattributes` üzerinden Git LFS'e yönlendirilir. CSV, PNG, HTML ve Markdown dosyaları normal Git'te kalır.
 
 ## Bilimsel yorumlama ilkeleri
 
