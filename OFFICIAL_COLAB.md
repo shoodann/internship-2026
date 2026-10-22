@@ -1,0 +1,132 @@
+# Resmî LatentMAS — Colab Deneyleri
+
+Bu akış, yazarların LatentMAS implementasyonunu değiştirmeden yeni benchmarklarda çalıştırır. Proje katmanı yalnızca veri yükleme, cevap puanlama, ölçüm ve kesintiden devam işlerini üstlenir.
+
+## Deney tasarımı
+
+Her benchmark için aynı örnekler üzerinde üç resmî yöntem karşılaştırılır:
+
+1. `baseline`: tek agent
+2. `text_mas`: planner → critic → refiner → judger, metin aktarımı
+3. `latent_mas`: aynı agent yapısı, latent rollout ve KV working memory
+
+Yeni benchmarklar:
+
+| Ad | Alan | Final örnek |
+|---|---|---:|
+| `math500` | Yarışma matematiği | 100 |
+| `bbeh` | Zor genel reasoning | 100 |
+| `musr` | Uzun bağlam ve soft reasoning | 100 |
+| `cruxeval_o` | Python output prediction | 100 |
+
+Upstream commit:
+
+```text
+9a9e4d331eb11430bd9e64754c6b252b06d73031
+```
+
+Dataset revision'ları da kod içinde tam commit hashleriyle sabitlenmiştir. Her koşunun bütün ayarları `manifest.json` dosyasına yazılır.
+
+## Colab kurulumu
+
+Colab runtime türünü GPU olarak seç. Ardından:
+
+```bash
+!git clone --branch official-latentmas-colab https://github.com/shoodann/internship-2026.git
+%cd internship-2026
+!python -m pip install --upgrade pip
+!python -m pip install -r requirements-colab.txt
+!python scripts/setup_official_latentmas.py
+```
+
+GPU ve upstream doğrulaması:
+
+```bash
+!nvidia-smi
+!python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+!git -C external/LatentMAS rev-parse HEAD
+```
+
+## Google Drive çıktıları
+
+Drive'ı bağla:
+
+```python
+from google.colab import drive
+drive.mount("/content/drive")
+```
+
+Önerilen sonuç kökü:
+
+```bash
+%env LATENTMAS_RESULTS=/content/drive/MyDrive/LatentMAS/experiments
+```
+
+Her tamamlanan soru `results.jsonl` dosyasına anında eklenir. Runtime koparsa aynı komutu yeniden çalıştırmak tamamlanmış `item_id` değerlerini atlayarak devam eder. Özet tablo `summary.csv` olarak yazılır.
+
+## Smoke test
+
+Önce her benchmarktan beş örnek ve üç yöntem çalıştırılır. `--smoke`, `--samples` daha yüksek olsa bile koşuyu beş örnekle sınırlar.
+
+Örnek MATH-500 komutları:
+
+```bash
+!python -m latentmas_official.run --benchmark math500 --method baseline \
+  --model Qwen/Qwen3-8B --samples 5 --smoke --max-new-tokens 2048 \
+  --output "$LATENTMAS_RESULTS/smoke/math500/baseline"
+
+!python -m latentmas_official.run --benchmark math500 --method text_mas \
+  --model Qwen/Qwen3-8B --samples 5 --smoke --max-new-tokens 2048 \
+  --output "$LATENTMAS_RESULTS/smoke/math500/text-mas"
+
+!python -m latentmas_official.run --benchmark math500 --method latent_mas \
+  --model Qwen/Qwen3-8B --samples 5 --smoke --latent-steps 10 \
+  --max-new-tokens 2048 --latent-space-realign \
+  --output "$LATENTMAS_RESULTS/smoke/math500/latent-mas-s10-realign"
+```
+
+Aynı komutlarda `--benchmark` değerini `bbeh`, `musr` ve `cruxeval_o` olarak değiştir.
+
+Smoke testte kontrol edilecekler:
+
+- Model ve dataset sorunsuz yükleniyor mu?
+- Her yöntem beş satır üretiyor mu?
+- `results.jsonl` ve `summary.csv` oluşuyor mu?
+- Ham cevap, gold ve parsed prediction makul mü?
+- GPU belleği ve süre alanları doluyor mu?
+- Aynı komut yeniden çalıştırılınca tamamlanan sorular atlanıyor mu?
+
+## Final koşu
+
+Smoke test doğrulandıktan sonra `--smoke` kaldırılır ve `--samples 100` kullanılır:
+
+```bash
+!python -m latentmas_official.run --benchmark musr --method latent_mas \
+  --model Qwen/Qwen3-8B --samples 100 --seed 42 --latent-steps 10 \
+  --max-new-tokens 2048 --latent-space-realign \
+  --output "$LATENTMAS_RESULTS/final/musr/latent-mas-s10-realign"
+```
+
+## Kontrollü deney kuralları
+
+- Bütün yöntemler aynı `--seed 42` ile seçilmiş aynı 100 soruyu kullanır.
+- Seed burada ağırlıklı olarak dataset altkümesini ve resmî sampling akışını sabitler.
+- Önce yalnızca sequential prompt kullanılır; hierarchical ayrı bir deneydir.
+- Latent step ve realignment ayarları test sonuçlarına bakarak değiştirilmez.
+- Hiperparametre aranacaksa final 100 sorudan ayrı calibration örnekleri kullanılır.
+- HF backend ana replikasyondur; vLLM bu dalın ilk aşamasında kullanılmaz.
+
+## Kaydedilen alanlar
+
+`results.jsonl` şunları saklar. MATH-500 eşdeğerliği Hugging Face Math-Verify ile değerlendirilir; diğer görevlerde kontrollü exact/literal karşılaştırma kullanılır:
+
+- Ham model cevabı ve parsed prediction
+- Gold cevap ve doğruluk
+- Bütün resmî agent trace'leri
+- Toplam üretilen agent token sayısı
+- Soru süresi
+- Peak CUDA allocation
+- Latent step ve realignment ayarı
+
+Model ağırlıkları ve Hugging Face cache dosyaları Git'e eklenmez. Drive'daki nihai JSONL/CSV sonuçları daha sonra seçilerek `experiments/` altında repoya alınabilir.
+

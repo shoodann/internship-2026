@@ -1,4 +1,21 @@
-# LatentMAS White-Box Experiments — CUDA / RTX 5090
+# LatentMAS Experiments
+
+> Bu dalın yeni ana akışı, upstream LatentMAS implementasyonuna sabitlenmiş Colab replikasyonudur. Kurulum, smoke test ve yeni benchmark komutları için [OFFICIAL_COLAB.md](OFFICIAL_COLAB.md) belgesini izle. Aşağıdaki RTX 5090 bölümü önceki white-box deneylerini belgelemek için korunmaktadır.
+
+## Resmî LatentMAS genişletmesi
+
+Yeni runner resmî repodaki model ve yöntem sınıflarını doğrudan kullanır. Yalnızca MATH-500, BBEH, MuSR ve CRUXEval-O veri adaptörleri; otomatik puanlama; zaman/token/VRAM ölçümü ve kesintiden devam desteği eklenmiştir. Upstream kaynak `9a9e4d331eb11430bd9e64754c6b252b06d73031` commit'ine sabitlenir ve `external/LatentMAS` altında değiştirilmeden tutulur.
+
+Colab için başlangıç:
+
+```bash
+python scripts/setup_official_latentmas.py
+python -m latentmas_official.run --benchmark math500 --method latent_mas \
+  --model Qwen/Qwen3-8B --samples 5 --smoke --latent-steps 10 \
+  --latent-space-realign --output experiments/official-smoke/math500-latent
+```
+
+# Önceki CUDA / RTX 5090 white-box deneyleri
 
 Bu dal, *Latent Collaboration in Multi-Agent Systems* makalesindeki latent thought generation, input-output alignment ve KV-cache tabanlı çalışma belleği mekanizmalarını NVIDIA CUDA üzerinde incelemek için hazırlanmıştır. Varsayılan hedef tek bir RTX 5090 ve `Qwen/Qwen3-8B` modelidir.
 
