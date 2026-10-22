@@ -1,0 +1,210 @@
+﻿task_id,condition,expected_answer,correct,answer_present_anywhere,format_compliant,generated_tokens,elapsed_seconds,text
+algebra-001,direct,20,False,True,True,331,7.85189410019666,"Let's define the variables:
+
+Let $ A $ be Ada's current age, and $ B $ be Ben's current age.
+
+From the problem:
+
+1. **Four years ago**, Ada was twice Ben's age:
+   $$
+   A - 4 = 2(B - 4)
+   $$
+
+2. **In eight years**, their ages will sum to 48:
+   $$
+   (A + 8) + (B + 8) = 48
+   $$
+
+---
+
+### Step 1: Simplify the second equation:
+$$
+A + 8 + B + 8 = 48 \\
+A + B + 16 = 48 \\
+A + B = 32 \tag{1}
+$$
+
+---
+
+### Step 2: Simplify the first equation:
+$$
+A - 4 = 2(B - 4) \\
+A - 4 = 2B - 8 \\
+A = 2B - 4 \tag{2}
+$$
+
+---
+
+### Step 3: Substitute equation (2) into equation (1):
+$$
+(2B - 4) + B = 32 \\
+3B - 4 = 32 \\
+3B = 36 \\
+B = 12
+$$
+
+---
+
+### Step 4: Plug $ B = 12 $ into equation (2):
+$$
+A = 2(12) - 4 = 24 - 4 = 20
+$$
+
+---
+
+### ✅ Final Answer:
+$$
+\boxed{FINAL: 2"
+algebra-001,latent_10_steps_judger,20,False,True,True,321,8.042853699997067,"Let’s define the variables:
+
+- Let $ A $ be Ada's current age.
+- Let $ B $ be Ben's current age.
+
+### Step 1: Use the first condition
+**Four years ago**, Ada was twice Ben's age:
+$$
+A - 4 = 2(B - 4)
+$$
+
+### Step 2: Use the second condition
+**In eight years**, their ages will sum to 48:
+$$
+(A + 8) + (B + 8) = 48
+$$
+$$
+A + B + 16 = 48
+$$
+$$
+A + B = 32 \tag{1}
+$$
+
+### Step 3: Solve the system of equations
+From the first condition:
+$$
+A - 4 = 2(B - 4)
+$$
+$$
+A - 4 = 2B - 8
+$$
+$$
+A = 2B - 4 \tag{2}
+$$
+
+Substitute equation (2) into equation (1):
+$$
+(2B - 4) + B = 32
+$$
+$$
+3B - 4 = 32
+$$
+$$
+3B = 36
+$$
+$$
+B = 12
+$$
+
+Now substitute $ B = 12 $ into equation (2):
+$$
+A = 2(12) - 4 = 24 - 4 = 20
+$$
+
+### Final Answer:
+FINAL: 2"
+algebra-001,text_reasoning,20,True,True,False,406,9.288587300106883,"We are given two pieces of information:
+
+1. **Four years ago**, Ada was **twice** Ben's age.
+2. **In eight years**, the **sum of their ages** will be **48**.
+
+We are to find **Ada's current age**.
+
+---
+
+### Step 1: Define variables
+
+Let:
+- $ A $ = Ada's current age
+- $ B $ = Ben's current age
+
+---
+
+### Step 2: Use the first condition
+
+**Four years ago**, Ada was twice Ben's age:
+
+$$
+A - 4 = 2(B - 4)
+$$
+
+Simplify:
+
+$$
+A - 4 = 2B - 8
+$$
+
+$$
+A = 2B - 4 \tag{1}
+$$
+
+---
+
+### Step 3: Use the second condition
+
+**In eight years**, their ages will sum to 48:
+
+$$
+(A + 8) + (B + 8) = 48
+$$
+
+Simplify:
+
+$$
+A + B + 16 = 48
+$$
+
+$$
+A + B = 32 \tag{2}
+$$
+
+---
+
+### Step 4: Solve the system of equations
+
+From equation (1):  
+$$
+A = 2B - 4
+$$
+
+Substitute into equation (2):
+
+$$
+(2B - 4) + B = 32
+$$
+
+$$
+3B - 4 = 32
+$$
+
+$$
+3B = 36
+$$
+
+$$
+B = 12
+$$
+
+Now plug back into equation (1):
+
+$$
+A = 2B - 4 = 2(12) - 4 = 24 - 4 = 20
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{20}
+$$
+
+**Ada is currently 20 years old.**"

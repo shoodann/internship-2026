@@ -1,0 +1,6 @@
+﻿condition,answer_mentioned,total,mention_rate
+direct,1,1,1.0
+text_reasoning,1,1,1.0
+latent_1_steps_3_experts,1,1,1.0
+latent_5_steps_3_experts,1,1,1.0
+latent_10_steps_3_experts,1,1,1.0
