@@ -1,0 +1,13 @@
+model,condition,manual_correct,total,accuracy,seconds_per_question,generated_tokens_per_question
+Qwen3-0.6B,direct,0,10,0.0,0.563,28.6
+Qwen3-0.6B,text_reasoning,1,10,0.1,13.636,754.0
+Qwen3-0.6B,latent_0_steps_3_experts,2,10,0.2,10.949,604.2
+Qwen3-0.6B,latent_1_steps_3_experts,1,10,0.1,13.131,714.5
+Qwen3-0.6B,latent_5_steps_3_experts,2,10,0.2,8.216,417.1
+Qwen3-0.6B,latent_10_steps_3_experts,3,10,0.3,12.336,611.4
+Qwen3-8B,direct,7,10,0.7,12.427,533.5
+Qwen3-8B,text_reasoning,9,10,0.9,20.837,922.0
+Qwen3-8B,latent_0_steps_3_experts,9,10,0.9,19.639,866.4
+Qwen3-8B,latent_1_steps_3_experts,9,10,0.9,21.172,889.2
+Qwen3-8B,latent_5_steps_3_experts,9,10,0.9,18.733,790.9
+Qwen3-8B,latent_10_steps_3_experts,9,10,0.9,20.248,823.4
