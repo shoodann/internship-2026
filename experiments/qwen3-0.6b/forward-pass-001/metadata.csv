@@ -1,2 +1,2 @@
 ﻿model,backend,device,dtype,prompt,sequence_length,hidden_size,layers,attention_heads,kv_heads,vocab_size
-Qwen/Qwen3-0.6B,DirectML,privateuseone:0,torch.float16,What is 17 multiplied by 23?,19,1024,28,16,8,151936
+Qwen/Qwen3-0.6B,cuda,cuda,torch.bfloat16,What is 17 multiplied by 23?,19,1024,28,16,8,151936
