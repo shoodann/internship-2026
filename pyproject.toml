@@ -9,6 +9,7 @@ description = "White-box experiments for latent multi-agent systems"
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "accelerate>=1.0,<2",
+    "datasets>=3,<5",
     "numpy>=1.26,<3",
     "safetensors>=0.4,<1",
     "transformers>=4.51,<5",
@@ -22,6 +23,7 @@ latentmas-align = "latentmas_experiments.compute_alignment:main"
 latentmas-apply-alignment = "latentmas_experiments.apply_alignment:main"
 latentmas-tune-alignment = "latentmas_experiments.tune_alignment:main"
 latentmas-latent-reasoning = "latentmas_experiments.run_latent_reasoning:main"
+latentmas-official = "latentmas_official.run:main"
 
 [project.optional-dependencies]
 cpu = ["torch>=2.6,<3"]

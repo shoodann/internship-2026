@@ -1,0 +1,195 @@
+"""Run the pinned official LatentMAS methods on deterministic benchmark subsets. Results are appended after every item so Colab interruptions can resume without losing completed generations."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import time
+from pathlib import Path
+from types import SimpleNamespace
+
+import torch
+
+from . import UPSTREAM_COMMIT
+from .benchmarks import BENCHMARKS, REVISIONS, BenchmarkItem, load_benchmark, score_prediction
+from .upstream import load_official_modules
+
+
+def _arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--benchmark", choices=BENCHMARKS, required=True)
+    parser.add_argument("--method", choices=("baseline", "text_mas", "latent_mas"), required=True)
+    parser.add_argument("--model", default="Qwen/Qwen3-8B")
+    parser.add_argument("--samples", type=int, default=100)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--latent-steps", type=int, default=10)
+    parser.add_argument("--max-new-tokens", type=int, default=2048)
+    parser.add_argument("--temperature", type=float, default=0.6)
+    parser.add_argument("--top-p", type=float, default=0.95)
+    parser.add_argument("--prompt", choices=("sequential", "hierarchical"), default="sequential")
+    parser.add_argument("--latent-space-realign", action="store_true")
+    parser.add_argument("--think", action="store_true")
+    parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--upstream", type=Path, default=Path("external/LatentMAS"))
+    parser.add_argument("--smoke", action="store_true")
+    return parser.parse_args()
+
+
+def _official_args(args: argparse.Namespace, prompt_family: str) -> SimpleNamespace:
+    task = "arc_challenge" if prompt_family == "multiple_choice" else "gsm8k"
+    return SimpleNamespace(
+        method=args.method,
+        model_name=args.model,
+        task=task,
+        prompt=args.prompt,
+        device=args.device,
+        device2=args.device,
+        max_new_tokens=args.max_new_tokens,
+        temperature=args.temperature,
+        top_p=args.top_p,
+        generate_bs=1,
+        text_mas_context_length=-1,
+        think=args.think,
+        latent_space_realign=args.latent_space_realign,
+        use_vllm=False,
+        enable_prefix_caching=False,
+        use_second_HF_model=False,
+        tensor_parallel_size=1,
+        gpu_memory_utilization=0.9,
+    )
+
+
+def _build_method(args: argparse.Namespace, item: BenchmarkItem, modules):
+    models, baseline, text_mas, latent_mas, _ = modules
+    official_args = _official_args(args, item.prompt_family)
+    model = models.ModelWrapper(args.model, args.device, use_vllm=False, args=official_args)
+    common = dict(temperature=args.temperature, top_p=args.top_p, generate_bs=1, args=official_args)
+    if args.method == "baseline":
+        return model, baseline.BaselineMethod(model, max_new_tokens=args.max_new_tokens, **common)
+    if args.method == "text_mas":
+        return model, text_mas.TextMASMethod(model, max_new_tokens_each=args.max_new_tokens, **common)
+    return model, latent_mas.LatentMASMethod(
+        model,
+        latent_steps=args.latent_steps,
+        judger_max_new_tokens=args.max_new_tokens,
+        **common,
+    )
+
+
+def _read_completed(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    completed = set()
+    with path.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                completed.add(str(json.loads(line)["item_id"]))
+    return completed
+
+
+def _write_summary(jsonl_path: Path, csv_path: Path) -> None:
+    rows = [json.loads(line) for line in jsonl_path.read_text(encoding="utf-8").splitlines() if line]
+    fields = (
+        "item_id", "benchmark", "group", "method", "latent_steps", "correct",
+        "prediction", "gold", "elapsed_sec", "output_tokens", "peak_gpu_mb",
+        "prompt_tokens", "final_answer_tokens",
+    )
+    with csv_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows({key: row.get(key) for key in fields} for row in rows)
+
+
+def run(args: argparse.Namespace) -> None:
+    sample_count = min(args.samples, 5) if args.smoke else args.samples
+    print(f"[1/5] Loading {sample_count} deterministic {args.benchmark} samples")
+    items = load_benchmark(args.benchmark, sample_count, args.seed)
+    prompt_families = {item.prompt_family for item in items}
+    if len(prompt_families) != 1:
+        raise RuntimeError("A run must use one official prompt family")
+    print(f"[2/5] Loading pinned official LatentMAS from {args.upstream}")
+    modules = load_official_modules(args.upstream.resolve())
+    modules[-1].set_seed(args.seed)
+    model, method = _build_method(args, items[0], modules)
+    args.output.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "upstream_commit": UPSTREAM_COMMIT,
+        "dataset_revision": REVISIONS[args.benchmark],
+        "benchmark": args.benchmark,
+        "method": args.method,
+        "model": args.model,
+        "samples": sample_count,
+        "seed": args.seed,
+        "latent_steps": args.latent_steps if args.method == "latent_mas" else None,
+        "latent_space_realign": args.latent_space_realign,
+        "prompt": args.prompt,
+        "max_new_tokens": args.max_new_tokens,
+        "temperature": args.temperature,
+        "top_p": args.top_p,
+    }
+    (args.output / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    jsonl_path = args.output / "results.jsonl"
+    completed = _read_completed(jsonl_path)
+    print(f"[3/5] Resume state: {len(completed)} completed, {len(items) - len(completed)} remaining")
+    print(f"[4/5] Running official {args.method} on {args.device}")
+    with jsonl_path.open("a", encoding="utf-8") as handle:
+        for index, item in enumerate(items, start=1):
+            if item.item_id in completed:
+                continue
+            if torch.cuda.is_available():
+                torch.cuda.reset_peak_memory_stats()
+            started = time.perf_counter()
+            official_result = method.run_batch([item.official_item()])[0]
+            elapsed = time.perf_counter() - started
+            raw = str(official_result.get("raw_prediction", ""))
+            correct, prediction = score_prediction(item, raw)
+            output_tokens = sum(
+                len(model.tokenizer.encode(str(agent.get("output", "")), add_special_tokens=False))
+                for agent in official_result.get("agents", [])
+            )
+            prompt_tokens = sum(
+                len(agent.get("input_ids", [])) for agent in official_result.get("agents", [])
+            )
+            final_answer_tokens = len(model.tokenizer.encode(raw, add_special_tokens=False))
+            peak_gpu_mb = (
+                torch.cuda.max_memory_allocated() / (1024**2) if torch.cuda.is_available() else 0.0
+            )
+            record = {
+                "item_id": item.item_id,
+                "benchmark": item.benchmark,
+                "group": item.group,
+                "method": args.method,
+                "model": args.model,
+                "latent_steps": args.latent_steps if args.method == "latent_mas" else None,
+                "latent_space_realign": args.latent_space_realign,
+                "correct": correct,
+                "prediction": prediction,
+                "gold": item.gold,
+                "question": item.question,
+                "solution": item.solution,
+                "raw_prediction": raw,
+                "elapsed_sec": round(elapsed, 4),
+                "output_tokens": output_tokens,
+                "prompt_tokens": prompt_tokens,
+                "final_answer_tokens": final_answer_tokens,
+                "peak_gpu_mb": round(peak_gpu_mb, 2),
+                "agents": official_result.get("agents", []),
+            }
+            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+            handle.flush()
+            print(f"    {index}/{len(items)} {item.item_id}: correct={correct}, {elapsed:.1f}s")
+    _write_summary(jsonl_path, args.output / "summary.csv")
+    print(f"[5/5] Results saved to {args.output.resolve()}")
+
+
+def main() -> None:
+    run(_arguments())
+
+
+if __name__ == "__main__":
+    main()
+
