@@ -80,4 +80,5 @@ Sunum hazırlanırken makaledeki her theorem ve remark ayrı ayrı ele alınacak
 - Yarım kalan `full-tasks-001` koşusu yöntem üstünlüğü kanıtlamaz: direct ve text tamamlandı, latent hücrelerin yalnızca 46/72'si üretildi.
 - LaTeX biçimindeki doğru kesirler düz metin `answer_mentioned` kontrolünde yanlış negatif üretti. Slaytta otomatik string eşlemenin değil, normalize edilmiş veya manuel değerlendirmenin esas alınması gerektiği belirtilmeli.
 - Yeni protokol accuracy yanında model/alignment yükleme süresi, koşul süresi, prompt/latent/output token bütçesi ve throughput raporlayacak. Böylece latent yaklaşımın yalnızca doğruluğu değil hesaplama maliyeti de karşılaştırılacak.
+- Yeni `latent-0` kontrolü expert prompt'ları ile KV aktarımını koruyup aligned latent vektör eklemiyor. Böylece latent-1 ile arasındaki fark, latent adımın prompt/cache etkisinden ayrılmış marjinal katkısı olarak yorumlanabilir.
 

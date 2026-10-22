@@ -322,4 +322,6 @@ Serbest text reasoning doğru `48` sonucunu bulurken latent 1/3/5 koşulları `4
 - Tamamlanan latent satırlarında cevaplar basit görevlerde direct/text ile büyük ölçüde aynı kaldı; bu ara koşu latent yöntemin üstünlüğünü göstermiyor. Ayrıca koşu eksik olduğu için yöntemler arasında nihai accuracy karşılaştırması yapılmamalıdır.
 - Yeni varsayılan protokol seed sweep yerine greedy tek koşu, 10 daha zor ve yeniden yazılmış görev, latent adım sweep'i `1/5/10`, ayrıntılı süre ve token muhasebesi kullanır.
 - Qwen3-8B alignment matrisleri yaklaşık 64 MiB olduğu için `.pt` artefact'ları Git LFS kapsamına alındı.
+- Validity kontrolü sonrasında sweep'e `latent-0` eklendi. Bu koşul expert prompt'ları ve KV aktarımını koruyup latent vektör eklemediği için latent adımın etkisini prompt/cache etkisinden ayırır.
+- Direct prompt kısa ve doğrudan cevap isteyecek şekilde text reasoning prompt'undan ayrıştırıldı; katı bir final-answer formatı zorunlu tutulmadı.
 

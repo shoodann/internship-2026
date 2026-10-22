@@ -207,10 +207,10 @@ Bu koşu direct, latent+judger ve visible text reasoning sonuçlarını karşıl
 
 ### 6. Kontrollü zor görev deneyi
 
-Varsayılan koşu, benchmark ailelerinden esinlenilerek yeniden yazılmış 10 zor görevi direct, visible text ve latent-1/5/10 koşullarında birer kez çalıştırır. Greedy decoding (`temperature=0`) kullandığı için seed bir deney ekseni değildir; yalnızca geriye dönük CLI uyumluluğu ve yeniden üretilebilirlik metadata'sı olarak tek değer tutulur.
+Varsayılan koşu, benchmark ailelerinden esinlenilerek yeniden yazılmış 10 zor görevi direct, visible text ve latent-0/1/5/10 koşullarında birer kez çalıştırır. Greedy decoding (`temperature=0`) kullandığı için seed bir deney ekseni değildir; yalnızca geriye dönük CLI uyumluluğu ve yeniden üretilebilirlik metadata'sı olarak tek değer tutulur.
 
 ```powershell
-.\.venv-cuda\Scripts\python.exe -u -m latentmas_experiments.run_rescue_experiment --model Qwen/Qwen3-8B --backend cuda --alignment experiments/qwen3-8b/alignment-official-001/alignment_matrix.pt --step-sweep 1 5 10 --phases direct text latent --temperature 0 --max-answer-tokens 1024 --max-text-tokens 1024 --output experiments/qwen3-8b/hard-suite-001
+.\.venv-cuda\Scripts\python.exe -u -m latentmas_experiments.run_rescue_experiment --model Qwen/Qwen3-8B --backend cuda --alignment experiments/qwen3-8b/alignment-official-001/alignment_matrix.pt --step-sweep 0 1 5 10 --phases direct text latent --temperature 0 --max-answer-tokens 1024 --max-text-tokens 1024 --output experiments/qwen3-8b/hard-suite-001
 ```
 
 Önce kısa pilot istenirse aynı komuta `--task-ids hard-crt-001` eklenir. Her tamamlanan cevap sonrasında `.partial.csv` checkpoint yazılır. Zor suite; [MATH](https://github.com/hendrycks/math) yarışma matematiği kapsamı ile [BIG-Bench multistep arithmetic](https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/multistep_arithmetic) yaklaşımını örnek alır, fakat sorular bu proje için yeniden yazılmıştır ve benchmark kayıtlarının doğrudan kopyası değildir.
@@ -226,6 +226,8 @@ Varsayılan koşu, benchmark ailelerinden esinlenilerek yeniden yazılmış 10 z
 - `--temperature`, `--top-p`: Sampling parametreleri; `temperature=0` deterministik greedy decoding seçer
 - `--max-answer-tokens`, `--max-text-tokens`: Runaway güvenlik tavanları
 - `--output`: Yeni ve benzersiz deney klasörü
+
+`latent-0`, üç expert'in prompt forward-pass'lerini ve KV-cache aktarımını korur fakat aligned latent vektör eklemez. Bu kontrol sayesinde `latent-1 - latent-0` farkı, ek bir latent adımın marjinal etkisi olarak yorumlanabilir. Direct koşulu kısa ve doğrudan cevap ister; text koşulu ise görünür çözüm ve doğrulama ister. İki kontrol aynı davranışı teşvik etmez.
 
 ## Üretilen artefact'lar
 

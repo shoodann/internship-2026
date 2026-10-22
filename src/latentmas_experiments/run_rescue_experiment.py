@@ -31,9 +31,10 @@ EXPERTS = [
     ("verifier", "Independently verify the mathematical setup and detect likely mistakes."),
     ("critic", "Critique the preceding latent work and preserve only the correct solution information."),
 ]
-DIRECT_PROMPT = "Answer the mathematical question as well as you can."
+DIRECT_PROMPT = "Answer the question directly and concisely. Do not provide a detailed derivation unless necessary."
 TEXT_PROMPT = "Solve the mathematical question visibly and verify the calculation."
 JUDGER_PROMPT = "Use the preceding experts' latent information and answer the mathematical question as well as you can."
+DEFAULT_STEP_SWEEP = [0, 1, 5, 10]
 
 
 def render_inputs(tokenizer, question: str, system_prompt: str, device, suffix: str = ""):
@@ -212,6 +213,8 @@ def checkpoint(output: Path, generations, diagnostics, top_tokens):
 
 
 def run(args):
+    if any(step < 0 for step in args.step_sweep):
+        raise ValueError("Latent step counts must be zero or positive.")
     experiment_started_at = datetime.now(timezone.utc)
     experiment_started = time.perf_counter()
     print(f"[1/8] Loading model: {args.model}")
@@ -370,7 +373,7 @@ def main():
     parser.add_argument("--backend", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--alignment", type=Path, default=Path("experiments/qwen3-8b/alignment-official-001/alignment_matrix.pt"))
     parser.add_argument("--task-ids", nargs="+", default=HARD_TASK_IDS)
-    parser.add_argument("--step-sweep", type=int, nargs="+", default=[1, 5, 10])
+    parser.add_argument("--step-sweep", type=int, nargs="+", default=DEFAULT_STEP_SWEEP)
     parser.add_argument("--seeds", type=int, nargs="+", default=[11], help="Sampling reproducibility seed; pass multiple values only for an explicit repeat study.")
     parser.add_argument("--phases", nargs="+", choices=("direct", "text", "latent"), default=["direct", "text", "latent"])
     parser.add_argument("--temperature", type=float, default=0.0, help="Use 0 for deterministic greedy decoding.")
