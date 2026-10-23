@@ -1,4 +1,4 @@
-"""Run the pinned official LatentMAS methods on deterministic benchmark subsets. Results are appended after every item so Colab interruptions can resume without losing completed generations."""
+"""Run the pinned official LatentMAS methods on deterministic benchmark subsets. Results are appended after every item so interrupted experiments can resume without losing completed generations."""
 
 from __future__ import annotations
 

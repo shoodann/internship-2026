@@ -1,4 +1,4 @@
-# Resmî LatentMAS — Colab Deneyleri
+# Resmî LatentMAS — RTX 5090 Deneyleri
 
 Bu akış, yazarların LatentMAS implementasyonunu değiştirmeden yeni benchmarklarda çalıştırır. Proje katmanı yalnızca veri yükleme, cevap puanlama, ölçüm ve kesintiden devam işlerini üstlenir.
 
@@ -27,42 +27,28 @@ Upstream commit:
 
 Dataset revision'ları da kod içinde tam commit hashleriyle sabitlenmiştir. Her koşunun bütün ayarları `manifest.json` dosyasına yazılır.
 
-## Colab kurulumu
+## Windows kurulumu
 
-Colab runtime türünü GPU olarak seç. Ardından:
-
-```bash
-!git clone --branch official-latentmas-colab https://github.com/shoodann/internship-2026.git
-%cd internship-2026
-!python -m pip install --upgrade pip
-!python -m pip install -r requirements-colab.txt
-!python scripts/setup_official_latentmas.py
+```powershell
+git clone --branch cuda-rtx5090 https://github.com/shoodann/internship-2026.git
+cd internship-2026
+py -3.12 -m venv .venv-cuda
+.\.venv-cuda\Scripts\python.exe -m pip install --upgrade pip
+.\.venv-cuda\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv-cuda\Scripts\python.exe scripts\setup_official_latentmas.py
 ```
 
 GPU ve upstream doğrulaması:
 
-```bash
-!nvidia-smi
-!python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
-!git -C external/LatentMAS rev-parse HEAD
+```powershell
+nvidia-smi
+.\.venv-cuda\Scripts\python.exe -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0), torch.cuda.is_bf16_supported())"
+git -C external/LatentMAS rev-parse HEAD
 ```
 
-## Google Drive çıktıları
+Model ve datasetler ilk çalıştırmada Hugging Face üzerinden otomatik indirilir. Model cache'i kullanıcı profilindeki Hugging Face cache dizininde, sonuçlar ise repo içindeki `experiments/official-*` klasörlerinde tutulur.
 
-Drive'ı bağla:
-
-```python
-from google.colab import drive
-drive.mount("/content/drive")
-```
-
-Önerilen sonuç kökü:
-
-```bash
-%env LATENTMAS_RESULTS=/content/drive/MyDrive/LatentMAS/experiments
-```
-
-Her tamamlanan soru `results.jsonl` dosyasına anında eklenir. Runtime koparsa aynı komutu yeniden çalıştırmak tamamlanmış `item_id` değerlerini atlayarak devam eder. Özet tablo `summary.csv` olarak yazılır.
+Her tamamlanan soru `results.jsonl` dosyasına anında eklenir. Süreç kesilirse aynı komutu yeniden çalıştırmak tamamlanmış `item_id` değerlerini atlayarak devam eder. Özet tablo `summary.csv` olarak yazılır.
 
 ## Smoke test
 
@@ -70,22 +56,30 @@ Her tamamlanan soru `results.jsonl` dosyasına anında eklenir. Runtime koparsa 
 
 Örnek MATH-500 komutları:
 
-```bash
-!python -m latentmas_official.run --benchmark math500 --method baseline \
-  --model Qwen/Qwen3-8B --samples 5 --smoke --max-new-tokens 2048 \
-  --output "$LATENTMAS_RESULTS/smoke/math500/baseline"
+```powershell
+.\.venv-cuda\Scripts\python.exe -m latentmas_official.run --benchmark math500 --method baseline `
+  --model Qwen/Qwen3-8B --samples 5 --smoke --max-new-tokens 2048 `
+  --output experiments/official-smoke/math500/baseline
 
-!python -m latentmas_official.run --benchmark math500 --method text_mas \
-  --model Qwen/Qwen3-8B --samples 5 --smoke --max-new-tokens 2048 \
-  --output "$LATENTMAS_RESULTS/smoke/math500/text-mas"
+.\.venv-cuda\Scripts\python.exe -m latentmas_official.run --benchmark math500 --method text_mas `
+  --model Qwen/Qwen3-8B --samples 5 --smoke --max-new-tokens 2048 `
+  --output experiments/official-smoke/math500/text-mas
 
-!python -m latentmas_official.run --benchmark math500 --method latent_mas \
-  --model Qwen/Qwen3-8B --samples 5 --smoke --latent-steps 10 \
-  --max-new-tokens 2048 --latent-space-realign \
-  --output "$LATENTMAS_RESULTS/smoke/math500/latent-mas-s10-realign"
+.\.venv-cuda\Scripts\python.exe -m latentmas_official.run --benchmark math500 --method latent_mas `
+  --model Qwen/Qwen3-8B --samples 5 --smoke --latent-steps 10 `
+  --max-new-tokens 2048 --latent-space-realign `
+  --output experiments/official-smoke/math500/latent-mas-s10-realign
 ```
 
 Aynı komutlarda `--benchmark` değerini `bbeh`, `musr` ve `cruxeval_o` olarak değiştir.
+
+Dört benchmark ve üç yöntemin tamamını sırayla çalıştıran tek komut:
+
+```powershell
+.\scripts\run_official_smoke.ps1
+```
+
+Script her koşunun başlangıcını ve sonuç klasörünü terminale yazar; bir koşu hata verirse sonraki koşuya geçmeden durur.
 
 Smoke testte kontrol edilecekler:
 
@@ -100,11 +94,11 @@ Smoke testte kontrol edilecekler:
 
 Smoke test doğrulandıktan sonra `--smoke` kaldırılır ve `--samples 100` kullanılır:
 
-```bash
-!python -m latentmas_official.run --benchmark musr --method latent_mas \
-  --model Qwen/Qwen3-8B --samples 100 --seed 42 --latent-steps 10 \
-  --max-new-tokens 2048 --latent-space-realign \
-  --output "$LATENTMAS_RESULTS/final/musr/latent-mas-s10-realign"
+```powershell
+.\.venv-cuda\Scripts\python.exe -m latentmas_official.run --benchmark musr --method latent_mas `
+  --model Qwen/Qwen3-8B --samples 100 --seed 42 --latent-steps 10 `
+  --max-new-tokens 2048 --latent-space-realign `
+  --output experiments/official-final/musr/latent-mas-s10-realign
 ```
 
 ## Kontrollü deney kuralları
@@ -128,5 +122,5 @@ Smoke test doğrulandıktan sonra `--smoke` kaldırılır ve `--samples 100` kul
 - Peak CUDA allocation
 - Latent step ve realignment ayarı
 
-Model ağırlıkları ve Hugging Face cache dosyaları Git'e eklenmez. Drive'daki nihai JSONL/CSV sonuçları daha sonra seçilerek `experiments/` altında repoya alınabilir.
+Model ağırlıkları ve Hugging Face cache dosyaları Git'e eklenmez. Nihai JSONL/CSV sonuçları `experiments/` altında oluşur ve incelemeden sonra seçilerek Git'e alınabilir.
 
