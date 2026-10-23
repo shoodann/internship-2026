@@ -103,6 +103,10 @@ def _write_summary(jsonl_path: Path, csv_path: Path) -> None:
 
 
 def run(args: argparse.Namespace) -> None:
+    if args.benchmark == "math500":
+        from .scoring import preflight
+
+        preflight()
     sample_count = min(args.samples, 5) if args.smoke else args.samples
     print(f"[1/5] Loading {sample_count} deterministic {args.benchmark} samples")
     items = load_benchmark(args.benchmark, sample_count, args.seed)
@@ -146,7 +150,13 @@ def run(args: argparse.Namespace) -> None:
             official_result = method.run_batch([item.official_item()])[0]
             elapsed = time.perf_counter() - started
             raw = str(official_result.get("raw_prediction", ""))
-            correct, prediction = score_prediction(item, raw)
+            scoring_error = None
+            try:
+                correct, prediction = score_prediction(item, raw)
+            except Exception as exc:
+                correct, prediction = None, ""
+                scoring_error = f"{type(exc).__name__}: {exc}"
+                print(f"    Scoring error; raw answer preserved: {scoring_error}", flush=True)
             output_tokens = sum(
                 len(model.tokenizer.encode(str(agent.get("output", "")), add_special_tokens=False))
                 for agent in official_result.get("agents", [])
@@ -167,6 +177,7 @@ def run(args: argparse.Namespace) -> None:
                 "latent_steps": args.latent_steps if args.method == "latent_mas" else None,
                 "latent_space_realign": args.latent_space_realign,
                 "correct": correct,
+                "scoring_error": scoring_error,
                 "prediction": prediction,
                 "gold": item.gold,
                 "question": item.question,

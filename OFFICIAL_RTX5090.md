@@ -52,6 +52,20 @@ Her tamamlanan soru `results.jsonl` dosyasına anında eklenir. Süreç kesilirs
 
 ## Smoke test
 
+GPU koşusundan önce Windows puanlayıcı kontrolü:
+
+```powershell
+.\.venv-cuda\Scripts\python.exe -m latentmas_official.scoring
+```
+
+Kontrol doğru ve yanlış bir cevabı sınar. MATH-500 runner da bunu model yüklemeden önce otomatik çalıştırır; başarısızsa GPU deneyi başlamaz. Math-Verify bağımsız bir Python sürecinde çalışır; iç multiprocessing timeout'ları kapatılır ve ana süreç 30 saniyelik sınırı uygular. Böylece Windows spawn/handle yoluna ihtiyaç kalmaz. Bu kontrolün başarısız olması kuruluma ait stderr ile görünür.
+
+Soru puanlanırken hata oluşursa ham cevap korunur, `correct=null` ve `scoring_error` kaydedilir. Bu kayıtlar yanlış cevap sayılmamalıdır; toplu rapor tamamlanma kontrolünü başarısız yapar ve doğrulukları geçici kabul eder. Eski smoke sonuçlarını yeni testle karıştırmamak için farklı çıktı klasörü kullan; eski cevapları silme:
+
+```powershell
+.\.venv-cuda\Scripts\python.exe -m latentmas_official.run --benchmark math500 --method baseline --samples 5 --smoke --output experiments/official-smoke-fixed/math500/baseline
+```
+
 Önce her benchmarktan beş örnek ve üç yöntem çalıştırılır. `--smoke`, `--samples` daha yüksek olsa bile koşuyu beş örnekle sınırlar.
 
 Örnek MATH-500 komutları:

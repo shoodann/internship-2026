@@ -37,6 +37,9 @@ def build_report(root: Path, expected_samples: int) -> None:
         for method in METHODS:
             records = _read_records(root / benchmark / method / "results.jsonl")
             records = list({str(record["item_id"]): record for record in records}.values())
+            errors = sum(record.get("correct") is None or bool(record.get("scoring_error")) for record in records)
+            if errors:
+                incomplete.append(f"{benchmark}/{method}: {errors} scoring errors; accuracy is provisional")
             all_records.extend(records)
             if len(records) != expected_samples:
                 incomplete.append(f"{benchmark}/{method}: {len(records)}/{expected_samples}")
@@ -48,6 +51,7 @@ def build_report(root: Path, expected_samples: int) -> None:
                 "method": method,
                 "completed": len(records),
                 "expected": expected_samples,
+                "scoring_errors": errors,
                 "accuracy": round(correct / len(records), 4) if records else "",
                 "correct": correct,
                 "elapsed_sec": round(elapsed, 2),
@@ -58,7 +62,7 @@ def build_report(root: Path, expected_samples: int) -> None:
             })
 
     fields = (
-        "benchmark", "method", "completed", "expected", "accuracy", "correct",
+        "benchmark", "method", "completed", "expected", "scoring_errors", "accuracy", "correct",
         "elapsed_sec", "mean_sec_per_item", "output_tokens", "mean_output_tokens", "mean_peak_gpu_mb",
     )
     _write_csv(report_dir / "condition_summary.csv", summary_rows, fields)

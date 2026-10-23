@@ -214,13 +214,9 @@ def score_prediction(item: BenchmarkItem, prediction: str) -> tuple[bool, str]:
     parsed = _normalize(prediction)
     gold = _normalize(item.gold)
     if item.benchmark == "math500":
-        try:
-            from math_verify import parse, verify
+        from .scoring import verify_math
 
-            verified = bool(verify(parse(f"${item.gold}$"), parse(prediction)))
-            return verified, parsed
-        except (ImportError, ValueError, TypeError):
-            return parsed == gold, parsed
+        return verify_math(item.gold, prediction), parsed
     if item.benchmark == "musr":
         match = re.search(r"\b([a-e])\b", parsed)
         parsed = match.group(1) if match else parsed
