@@ -15,6 +15,14 @@ python -m latentmas_official.run --benchmark math500 --method latent_mas \
   --latent-space-realign --output experiments/official-smoke/math500-latent
 ```
 
+Smoke test başarılı olduktan sonra dört benchmark ve üç yöntemdeki 100'er soruluk tam karşılaştırma:
+
+```powershell
+.\scripts\run_official_full.ps1
+```
+
+Komut kesilirse aynı şekilde yeniden çalıştırılarak kaldığı yerden devam eder. Sonunda kapsam, doğruluk, süre, token ve GPU bellek özetleri `experiments/official-final/reports/` altında otomatik oluşturulur.
+
 # Önceki özel CUDA white-box deneyleri
 
 Bu dal, *Latent Collaboration in Multi-Agent Systems* makalesindeki latent thought generation, input-output alignment ve KV-cache tabanlı çalışma belleği mekanizmalarını NVIDIA CUDA üzerinde incelemek için hazırlanmıştır. Varsayılan hedef tek bir RTX 5090 ve `Qwen/Qwen3-8B` modelidir.

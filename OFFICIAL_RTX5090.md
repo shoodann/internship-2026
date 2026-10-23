@@ -92,13 +92,40 @@ Smoke testte kontrol edilecekler:
 
 ## Final koşu
 
-Smoke test doğrulandıktan sonra `--smoke` kaldırılır ve `--samples 100` kullanılır:
+Smoke test doğrulandıktan sonra tam karşılaştırmayı tek komutla başlat:
+
+```powershell
+.\scripts\run_official_full.ps1
+```
+
+Bu script dört benchmark × üç yöntem × 100 soru, yani toplam 1.200 örnek-yöntem koşusu çalıştırır. Sıra `baseline → text_mas → latent_mas` şeklindedir. Bütün koşullarda aynı seed ile aynı benchmark altkümesi kullanılır.
+
+Bir hata veya elektrik kesintisi olursa aynı komutu tekrar çalıştır. Runner mevcut `results.jsonl` dosyalarını okuyup bitmiş soruları atlar; tamamlanan yöntemleri yeniden üretmez. Farklı bir model veya örnek sayısı gerektiğinde:
+
+```powershell
+.\scripts\run_official_full.ps1 -Model "Qwen/Qwen3-8B" -Samples 100 -Seed 42
+```
+
+Tek bir koşuyu elle çalıştırmak için `--smoke` kaldırılır ve `--samples 100` kullanılır:
 
 ```powershell
 .\.venv-cuda\Scripts\python.exe -m latentmas_official.run --benchmark musr --method latent_mas `
   --model Qwen/Qwen3-8B --samples 100 --seed 42 --latent-steps 10 `
   --max-new-tokens 2048 --latent-space-realign `
   --output experiments/official-final/musr/latent-mas-s10-realign
+```
+
+Tamamlandığında şu birleşik raporlar otomatik oluşur:
+
+- `experiments/official-final/reports/completion.json`: 12 koşulun gerçekten 100/100 tamamlanma kontrolü
+- `experiments/official-final/reports/condition_summary.csv`: benchmark × yöntem doğruluk, süre, token ve GPU bellek özeti
+- `experiments/official-final/reports/method_summary.csv`: üç yöntemin bütün benchmarklardaki toplu karşılaştırması
+
+Tam koşu sırasında ilerlemeyi görmek için ikinci bir PowerShell penceresinde:
+
+```powershell
+Get-ChildItem experiments/official-final -Recurse -Filter results.jsonl |
+  ForEach-Object { "{0}: {1} satır" -f $_.Directory.Name, (Get-Content $_.FullName).Count }
 ```
 
 ## Kontrollü deney kuralları
