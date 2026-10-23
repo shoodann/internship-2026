@@ -1,6 +1,6 @@
 # LatentMAS Experiments
 
-Güncel BBEH / Qwen3-4B / 4096 token deneyi: [BBEH_4B.md](BBEH_4B.md). Git güncelleme, üç soruluk smoke, 25 soruluk full ve aktivasyon grafikleri bu rehberde.
+Güncel CRUXEval-O / Qwen3-4B / 4096 token deneyi: [CRUXEVAL_4B.md](CRUXEVAL_4B.md). Git güncelleme, üç soruluk smoke, 25 soruluk full ve aktivasyon grafikleri bu rehberde. Önceki BBEH akışı [BBEH_4B.md](BBEH_4B.md) içinde korunmaktadır.
 
 > Bu dalın yeni ana akışı, upstream LatentMAS implementasyonuna sabitlenmiş RTX 5090 replikasyonudur. Kurulum, smoke test ve yeni benchmark komutları için [OFFICIAL_RTX5090.md](OFFICIAL_RTX5090.md) belgesini izle. Aşağıdaki white-box bölümü önceki özel deneyleri belgelemek için korunmaktadır.
 
