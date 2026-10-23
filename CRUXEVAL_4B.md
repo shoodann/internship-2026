@@ -1,5 +1,9 @@
 # CRUXEval-O — Qwen3-4B
 
+Güncel sürüm `002`: LatentMAS son çözücüsünde `enable_thinking=False` kullanılır ve yalnızca final cevap istenir. Planner, critic ve refiner aynı resmî promptlarla 10'ar latent adım yapar. Baseline ve TextMAS metinsel reasoning kullanır. Bu son çözücü ayarı, resmî varsayılan akışa göre açık bir deney değişikliğidir; manifestte `direct_latent_final=true` kaydedilir. Modelin açıklama yazmaması talep edilir; ham çıktı yine kontrol edilmelidir. Bu ayar modelin bütün iç hesaplamalarını kapatmak anlamına gelmez.
+
+Güncel script `experiments/cruxeval-o-qwen3-4b-smoke-002` ve `experiments/cruxeval-o-qwen3-4b-full-002` klasörlerini kullanır. Aşağıdaki `001` yolları önceki sürüme aittir; grafik komutunda da `002` kullan.
+
 Güncel deney, kısa Python fonksiyonlarının dönüş değerini tahmin eder. Kod üretme veya kod çalıştırma benchmarkı değildir. 25 rastgele soru seed 67 ile bir kez seçilir; üç yöntem aynı listeyi kullanır. Qwen3-4B, batch=1, agent başına 4096 token ve 10 latent adım kullanılır. Upstream resmî implementasyon değişmez; matematik prompt ailesine veri adaptörüyle bağlanır. Puanlama elle yapılır.
 
 ## Güncelleme

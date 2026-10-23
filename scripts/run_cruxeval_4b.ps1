@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = "Stop"
 Set-Location (Join-Path $PSScriptRoot "..")
 $samples = if ($Stage -eq "Smoke") { 3 } else { 25 }
-$root = if ($Stage -eq "Smoke") { "experiments/cruxeval-o-qwen3-4b-smoke-001" } else { "experiments/cruxeval-o-qwen3-4b-full-001" }
+$root = if ($Stage -eq "Smoke") { "experiments/cruxeval-o-qwen3-4b-smoke-002" } else { "experiments/cruxeval-o-qwen3-4b-full-002" }
 $methods = @("baseline", "text_mas", "latent_mas")
 Write-Host "CRUXEval-O $Stage : $samples questions x 3 methods, 4096 tokens per text generation"
 Write-Host "Predicting return values without executing generated code. Manual grading. Output: $root"
@@ -28,7 +28,7 @@ try {
             "--manual-scoring", "--capture-diagnostics",
             "--output", "$root/$method"
         )
-        if ($method -eq "latent_mas") { $arguments += "--latent-space-realign" }
+        if ($method -eq "latent_mas") { $arguments += @("--latent-space-realign", "--direct-latent-final") }
         & $Python @arguments
         if ($LASTEXITCODE -ne 0) { throw "$method failed. Fix the error and rerun to resume." }
     }

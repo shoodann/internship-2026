@@ -37,6 +37,7 @@ def _arguments() -> argparse.Namespace:
     parser.add_argument("--manual-scoring", action="store_true")
     parser.add_argument("--capture-diagnostics", action="store_true")
     parser.add_argument("--selection-samples", type=int, default=None)
+    parser.add_argument("--direct-latent-final", action="store_true")
     return parser.parse_args()
 
 
@@ -68,6 +69,12 @@ def _build_method(args: argparse.Namespace, item: BenchmarkItem, modules):
     models, baseline, text_mas, latent_mas, _ = modules
     official_args = _official_args(args, item.prompt_family)
     model = models.ModelWrapper(args.model, args.device, use_vllm=False, args=official_args)
+    if args.direct_latent_final:
+        if args.method != "latent_mas" or args.prompt != "sequential" or args.think:
+            raise ValueError("Direct latent final requires sequential latent_mas and --think disabled")
+        from .final_answer import install_direct_final
+
+        install_direct_final(model)
     common = dict(temperature=args.temperature, top_p=args.top_p, generate_bs=1, args=official_args)
     if args.method == "baseline":
         return model, baseline.BaselineMethod(model, max_new_tokens=args.max_new_tokens, **common)
@@ -149,6 +156,7 @@ def run(args: argparse.Namespace) -> None:
         "torch_version": torch.__version__,
         "gpu": torch.cuda.get_device_name() if torch.cuda.is_available() else None,
         "measurement_version": 1,
+        "direct_latent_final": args.direct_latent_final,
     }
     manifest_path = args.output / "manifest.json"
     if manifest_path.exists() and json.loads(manifest_path.read_text(encoding="utf-8")) != manifest:
