@@ -34,6 +34,9 @@ def _arguments() -> argparse.Namespace:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--upstream", type=Path, default=Path("external/LatentMAS"))
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--manual-scoring", action="store_true")
+    parser.add_argument("--capture-diagnostics", action="store_true")
+    parser.add_argument("--selection-samples", type=int, default=None)
     return parser.parse_args()
 
 
@@ -95,6 +98,7 @@ def _write_summary(jsonl_path: Path, csv_path: Path) -> None:
         "item_id", "benchmark", "group", "method", "latent_steps", "correct",
         "prediction", "gold", "elapsed_sec", "output_tokens", "peak_gpu_mb",
         "prompt_tokens", "final_answer_tokens",
+        "evaluation_status", "open_think", "question_to_first_final_token_sec",
     )
     with csv_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -103,13 +107,13 @@ def _write_summary(jsonl_path: Path, csv_path: Path) -> None:
 
 
 def run(args: argparse.Namespace) -> None:
-    if args.benchmark == "math500":
+    if args.benchmark == "math500" and not args.manual_scoring:
         from .scoring import preflight
 
         preflight()
     sample_count = min(args.samples, 5) if args.smoke else args.samples
     print(f"[1/5] Loading {sample_count} deterministic {args.benchmark} samples")
-    items = load_benchmark(args.benchmark, sample_count, args.seed)
+    items = load_benchmark(args.benchmark, args.selection_samples or sample_count, args.seed)[:sample_count]
     prompt_families = {item.prompt_family for item in items}
     if len(prompt_families) != 1:
         raise RuntimeError("A run must use one official prompt family")
@@ -117,6 +121,11 @@ def run(args: argparse.Namespace) -> None:
     modules = load_official_modules(args.upstream.resolve())
     modules[-1].set_seed(args.seed)
     model, method = _build_method(args, items[0], modules)
+    diagnostics = None
+    if args.capture_diagnostics:
+        from .diagnostics import Diagnostics
+
+        diagnostics = Diagnostics(model, args.output / "activations")
     args.output.mkdir(parents=True, exist_ok=True)
     manifest = {
         "upstream_commit": UPSTREAM_COMMIT,
@@ -132,8 +141,19 @@ def run(args: argparse.Namespace) -> None:
         "max_new_tokens": args.max_new_tokens,
         "temperature": args.temperature,
         "top_p": args.top_p,
+        "manual_scoring": args.manual_scoring,
+        "capture_diagnostics": args.capture_diagnostics,
+        "think": args.think,
+        "selection_samples": args.selection_samples,
+        "item_ids": [item.item_id for item in items],
+        "torch_version": torch.__version__,
+        "gpu": torch.cuda.get_device_name() if torch.cuda.is_available() else None,
+        "measurement_version": 1,
     }
-    (args.output / "manifest.json").write_text(
+    manifest_path = args.output / "manifest.json"
+    if manifest_path.exists() and json.loads(manifest_path.read_text(encoding="utf-8")) != manifest:
+        raise RuntimeError("Existing output has different settings; use a new output directory")
+    manifest_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     jsonl_path = args.output / "results.jsonl"
@@ -147,12 +167,14 @@ def run(args: argparse.Namespace) -> None:
             if torch.cuda.is_available():
                 torch.cuda.reset_peak_memory_stats()
             started = time.perf_counter()
+            if diagnostics:
+                diagnostics.reset()
             official_result = method.run_batch([item.official_item()])[0]
             elapsed = time.perf_counter() - started
             raw = str(official_result.get("raw_prediction", ""))
             scoring_error = None
             try:
-                correct, prediction = score_prediction(item, raw)
+                correct, prediction = (None, "") if args.manual_scoring else score_prediction(item, raw)
             except Exception as exc:
                 correct, prediction = None, ""
                 scoring_error = f"{type(exc).__name__}: {exc}"
@@ -162,7 +184,7 @@ def run(args: argparse.Namespace) -> None:
                 for agent in official_result.get("agents", [])
             )
             prompt_tokens = sum(
-                len(agent.get("input_ids", [])) for agent in official_result.get("agents", [])
+                len(agent.get("input_ids", "").split()) if isinstance(agent.get("input_ids"), str) else len(agent.get("input_ids", [])) for agent in official_result.get("agents", [])
             )
             final_answer_tokens = len(model.tokenizer.encode(raw, add_special_tokens=False))
             peak_gpu_mb = (
@@ -178,6 +200,11 @@ def run(args: argparse.Namespace) -> None:
                 "latent_space_realign": args.latent_space_realign,
                 "correct": correct,
                 "scoring_error": scoring_error,
+                "evaluation_status": "pending_manual" if args.manual_scoring else ("scoring_error" if scoring_error else "automatic"),
+                "activation_file": diagnostics.save(index) if diagnostics else None,
+                "generation_calls": diagnostics.generations if diagnostics else [],
+                "question_to_first_final_token_sec": diagnostics.generations[-1]["question_to_first_token_sec"] if diagnostics and diagnostics.generations else None,
+                "open_think": "<think>" in raw and "</think>" not in raw,
                 "prediction": prediction,
                 "gold": item.gold,
                 "question": item.question,
@@ -194,6 +221,10 @@ def run(args: argparse.Namespace) -> None:
             handle.flush()
             print(f"    {index}/{len(items)} {item.item_id}: correct={correct}, {elapsed:.1f}s")
     _write_summary(jsonl_path, args.output / "summary.csv")
+    if diagnostics and args.method == "latent_mas":
+        from .plot_alignment import plot
+
+        plot(args.output / "activations")
     print(f"[5/5] Results saved to {args.output.resolve()}")
 
 
