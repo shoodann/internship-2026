@@ -1,0 +1,27 @@
+{
+  "upstream_commit": "9a9e4d331eb11430bd9e64754c6b252b06d73031",
+  "dataset_revision": "08e07a803851822c04399782ece3c4a07ce419f9",
+  "benchmark": "bbeh",
+  "method": "text_mas",
+  "model": "Qwen/Qwen3-4B",
+  "samples": 3,
+  "seed": 67,
+  "latent_steps": null,
+  "latent_space_realign": false,
+  "prompt": "sequential",
+  "max_new_tokens": 4096,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "manual_scoring": true,
+  "capture_diagnostics": true,
+  "think": false,
+  "selection_samples": 25,
+  "item_ids": [
+    "bbeh-0000",
+    "bbeh-0001",
+    "bbeh-0002"
+  ],
+  "torch_version": "2.9.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "measurement_version": 1
+}

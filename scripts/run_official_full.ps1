@@ -5,8 +5,8 @@ Runs the complete official comparison after the smoke suite succeeds. The script
 param(
     [string]$Python = ".\.venv-cuda\Scripts\python.exe",
     [string]$Model = "Qwen/Qwen3-8B",
-    [int]$Samples = 100,
-    [int]$Seed = 42,
+    [int]$Samples = 25,
+    [int]$Seed = 67,
     [string]$OutputRoot = "experiments/official-final"
 )
 

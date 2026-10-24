@@ -1,0 +1,4 @@
+item_id,benchmark,group,method,latent_steps,correct,prediction,gold,elapsed_sec,output_tokens,peak_gpu_mb,prompt_tokens,final_answer_tokens,evaluation_status,open_think,question_to_first_final_token_sec
+bbeh-0000,bbeh,sarc triples,text_mas,,,,"0,0,1",151.5843,2862,10993.04,6877,524,pending_manual,False,124.2467947001569
+bbeh-0001,bbeh,multistep arithmetic,text_mas,,,,30,1228.3295,12868,44800.53,22861,2554,pending_manual,False,1093.639665399678
+bbeh-0002,bbeh,hyperbaton,text_mas,,,,B,1491.082,10624,41196.32,25001,1130,pending_manual,False,1432.2908135000616

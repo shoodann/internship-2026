@@ -1,0 +1,26 @@
+item_id,benchmark,group,method,latent_steps,correct,prediction,gold,elapsed_sec,output_tokens,peak_gpu_mb,prompt_tokens,final_answer_tokens
+test/intermediate_algebra/362.json,math500,Intermediate Algebra::4,latent_mas,10,False,y² = (10 -√41)^2 =100 -20√,40,118.1687,2048,16250.56,775,2048
+test/algebra/892.json,math500,Algebra::5,latent_mas,10,False,so the solution for a <0 is -1 < a < 0. but in this case the inequality,2,115.4408,2048,16255.92,803,2048
+test/algebra/1787.json,math500,Algebra::2,latent_mas,10,True,8,8,31.4468,549,15942.18,699,549
+test/intermediate_algebra/1102.json,math500,Intermediate Algebra::1,latent_mas,10,True,1-2,"-2,1",98.1637,1760,16165.58,631,1760
+test/number_theory/753.json,math500,Number Theory::4,latent_mas,10,True,the,13,114.455,2048,16223.1,615,2048
+test/geometry/967.json,math500,Geometry::3,latent_mas,10,True,72,72,35.2814,607,15932.41,591,607
+test/geometry/1140.json,math500,Geometry::5,latent_mas,10,False,alternatively using coordinates once we have coordinates of c as (64/17 y). then since ac is 8 x² + y²=64. so (64/17)^2 + y²=64. let me compute y. (64/17)^2 = 4096/289. so y²=64 - 4096/289. convert 64 to 64*289/289= 18496/289. so y²= (18496 - 4096)/289= 14400/289. so y= sqrt(14400/289)= 120,\frac{3840}{289},114.6068,2048,16231.06,679,2048
+test/intermediate_algebra/446.json,math500,Intermediate Algebra::3,latent_mas,10,True,9,9,68.5473,1234,16070.13,595,1234
+test/intermediate_algebra/2022.json,math500,Intermediate Algebra::5,latent_mas,10,False,(1/n)^{1/6} ≤ 1/2 → 1/n ≤ (1/2)^6 → 1/n ≤ 1,64,114.1848,2048,16271.61,863,2048
+test/geometry/248.json,math500,Geometry::2,latent_mas,10,True,5,5,32.8241,551,16053.65,1155,551
+test/number_theory/1128.json,math500,Number Theory::5,latent_mas,10,True,2,2,61.2751,1087,16056.13,639,1087
+test/number_theory/931.json,math500,Number Theory::2,latent_mas,10,True,49,49,49.1488,864,16034.24,687,864
+test/counting_and_probability/14.json,math500,Counting & Probability::1,latent_mas,10,True,\dfrac{1}{4},\frac14,18.8791,315,15916.06,687,315
+test/geometry/226.json,math500,Geometry::1,latent_mas,10,True,180,180^\circ,95.4978,1741,16272.2,1171,1741
+test/number_theory/368.json,math500,Number Theory::3,latent_mas,10,True,4343,4343_6,58.0973,1042,16035.49,519,1042
+test/counting_and_probability/508.json,math500,Counting & Probability::3,latent_mas,10,True,7! \times 2!,"10,\!080",36.0247,648,15937.1,571,648
+test/algebra/1275.json,math500,Algebra::3,latent_mas,10,True,\dfrac{\sqrt{3}}{3},\frac{\sqrt{3}}{3},109.7804,2013,16206.43,587,2013
+test/geometry/283.json,math500,Geometry::4,latent_mas,10,False,alternatively since d is midpoint of ab e is midpoint of bc. so de is a midline of triangle abc parallel to ac and half its length,8,111.8939,2040,16381.96,1451,2040
+test/counting_and_probability/389.json,math500,Counting & Probability::2,latent_mas,10,True,28,28,36.3108,628,15933.39,575,628
+test/algebra/24.json,math500,Algebra::1,latent_mas,10,True,2000,2000,32.6102,545,15928.38,623,545
+test/algebra/224.json,math500,Algebra::4,latent_mas,10,True,8,8,62.7477,1098,16051.9,587,1098
+test/number_theory/466.json,math500,Number Theory::1,latent_mas,10,True,1,1,29.8482,505,15913.06,587,505
+test/counting_and_probability/134.json,math500,Counting & Probability::4,latent_mas,10,True,720,720,50.4957,825,15988.35,659,825
+test/intermediate_algebra/860.json,math500,Intermediate Algebra::2,latent_mas,10,False,wait perhaps i made a mistake in the,\text{ellipse},117.0355,2048,16229.49,671,2048
+test/counting_and_probability/1009.json,math500,Counting & Probability::5,latent_mas,10,True,28,28,41.7791,685,15971.84,711,685

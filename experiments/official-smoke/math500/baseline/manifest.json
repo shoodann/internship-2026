@@ -1,0 +1,15 @@
+{
+  "upstream_commit": "9a9e4d331eb11430bd9e64754c6b252b06d73031",
+  "dataset_revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+  "benchmark": "math500",
+  "method": "baseline",
+  "model": "Qwen/Qwen3-8B",
+  "samples": 3,
+  "seed": 42,
+  "latent_steps": null,
+  "latent_space_realign": false,
+  "prompt": "sequential",
+  "max_new_tokens": 2048,
+  "temperature": 0.6,
+  "top_p": 0.95
+}

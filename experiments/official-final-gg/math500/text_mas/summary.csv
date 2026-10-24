@@ -1,0 +1,26 @@
+item_id,benchmark,group,method,latent_steps,correct,prediction,gold,elapsed_sec,output_tokens,peak_gpu_mb,prompt_tokens,final_answer_tokens
+test/intermediate_algebra/362.json,math500,Intermediate Algebra::4,text_mas,,False,this is complicated. maybe i can factor it or find a pattern. alternatively perhaps there's a symmetry or property i,40,296.1927,5516,20856.36,8931,2048
+test/algebra/892.json,math500,Algebra::5,text_mas,,True,2,2,512.2644,7550,27369.0,12652,1948
+test/algebra/1787.json,math500,Algebra::2,text_mas,,True,8,8,61.7087,2517,17640.95,4786,640
+test/intermediate_algebra/1102.json,math500,Intermediate Algebra::1,text_mas,,True,1 -2,"-2,1",168.0051,4258,19923.63,7811,1153
+test/number_theory/753.json,math500,Number Theory::4,text_mas,,True,13,13,402.461,6012,24474.01,11658,1215
+test/geometry/967.json,math500,Geometry::3,text_mas,,True,72,72,135.5537,2584,17842.68,5127,555
+test/geometry/1140.json,math500,Geometry::5,text_mas,,True,\dfrac{3840}{289},\frac{3840}{289},435.798,6266,25983.77,11585,1024
+test/intermediate_algebra/446.json,math500,Intermediate Algebra::3,text_mas,,True,9,9,200.6598,3797,19318.27,6728,968
+test/intermediate_algebra/2022.json,math500,Intermediate Algebra::5,text_mas,,True,64,64,394.4674,6273,22929.41,10103,2048
+test/geometry/248.json,math500,Geometry::2,text_mas,,True,5,5,131.6801,2488,18008.75,5070,499
+test/number_theory/1128.json,math500,Number Theory::5,text_mas,,True,2,2,190.8803,3636,19470.65,6567,742
+test/number_theory/931.json,math500,Number Theory::2,text_mas,,True,49,49,233.9019,4439,21226.21,8019,799
+test/counting_and_probability/14.json,math500,Counting & Probability::1,text_mas,,True,\dfrac{1}{4},\frac14,110.9797,2119,17122.95,3731,617
+test/geometry/226.json,math500,Geometry::1,text_mas,,True,180,180^\circ,226.1681,4294,21804.65,9847,552
+test/number_theory/368.json,math500,Number Theory::3,text_mas,,True,4343,4343_6,165.8913,3143,18412.54,5645,760
+test/counting_and_probability/508.json,math500,Counting & Probability::3,text_mas,,True,10080,"10,\!080",115.8824,2194,17299.88,4184,526
+test/algebra/1275.json,math500,Algebra::3,text_mas,,True,\dfrac{\sqrt{3}}{3},\frac{\sqrt{3}}{3},173.9489,3313,18592.32,6004,851
+test/geometry/283.json,math500,Geometry::4,text_mas,,True,8,8,656.2617,7239,29287.04,13645,1289
+test/counting_and_probability/389.json,math500,Counting & Probability::2,text_mas,,True,28,28,117.2859,2228,17323.33,3871,548
+test/algebra/24.json,math500,Algebra::1,text_mas,,True,2000,2000,124.3402,2353,17374.02,4412,645
+test/algebra/224.json,math500,Algebra::4,text_mas,,True,8,8,150.4528,2864,18126.34,5594,662
+test/number_theory/466.json,math500,Number Theory::1,text_mas,,True,1,1,144.8094,2758,17619.04,4636,867
+test/counting_and_probability/134.json,math500,Counting & Probability::4,text_mas,,False,144,720,569.5821,6914,29275.43,13048,770
+test/intermediate_algebra/860.json,math500,Intermediate Algebra::2,text_mas,,True,\text{ellipse},\text{ellipse},157.252,2993,18124.46,4967,813
+test/counting_and_probability/1009.json,math500,Counting & Probability::5,text_mas,,True,28,28,168.2214,3171,18418.25,5810,833

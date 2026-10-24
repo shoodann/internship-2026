@@ -1,0 +1,26 @@
+item_id,benchmark,group,method,latent_steps,correct,prediction,gold,elapsed_sec,output_tokens,peak_gpu_mb,prompt_tokens,final_answer_tokens
+test/intermediate_algebra/362.json,math500,Intermediate Algebra::4,baseline,,False,so equation is -2y² + 40y -118 = 0. multiply both sides by -1: 2y² -40y +118 = 0. divide by 2: y² -20y,40,67.7286,2048,16063.35,159,2048
+test/algebra/892.json,math500,Algebra::5,baseline,,True,suppose that the linear part's upper limit is a² + 2a and the quadratic part starts at a³. if a² + 2a ≥ a³ then the interval (-∞ a² + 2a) and [a³ ∞) will overlap between a³ and a² + 2a. therefore their union would be (-∞ ∞) if a² + 2a ≥ a³. wait no. if the linear part goes up to a² + 2a and the quadratic part starts at a³. if a² + 2a ≥ a³ then the interval [a³ ∞) starts at a point that is less than or equal to a² + 2a. therefore the union would be (-∞ ∞) because the linear part covers up to a² + 2a and the quadratic part covers from a³ onwards. but if a³ ≤ a² + 2a then the quadratic part starts at a³ which is less than or equal to the upper limit of the linear part. therefore the union would be (-∞ ∞) only if there's no gap between the two intervals. wait actually if the linear part goes up to some value and the quadratic part,2,49.5421,2048,16064.27,166,2048
+test/algebra/1787.json,math500,Algebra::2,baseline,,True,8,8,25.9874,1092,15871.41,140,1092
+test/intermediate_algebra/1102.json,math500,Intermediate Algebra::1,baseline,,False,so the quotient is x^2 + 4x +,"-2,1",48.2976,2048,16055.77,123,2048
+test/number_theory/753.json,math500,Number Theory::4,baseline,,False,d_7=1 d_6=1,13,47.8753,2048,16055.34,119,2048
+test/geometry/967.json,math500,Geometry::3,baseline,,True,72,72,29.3513,1237,15896.95,113,1237
+test/geometry/1140.json,math500,Geometry::5,baseline,,True,wait earlier when i calculated using ad and cd i also got 3840/289,\frac{3840}{289},73.0362,2048,16060.2,135,2048
+test/intermediate_algebra/446.json,math500,Intermediate Algebra::3,baseline,,True,f''(x) = \frac{d}{dx}\left(1 - \frac{4}{(x + 1)^2}\right) = \frac{8}{(x +,9,106.9019,2048,16054.81,114,2048
+test/intermediate_algebra/2022.json,math500,Intermediate Algebra::5,baseline,,False,wait the power mean inequality gives us that (s₃/n)^(1/3) ≥ (s₂/n)^(1/2). but in our case equality holds when all a_i are equal. so for n>64 if there exists a sequence with sum s₁=96 sum of squares s,64,107.059,2048,16068.23,181,2048
+test/geometry/248.json,math500,Geometry::2,baseline,,True,5,5,41.9873,800,15834.37,254,800
+test/number_theory/1128.json,math500,Number Theory::5,baseline,,True,2,2,85.9079,1643,15997.32,125,1643
+test/number_theory/931.json,math500,Number Theory::2,baseline,,True,now multiply both sides of 5k,49,107.0277,2048,16060.46,137,2048
+test/counting_and_probability/14.json,math500,Counting & Probability::1,baseline,,True,\frac{1}{4},\frac14,60.5877,1158,15883.42,137,1158
+test/geometry/226.json,math500,Geometry::1,baseline,,True,also in triangle joh which is right-angled at o angle at h is β so angle jho = β. then angle at j (angle ojh) is 90° - β. similarly angle ojn is also 90° - β? wait no. because,180^\circ,107.7376,2048,16079.87,258,2048
+test/number_theory/368.json,math500,Number Theory::3,baseline,,True,4343_6,4343_6,79.9395,1528,15977.69,95,1528
+test/counting_and_probability/508.json,math500,Counting & Probability::3,baseline,,True,10080,"10,\!080",54.1154,1033,15856.4,108,1033
+test/algebra/1275.json,math500,Algebra::3,baseline,,True,\dfrac{\sqrt{3}}{3},\frac{\sqrt{3}}{3},107.0164,2047,16054.59,112,2047
+test/geometry/283.json,math500,Geometry::4,baseline,,False,area: 1/2 * |12 -,8,107.2565,2047,16097.82,328,2047
+test/counting_and_probability/389.json,math500,Counting & Probability::2,baseline,,True,28,28,48.3192,926,15830.66,109,926
+test/algebra/24.json,math500,Algebra::1,baseline,,True,2000,2000,35.8138,686,15817.38,121,686
+test/algebra/224.json,math500,Algebra::4,baseline,,True,8,8,59.6456,1145,15875.94,112,1145
+test/number_theory/466.json,math500,Number Theory::1,baseline,,True,1,1,65.9576,1264,15899.93,112,1264
+test/counting_and_probability/134.json,math500,Counting & Probability::4,baseline,,True,but let me check with a smaller example. let's say there are 3 people all must sit together. how many ways? well since it's a circular table there's only 1 way. let's see if the formula works. number of units is 3 - 3 + 1 = 1. then (1 - 1)! * 3! = 0! * 6 = 1 * 6 = 6. wait that's not correct. wait that's a problem. wait if there are 3 people all must sit together. how many circular arrangements? since all are together it's just 1 arrangement. but according to the formula (number of units - 1)! * k! where number of units is 1 (since,720,106.58,2047,16059.55,130,2047
+test/intermediate_algebra/860.json,math500,Intermediate Algebra::2,baseline,,True,\text{ellipse},\text{ellipse},95.4836,1826,16021.22,133,1826
+test/counting_and_probability/1009.json,math500,Counting & Probability::5,baseline,,True,28,28,85.7191,1639,15997.78,143,1639

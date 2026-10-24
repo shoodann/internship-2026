@@ -1,0 +1,6 @@
+item_id,benchmark,group,method,latent_steps,correct,prediction,gold,elapsed_sec,output_tokens,peak_gpu_mb,prompt_tokens,final_answer_tokens
+test/algebra/2043.json,math500,Algebra::5,baseline,,False,(-\infty 2) \cup (3 \infty),"(-\infty, 2) \cup (3, \infty)",41.4536,1740,16004.37,114,1740
+test/algebra/435.json,math500,Algebra::3,baseline,,False,25,25,27.3107,1161,15875.94,96,1161
+test/algebra/187.json,math500,Algebra::4,baseline,,False,3,3,45.3082,1837,16021.96,131,1837
+test/algebra/864.json,math500,Algebra::2,baseline,,False,(-1 6),"(-1,6)",16.4794,699,15817.62,113,699
+test/algebra/2470.json,math500,Algebra::1,baseline,,True,137\frac{1}{2},137 \frac{1}{2},87.4023,1626,15993.29,113,1626

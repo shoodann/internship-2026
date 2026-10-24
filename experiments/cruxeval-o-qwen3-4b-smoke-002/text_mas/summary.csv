@@ -1,0 +1,4 @@
+item_id,benchmark,group,method,latent_steps,correct,prediction,gold,elapsed_sec,output_tokens,peak_gpu_mb,prompt_tokens,final_answer_tokens,evaluation_status,open_think,question_to_first_final_token_sec
+sample_16,cruxeval_o,output_prediction,text_mas,,,,'zejrohaj',34.0287,1399,8774.33,3348,244,pending_manual,False,28.262841199990362
+sample_27,cruxeval_o,output_prediction,text_mas,,,,False,58.6835,2455,9735.55,5152,611,pending_manual,False,44.29644080018625
+sample_290,cruxeval_o,output_prediction,text_mas,,,,'ABIXAAAILY',61.6212,2603,10133.1,5935,496,pending_manual,False,50.26203970005736
