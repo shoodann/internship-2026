@@ -1,5 +1,7 @@
 # Resmî LatentMAS — RTX 5090 Deneyleri
 
+> Mentör için güncel başlangıç noktası [README.md](README.md). Bu genel dört-benchmark scriptinin güncel varsayılanları `Samples=25`, `Seed=67` (toplam 300 kayıt). Aşağıdaki 100 soruluk protokol için parametreler açıkça verilmiştir; CRUXEval/Qwen3-4B deneyi ayrı bir akıştır.
+
 Bu akış, yazarların LatentMAS implementasyonunu değiştirmeden yeni benchmarklarda çalıştırır. Proje katmanı yalnızca veri yükleme, cevap puanlama, ölçüm ve kesintiden devam işlerini üstlenir.
 
 ## Deney tasarımı
@@ -109,7 +111,7 @@ Smoke testte kontrol edilecekler:
 Smoke test doğrulandıktan sonra tam karşılaştırmayı tek komutla başlat:
 
 ```powershell
-.\scripts\run_official_full.ps1
+.\scripts\run_official_full.ps1 -Samples 100 -Seed 42
 ```
 
 Bu script dört benchmark × üç yöntem × 100 soru, yani toplam 1.200 örnek-yöntem koşusu çalıştırır. Sıra `baseline → text_mas → latent_mas` şeklindedir. Bütün koşullarda aynı seed ile aynı benchmark altkümesi kullanılır.

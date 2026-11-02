@@ -1,52 +1,38 @@
 # CRUXEval-O — Qwen3-4B
 
-Güncel sürüm `002`: LatentMAS son çözücüsünde `enable_thinking=False` kullanılır ve yalnızca final cevap istenir. Planner, critic ve refiner aynı resmî promptlarla 10'ar latent adım yapar. Baseline ve TextMAS metinsel reasoning kullanır. Bu son çözücü ayarı, resmî varsayılan akışa göre açık bir deney değişikliğidir; manifestte `direct_latent_final=true` kaydedilir. Modelin açıklama yazmaması talep edilir; ham çıktı yine kontrol edilmelidir. Bu ayar modelin bütün iç hesaplamalarını kapatmak anlamına gelmez.
+Kurulum, smoke, hafif/tam koşu, kesintiden devam ve mentör için teslim adımları **[README.md](README.md)** içindedir. Bu sayfa kayıtlı protokollerin kısa eşlemesidir.
 
-Güncel script `experiments/cruxeval-o-qwen3-4b-smoke-002` ve `experiments/cruxeval-o-qwen3-4b-full-002` klasörlerini kullanır. Aşağıdaki `001` yolları önceki sürüme aittir; grafik komutunda da `002` kullan.
+## Güncel protokol
 
-Güncel deney, kısa Python fonksiyonlarının dönüş değerini tahmin eder. Kod üretme veya kod çalıştırma benchmarkı değildir. 25 rastgele soru seed 67 ile bir kez seçilir; üç yöntem aynı listeyi kullanır. Qwen3-4B, batch=1, agent başına 4096 token ve 10 latent adım kullanılır. Upstream resmî implementasyon değişmez; matematik prompt ailesine veri adaptörüyle bağlanır. Puanlama elle yapılır.
+Kısa Python fonksiyonlarının dönüş değeri tahmin edilir; kod çalıştırılmaz. Model `Qwen/Qwen3-4B`, batch 1, seed 67, temperature 0.6, top-p 0.95 ve metin üretim tavanı çağrı başına 4096 tokendır. Üç yöntem aynı soru listesini kullanır. Puanlama manueldir: `correct=null`, `evaluation_status=pending_manual` beklenir.
 
-## Güncelleme
+| Akış | Soru | Seçim boyutu | Latent adım / ajan | `direct_latent_final` |
+|---|---:|---:|---:|---|
+| Kayıtlı `smoke-002` | 3 / yöntem | 25 | 10 | true (latent) |
+| Güncel script `-Stage Smoke` | 3 / yöntem | 200 | 20 | true (latent) |
+| Kayıtlı `full-002` ve script `-Stage Full` | 200 / yöntem | 200 | 20 | true (latent) |
+| En son eklenen `thinking-on-100` | 100, yalnızca latent | 200 | 20 | false |
 
-Eski BBEH koşusunu Ctrl+C ile durdur; bitmiş kayıtları koru. Repo klasöründe sırayla:
+`scripts/run_cruxeval_4b.ps1` eski smoke ile aynı `smoke-002` yolunu kullanır ama ayarları değişmiştir. Eski manifest bulunan makinede güncel `-Stage Smoke` ayar uyuşmazlığıyla durur. Yeni smoke için README'deki ayrı klasöre yazan bloğu kullanın; eski sonuçları silmeyin. Full ayarları kayıtlı `full-002` ile eşleşir ve bitmiş soruları atlar.
 
-```powershell
-git status --short
-git fetch origin
-git switch cuda-rtx5090
-git pull --ff-only origin cuda-rtx5090
-.\.venv-cuda\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv-cuda\Scripts\python.exe scripts\setup_official_latentmas.py
-```
-
-Yerel değişiklik varsa silme veya zorla checkout yapma. Dataset ve model gerektiğinde otomatik indirilir.
-
-## Smoke: üç soru, üç yöntem
-
-```powershell
-.\scripts\run_cruxeval_4b.ps1 -Stage Smoke
-```
-
-PowerShell engellerse `Set-ExecutionPolicy -Scope Process Bypass` yalnızca mevcut terminal için kullanılabilir.
-
-Smoke full için seçilmiş aynı 25 sorunun ilk üçünü kullanır. Her yöntemde üç kayıt ve aynı soru listesi olmalı. `correct=null`, `evaluation_status=pending_manual` beklenir. Ham cevapları, token-limit/EOS bilgilerini, TTFT'yi ve latent aktivasyon grafiğini kontrol et.
-
-## Full: 25 soru, üç yöntem
+## Full wrapper
 
 ```powershell
 .\scripts\run_cruxeval_4b.ps1 -Stage Full
 ```
 
-Full toplam 75 soru-yöntem koşusudur. Sonuçlar `experiments/cruxeval-o-qwen3-4b-full-001`, smoke `experiments/cruxeval-o-qwen3-4b-smoke-001` altında. BBEH dosyalarıyla karışmaz. Kesilirse aynı komut bitmiş soruları atlar; farklı ayarlar için yeni klasör gerekir. Smoke ve full ayrı koşulardır. Kesintiden devam sampling RNG durumunu geri yüklemez.
+Hedef `experiments/cruxeval-o-qwen3-4b-full-002/` altında `baseline`, `text_mas`, `latent_mas` için 200'er kayıttır. JSONL soru sonunda yazılır; manifest ve summary her yöntem klasöründedir. Wrapper GPU telemetrisi toplar; tekrar başlatıldığında telemetri dosyası yenilenir. Sampling RNG durumu kesintiden devamda geri yüklenmez.
 
-Her yöntemde `manifest.json`, `results.jsonl`, `summary.csv` oluşur. JSONL her soru sonunda yazılır; soru sürerken o sorunun kaydı henüz yoktur. Agent çıktıları, gold, gerçek üretim tokenları, üretim süreleri, EOS/limit durumu, TTFT, soru başlangıcından final agent'ın ilk tokenına süre ve peak CUDA bellek kaydedilir. `gpu-utilization.csv` iki saniyelik GPU kullanım/VRAM/güç örneklerini tutar; yeniden başlatılırsa bu izleme dosyası yenilenir.
+## Son çözücü farkı
 
-Latent yöntemde `activations/item-*.npz` raw hidden, matris sonrası ve norm sonrası vektörleri; `input_reference.npz` ilk 512 input tokenına kadar embedding örneklerini saklar. `alignment_distributions.png` ve `alignment_statistics.csv` koşu sonunda üretilir. NPZ dosyaları Git tarafından otomatik takip edilmez; sonuç aktarırken aktivasyon klasörünü dahil et.
+`full-002` latent yöntemde `--direct-latent-final` kullanır: final prompt doğrudan cevap ister ve Qwen chat template'inde `enable_thinking=False` uygulanır. Ara latent promptlar değişmez. Baseline/TextMAS metinsel reasoning kullanabilir; bu final ayarı hız/token karşılaştırmasında ayrıca belirtilmelidir.
 
-Bu grafik vocabulary olasılıklarını değil aktivasyon koordinatlarının ampirik dağılımını gösterir. Norm eşlemesi dağılımların örtüşmesini garanti etmez. Aktivasyon kaydı ölçülen süreye ek yük getirir. TTFT'nin ilk tokenı `<think>` olabilir; nihai cevabın hazır olduğu an değildir. Son agent'ın metinsel reasoning yapması resmî akışın parçasıdır.
+`thinking-on-100` kontrolü bu flag olmadan, ilk 100 soruda tamamlanmıştır. Manifestte `think=false` bulunur; klasör adı `--think` flag'inin kullanıldığı anlamına gelmez. Bu iki ayarı aynı deney klasöründe karıştırmayın. Her iki koşu da henüz manuel puanlama beklemektedir.
 
-Grafiği tekrar üretmek için:
+## Tanılar
+
+`latent_mas/activations/` altında soru bazında NPZ vektörleri, `input_reference.npz`, `alignment_distributions.png` ve `alignment_statistics.csv` bulunur. Grafik vocabulary olasılıklarını değil aktivasyon koordinatlarının ampirik dağılımını gösterir. Norm eşlemesi semantik başarı veya dağılımların örtüşmesi garantisi değildir. Aktivasyon kaydı süreye ek yük getirir; TTFT final cevabın tamamlandığı an değildir.
 
 ```powershell
-.\.venv-cuda\Scripts\python.exe -m latentmas_official.plot_alignment --input experiments/cruxeval-o-qwen3-4b-full-001/latent_mas/activations
+.\.venv-cuda\Scripts\python.exe -m latentmas_official.plot_alignment --input experiments/cruxeval-o-qwen3-4b-full-002/latent_mas/activations
 ```
