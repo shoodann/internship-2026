@@ -43,17 +43,19 @@ if ($Stage -eq "Setup") {
 }
 
 if (-not (Test-Path -LiteralPath $Python)) { throw "Python not found. Run -Stage Setup first." }
+Invoke-Checked -Executable $Python -CommandArgs @("-m", "pip", "check")
 Invoke-Checked -Executable $Python -CommandArgs @("scripts/verify_setup.py", "--skip-model-test")
 if (-not (Test-Path "external/LatentMAS/models.py")) {
     throw "LatentMAS is missing. Run -Stage Setup first."
 }
 
-$Count = if ($Stage -eq "Smoke") { [Math]::Min(3, $Samples) } else { $Samples }
+$Count = if ($Stage -eq "Smoke") { 1 } else { $Samples }
 $SelectionSamples = 800
 if (-not $OutputRoot) {
     $ModelTag = ($Model -split '/')[-1].ToLower() -replace '[^a-z0-9.-]', '-'
     $OutputRoot = "experiments/cruxeval-o-$ModelTag-mentor-$($Stage.ToLower())-n$Samples-s$LatentSteps-t$MaxNewTokens-seed$Seed-four-conditions"
 }
+if ($Stage -eq "Smoke") { $OutputRoot += "-check-v2" }
 New-Item -ItemType Directory -Force -Path $OutputRoot | Out-Null
 & $Python -m pip freeze | Out-File (Join-Path $OutputRoot "environment.txt") -Encoding utf8
 if ($LASTEXITCODE -ne 0) { throw "Could not record Python environment." }
@@ -89,4 +91,14 @@ try {
 } finally {
     if ($GpuMonitor -and -not $GpuMonitor.HasExited) { Stop-Process -Id $GpuMonitor.Id }
 }
-Write-Host "Completed. Send the whole folder: $OutputRoot"
+$CheckArgs = @("scripts/check_experiment.py", "--input", $OutputRoot, "--samples", $Count, "--methods") + $Methods
+Invoke-Checked -Executable $Python -CommandArgs $CheckArgs
+if ($Stage -eq "Smoke") {
+    Write-Host "SMOKE PASSED: environment, all selected conditions, saved results and diagnostics checked."
+    Write-Host "You can start the full experiment with:"
+    Write-Host ".\scripts\run_experiment.ps1 -Stage Full -Model '$Model' -Samples $Samples -LatentSteps $LatentSteps -MaxNewTokens $MaxNewTokens -Seed $Seed -Methods $($Methods -join ',') -Python '$Python'"
+} else {
+    Write-Host "FULL COMPLETED AND CHECKED. Results: $OutputRoot"
+    Write-Host "Next: follow the README result push steps."
+}
+Write-Host "Results folder: $OutputRoot"
