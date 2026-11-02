@@ -23,6 +23,9 @@ function Invoke-Checked {
     }
 }
 
+Invoke-Checked -Executable "git" -CommandArgs @("lfs", "version")
+Invoke-Checked -Executable "git" -CommandArgs @("lfs", "install", "--local")
+
 if ($Stage -eq "Setup") {
     if (-not (Test-Path -LiteralPath $Python)) {
         if ($Python -ne ".\.venv-cuda\Scripts\python.exe") {

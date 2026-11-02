@@ -12,13 +12,24 @@ Komutları sırayla çalıştır:
 
 ```powershell
 git status --short
+git lfs install --local
 git fetch origin
 git switch cuda-rtx5090
 git pull --ff-only origin cuda-rtx5090
 Set-ExecutionPolicy -Scope Process Bypass
 ```
 
+`git lfs` bulunamazsa Git LFS kurulumu gerekir; kurulduktan sonra aynı komutları tekrar çalıştır.
+
 `git status` yerel değişiklik gösterirse veya bir Git komutu hata verirse çıktıyı bana gönder; dosyaları silme/reset yapma. GitHub giriş isterse kendi Git giriş penceresinden giriş yap.
+
+Mevcut sanal ortamı aktifleştir:
+
+```powershell
+.\.venv-cuda\Scripts\Activate.ps1
+```
+
+Terminalde `(.venv-cuda)` görünür. Ortam henüz yoksa aşağıdaki Setup adımından sonra aktifleştir. Scriptler Python yolunu doğrudan kullandığından aktivasyon unutulsa da doğru ortamı kullanır.
 
 ## 3. Hızlı kontrolü çalıştır (smoke)
 
@@ -55,13 +66,14 @@ Deney tamamlandıktan sonra aynı repo klasöründe:
 
 ```powershell
 git status --short
-git add -- experiments
+git add -- "experiments/cruxeval-o-qwen3-8b-mentor-*"
+git lfs status
 git diff --cached --stat
 git commit -m "Add Qwen3-8B full CRUXEval four-condition results"
 git push origin cuda-rtx5090
 ```
 
-`git add` yalnızca deney sonuçlarını ekler; model ve sanal ortam eklenmez. Listeyi kontrol et; alakasız dosyalar veya hata varsa çıktıyı bana gönder. `nothing to commit` çıkarsa yeni dosya yoktur. Push reddedilirse **force push yapma**; hata çıktısını gönder. Başarılı push'tan sonra bana haber vermen yeterli.
+`git add` varsayılan yeni deney klasörlerini ekler; model ve sanal ortam eklenmez. Özel `-OutputRoot` kullandıysan komutta onun yolunu ver. `.npz`, `.npy`, `.jsonl` ve `.pt` dosyaları Git LFS üzerinden gönderilir; `git lfs status` listesinde yeni büyük dosyaları görebilirsin. CSV ve grafikler normal Git ile izlenir. LFS yüklemesi bitene kadar push komutunu açık bırak. GitHub LFS depolama/aktarım kotası dolarsa push hata verebilir; o durumda çıktıyı bana gönder. Listeyi kontrol et; alakasız dosyalar veya hata varsa çıktıyı bana gönder. `nothing to commit` çıkarsa yeni dosya yoktur. Push reddedilirse **force push yapma**; hata çıktısını gönder. Başarılı push'tan sonra bana haber vermen yeterli.
 
 ## İsteğe bağlı flag'ler
 
