@@ -37,10 +37,14 @@ def main():
     os.environ.setdefault('VLLM_WORKER_MULTIPROC_METHOD','spawn')
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+str(os.getpid())
     target=ROOT/'experiments/readiness'/stamp
-    target.mkdir(parents=True,exist_ok=False)
-    if RECEIPT.exists():
-        (target/'previous-ready.json').write_bytes(RECEIPT.read_bytes())
-    RECEIPT.write_text(json.dumps(dict(passed=False,checking_session=str(target))),encoding='utf-8')
+    try:
+        target.mkdir(parents=True,exist_ok=False)
+        if RECEIPT.exists():
+            (target/'previous-ready.json').write_bytes(RECEIPT.read_bytes())
+        RECEIPT.write_text(json.dumps(dict(passed=False,checking_session=str(target))),encoding='utf-8')
+    except OSError as exc:
+        print(f'FAIL output access: {exc}\n  FIX: Use a writable WSL checkout and free disk space. No GPU test was started.',flush=True)
+        return 1
     checks=[]
     def check(name,action,repair):
         try:
