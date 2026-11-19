@@ -18,7 +18,7 @@ import numpy as np
 import torch
 
 from . import VERSION
-from .data import digest, load
+from .data import digest, load, pilot_items
 from .prompts import render
 from .runtime import HF, VLLM, MODEL_REVISION, memory, replay_prompt, sampled_embeddings
 
@@ -79,20 +79,31 @@ def main():
     parser.add_argument('--max-model-len',type=int,default=32768)
     parser.add_argument('--gpu-fraction',type=float,default=.45)
     parser.add_argument('--budget-gib',type=float,default=26)
+    parser.add_argument('--engine-mode',choices=('eager','graphs'),default='eager')
+    parser.add_argument('--prefill-tokens',type=int,choices=(1024,2048,4096),default=2048)
+    parser.add_argument('--pilot-per-benchmark',type=int,choices=(0,1,2,3),default=0)
     parser.add_argument('--methods',nargs='+',choices=('baseline','text_mas','latent_pair'),default=['baseline','text_mas','latent_pair'])
     args=parser.parse_args()
     if args.steps<=0 or args.max_new_tokens<=0 or not 0<args.gpu_fraction<1:
         parser.error('Positive steps/token budget and GPU fraction in (0,1) required')
     if args.backend=='vllm' and args.conditioning=='kv':
         parser.error('vLLM requires replay; native HF KV is not a vLLM input')
+    if args.backend=='hf' and (args.engine_mode!='eager' or args.prefill_tokens!=2048):
+        parser.error('vLLM tuning flags cannot be applied to HF')
+    if args.pilot_per_benchmark and not args.smoke:
+        parser.error('Pilot subsets are smoke-only')
     if not args.smoke:
         from .readiness import require_ready
         require_ready()
+        if args.backend=='vllm':
+            from .tune import require_tuned
+            require_tuned(args.engine_mode,args.prefill_tokens)
         if (args.steps,args.max_new_tokens,args.max_model_len,args.gpu_fraction,args.budget_gib)!=(20,4096,32768,.45,26):
             parser.error('Full readiness covers only the tested default profile: 20 steps, 4096 tokens, 32768 context, .45 fraction, 26 GiB')
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise RuntimeError('CUDA with BF16 support is required; no CPU fallback')
     items,suite_hash=load(args.suite,args.smoke)
+    items=pilot_items(items,args.pilot_per_benchmark)
     if not args.smoke:
         _,validated_hash=load(Path('data/mixed600-v1.json'))
         if suite_hash!=validated_hash: raise RuntimeError('Full suite differs from readiness-validated suite')
@@ -123,6 +134,7 @@ def main():
     print(f'[1/4] Frozen suite: {len(items)} questions; output: {args.output.resolve()}',flush=True)
     from huggingface_hub import snapshot_download
     snapshot=Path(snapshot_download('Qwen/Qwen3-4B',revision=MODEL_REVISION))
+    initialization_started=time.perf_counter()
     hf=HF(snapshot,Path('external/LatentMAS').resolve())
     alignment_path=args.output/'alignment-operator.npz'
     if not alignment_path.exists():
@@ -134,7 +146,8 @@ def main():
         estimated=torch.cuda.memory_reserved()+args.gpu_fraction*torch.cuda.get_device_properties(0).total_memory
         if estimated>args.budget_gib*2**30:
             raise RuntimeError('HF reserved + vLLM reservation exceeds budget; lower --gpu-fraction in a new run')
-    backend=hf if args.backend=='hf' else VLLM(snapshot,args.max_model_len,args.gpu_fraction)
+    backend=hf if args.backend=='hf' else VLLM(snapshot,args.max_model_len,args.gpu_fraction,args.engine_mode,args.prefill_tokens)
+    append(args.output/'sessions.jsonl',dict(session=session,phase='model_initialized',utc=utc(),initialization_seconds=time.perf_counter()-initialization_started))
     warm=dict(id='warmup',benchmark='cruxeval_o',question='def f(x): return x + 1\nCall arguments: 1')
     print('[2/4] Unscored warmup (excluded from question timings)',flush=True)
     backend.text(render(hf.tokenizer,warm,'baseline'),123,8)

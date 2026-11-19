@@ -28,7 +28,7 @@ bash scripts/mixed_wsl.sh check
 bash scripts/mixed_wsl.sh ready
 ```
 
-HF/KV, HF/replay ve vLLM/replay yolları sırayla test edilir. Token/TTFT, aktivasyonlar, ortak latent hazırlık ve GPU telemetrisi doğrulanır. Başarısızlıkta log yolu ve düzeltme açıklaması yazılır. İlerlemeyi izleme komutu terminalde gösterilir.
+Bu tek komut ortamı, HF/KV, HF/replay ve vLLM/replay yollarını test eder; ardından CUDA Graph açık/kapalı × prefill2048/4096 performans taramasını yapar. Aynı üç smoke sorusunda iki tekrar sonrası en hızlı geçerli ayar dokuz smoke sorusunda yeniden doğrulanır. Token/TTFT, aktivasyonlar, ortak hazırlık ve GPU telemetrisi kontrol edilir. Sonunda seçilen flag'ler ve full komutu yazdırılır. Ayrı test komutları çalıştırman gerekmez. Log/takip yolları terminalde gösterilir; zaman alabilir.
 
 ## 4. Yalnız READY aldıktan sonra full
 
@@ -36,7 +36,7 @@ HF/KV, HF/replay ve vLLM/replay yolları sırayla test edilir. Token/TTFT, aktiv
 bash scripts/mixed_wsl.sh full
 ```
 
-Full, başarılı güncel GPU kontrol belgesi olmadan başlamaz. Kod/ortam veya doğrulanmış kayıtlar değişirse yeniden `ready` gerekir. Kesintide aynı full komutunu kullan; tamamlanan sonuçlar korunur. Altyapı PASS'i cevap doğruluğu garantisi değildir.
+Full, güncel GPU kontrolü ve performans profili olmadan başlamaz; seçilmiş `--engine-mode` ve `--prefill-tokens` flag'lerini otomatik kullanır ve çıktı klasörüne profil adını ekler. Kod/ortam veya doğrulanmış kayıtlar değişirse yeniden `ready` gerekir. Kesintide aynı full komutunu kullan; tamamlanan sonuçlar korunur. Altyapı PASS'i cevap doğruluğu veya her soruda en yüksek hız garantisi değildir.
 
 ## Ayrıntılar
 

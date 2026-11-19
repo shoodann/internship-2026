@@ -125,12 +125,12 @@ class HF:
 
 
 class VLLM:
-    def __init__(self,snapshot,max_length,fraction):
+    def __init__(self,snapshot,max_length,fraction,engine_mode='eager',prefill_tokens=2048):
         from vllm import LLM
         self.llm=LLM(model=str(snapshot),dtype='bfloat16',max_model_len=max_length,
                      gpu_memory_utilization=fraction,max_num_seqs=1,enable_prefix_caching=False,
-                     enable_prompt_embeds=True,enable_chunked_prefill=True,max_num_batched_tokens=2048,
-                     generation_config='vllm',enforce_eager=True)
+                     enable_prompt_embeds=True,enable_chunked_prefill=True,max_num_batched_tokens=prefill_tokens,
+                     generation_config='vllm',enforce_eager=engine_mode=='eager')
         self.engine=self.llm.llm_engine
         self.request=0
 

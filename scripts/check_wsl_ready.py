@@ -6,6 +6,7 @@ import json
 import os
 import platform
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -20,13 +21,22 @@ from latentmas_hybrid.readiness import RECEIPT, artifact_hashes, fingerprint
 
 def command(args,log,timeout=120):
     with log.open('w',encoding='utf-8') as handle:
+        process=subprocess.Popen(args,cwd=ROOT,stdout=handle,stderr=subprocess.STDOUT,text=True,start_new_session=os.name=='posix')
         try:
-            result=subprocess.run(args,cwd=ROOT,stdout=handle,stderr=subprocess.STDOUT,text=True,timeout=timeout)
-        except subprocess.TimeoutExpired as exc:
-            raise RuntimeError(f'Timed out after {timeout}s; see {log}') from exc
-    if result.returncode:
+            code=process.wait(timeout=timeout)
+        except BaseException:
+            if process.poll() is None:
+                if os.name=='posix': os.killpg(process.pid,signal.SIGTERM)
+                else: process.terminate()
+                try: process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    if os.name=='posix': os.killpg(process.pid,signal.SIGKILL)
+                    else: process.kill()
+                    process.wait()
+            raise
+    if code:
         tail=log.read_text(encoding='utf-8',errors='replace')[-5000:]
-        raise RuntimeError(f'Exit {result.returncode}; log: {log}\n{tail}')
+        raise RuntimeError(f'Exit {code}; log: {log}\n{tail}')
 
 
 def main():
@@ -163,6 +173,10 @@ def main():
                 info=dict(passed=True,created_utc=datetime.now(timezone.utc).isoformat(),fingerprint=fingerprint(),artifacts=artifact_hashes(paths))
                 temp=RECEIPT.with_suffix('.tmp'); temp.write_text(json.dumps(info,indent=2),encoding='utf-8'); temp.replace(RECEIPT)
             passed=check('Smoke artifact and telemetry receipt',certify,'Inspect the GPU telemetry and saved artifacts in the readiness session; rerun --gpu-smoke after fixing the reported issue.')
+        if passed:
+            from latentmas_hybrid.tune import tune
+            passed=check('Performance pilot and full profile',tune,
+                         'Inspect experiments/performance session logs. Full stays blocked until a profile passes. Repeat ready after fixing the reported error.')
     (target/'checks.json').write_text(json.dumps(checks,indent=2),encoding='utf-8')
     print(f'Check report: {target}',flush=True)
     if not passed:
@@ -171,7 +185,7 @@ def main():
     if not args.gpu_smoke:
         print('PREFLIGHT PASS, but NOT FULL-READY. Next: python scripts/check_wsl_ready.py --gpu-smoke')
     else:
-        print('READY: current environment and all real GPU paths passed. Start: bash scripts/run_mixed_wsl.sh full vllm replay')
+        print('READY: environment, real GPU paths and performance profile passed. Start: bash scripts/mixed_wsl.sh full')
     return 0
 
 

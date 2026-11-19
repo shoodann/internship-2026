@@ -14,19 +14,31 @@ bash scripts/mixed_wsl.sh check
 
 Bu komut kurulum yapmaz. Mevcut `.venv-wsl` varsa otomatik seçer; her adımı `PASS`/`FAIL`, hata ve `FIX` komutuyla gösterir. Logların tam yolu terminalde çıkar. Eksik paket/model/upstream varsa yalnız ilgili FIX adımını uygula ve aynı kontrolü yeniden çalıştır. Python/venv yoksa aşağıdaki kurulum bölümünü kullan; driver/sistem yetkisi sorunu için yöneticine danış. Sudo, sistem güncellemesi veya ortamın silinmesi otomatik yapılmaz.
 
-Tüm ön kontroller geçince:
+Tüm ön kontroller geçince (istersen doğrudan bu komutla da başlayabilirsin; ön kontrolleri zaten yapar):
 
 ```bash
 bash scripts/mixed_wsl.sh ready
 ```
 
-Bu, ön kontrolleri yeniden yapar ve **HF/KV, HF/replay, vLLM/replay gerçek GPU smoke'larının üçünü** sırayla çalıştırır. Model yükleme ve 9 soru×4 koşul×3 yol nedeniyle zaman alır; ilerlemeyi izlemek için her logun `tail -f` komutu yazdırılır. Final token kotası 4096 ve latent adımlar20 kalır. GPU smoke başına 6 saat güvenlik zaman aşımı vardır; aşılırsa FAIL olur, full açılmaz. Herhangi bir FAIL'de tam hata ve önerilen işlem gösterilir. Başarılıysa `READY` ve full komutu yazılır:
+Bu, ön kontrolleri ve **HF/KV, HF/replay, vLLM/replay gerçek GPU smoke'larının üçünü** sırayla çalıştırır. Sonra aşağıdaki performans pilotu aynı komutun içinde otomatik yürür. Model yükleme ve çoklu smoke koşuları nedeniyle zaman alır; her logun `tail -f` komutu yazdırılır. Final token kotası4096, latent adımlar20 kalır. GPU alt koşusu başına6saat güvenlik zaman aşımı vardır; aşılırsa aday elenir veya referans kontrolü başarısız olur. Herhangi bir zorunlu FAIL full'ü bloke eder. Başarılıysa seçilen flag'ler, `READY` ve full komutu yazılır:
 
 ```bash
 bash scripts/mixed_wsl.sh full
 ```
 
-Full komutu ancak **aynı Python/paketler/GPU-sürücü/kod/veri/upstream** ve değişmemiş doğrulanmış smoke dosyaları için çalışır. Bu kontrol doğrudan `python -m latentmas_hybrid.run` full çağrısında da vardır. Sadece ön kontrolün PASS olması full yetkisi vermez. Ortam/kod değişirse `ready` tekrar gerekir. Tamamlanan yeni kontrol başarısızsa eski READY belgesi kullanılamaz. Hazır belgesi `experiments/readiness/ready.json`, adım raporları ve loglar `experiments/readiness/OTURUM/` içindedir.
+Full komutu ancak **aynı Python/paketler/GPU-sürücü/kod/veri/upstream**, değişmemiş doğrulanmış smoke dosyaları ve başarılı performans profili için çalışır. Bu kontrol doğrudan `python -m latentmas_hybrid.run` full çağrısında da vardır. Sadece ön kontrolün PASS olması full yetkisi vermez. Ortam/kod değişirse `ready` tekrar gerekir. Tamamlanan yeni kontrol başarısızsa eski READY belgesi kullanılamaz. Hazır belgesi `experiments/readiness/ready.json`; performans seçimi `experiments/readiness/performance-ready.json` içindedir.
+
+### Otomatik performans pilotu
+
+`ready` içinde dört aday: `eager/2048`, `graphs/2048`, `eager/4096`, `graphs/4096`. `graphs`, vLLM `enforce_eager=False`; CUDA Graph kullanımına izin verir, her kernel'in graph ile çalışacağını garanti etmez. Prefix caching kapalı, batch1, model/BF16/token/adım bütçeleri sabit kalır.
+
+Her aday, final600 dışında tutulan aynı üç soruda (her benchmark'ın smoke havuzundaki en uzun metinli bir soru) tüm dört koşulla iki kez çalışır. Ayrı subprocess'ler kullanılır. Model/engine ilk kurulum süresi ayrıca sessions kaydına yazılır; sıralama ısınma sonrası koşul-cevap başına ortalama gecikmenin iki tekrar medyanıdır. Latent iki koşulun her birinde hazırlık+kendi final maliyeti hesaba katılır; bu skor fiziksel oturum süresi toplamı değildir.
+
+Engine/kernel/API hatası, eksik/bozuk kayıt, boş final veya gözlenen resident bellek26GiB üstü aday elenir. Referans eager/2048 başarısızsa tarama durur. Referanstan daha fazla final token-limit durumu üreten aday seçilmez. En hızlı kalan aday dokuz smoke sorusunun tamamında tekrar sınanır; başarısızsa sıradaki aday denenir. Hiçbiri geçmezse full kapalı kalır.
+
+`experiments/performance/OTURUM/candidates.json` tekrar süreleri, token toplamları, referansla gerçek çıktı-ID anlaşması ve hataları saklar. Çıktı değişimleri doğruluk kazanımı/kaybı olarak otomatik yorumlanmaz. Bu küçük pilot ve sabit sıra evrensel optimum veya600 soruda sorunsuzluk garantisi değildir; dış GPU yükü, derleme cache'i ve farklı çıktı uzunlukları etkileyebilir. Kaydedilmiş sonuçlara bakıp değerlendirme sorusu eleme yoktur.
+
+Terminalde örneğin `--engine-mode graphs --prefill-tokens 4096` yazılır (bu yalnız örnek; gerçek seçim GPU ölçümünden çıkar). `bash scripts/mixed_wsl.sh full` seçimi otomatik kullanır. Manuel flag düzenlemesinde yalnız doğrulanmış profil kabul edilir; ölçülmemiş flag'lerle full başlamaz. Açık Python full komutu da pilot sonunda yazdırılır. Sonuç klasörü örneği `experiments/mixed600-v1-vllm-replay-full-graphs-p4096` olur. Resume için aynı klasör/profil korunur.
 
 ### Kontrol kapsamı
 
@@ -72,7 +84,7 @@ Replay yerleşimi sabit resmî repo vLLM yolunu izler; HF KV yoluyla birebir ayn
 
 Hibritte iki 4B ağırlık kopyası bulunur. vLLM rezervasyonu varsayılan toplam VRAM'in %45'i; kalan alanda HF çalışır. `HF reserved + vLLM reservation <= 26 GiB` başlangıç kontrolüdür, bütün sistem için hard cap değildir. Windows/WSL, driver ve diğer süreçler ayrıca pay kullanır. Yetersiz bellek/context halinde hata verilir, sessiz CPU fallback veya truncation yoktur.
 
-vLLM prefix caching kapalı; her istek yeniden prefill olur. Chunked prefill açık; eager execution açık (CUDA graph warmup/rezervasyon etkisini ilk pilotta dışarıda tutar). Bu sürüm maksimum throughput iddiası değil, ölçülebilir batch1 pilotudur. GPU utilization'ın %100 olması başarı koşulu değildir.
+vLLM prefix caching kapalı; her istek yeniden prefill olur. Chunked prefill açık; eager/graphs ve prefill bütçesi otomatik pilotla seçilir. GPU utilization'ın %100 olması başarı koşulu değildir; hedef ölçülen gecikme ve bellek/çalışma güvenilirliğidir.
 
 ## 1. Windows'ta repo güncelle
 
@@ -125,7 +137,9 @@ test -f data/mixed600-v1.json || python -m latentmas_hybrid.data --output data/m
 
 Paket mevcutsa yeniden üretme; komut kasıtlı olarak üzerine yazmaz. Kaynak revision'ları, seçilmiş sorular ve hash kaydedilir. ZebraLogic, boyuta; GT Bench, görev×graf yapısına göre dengeli seçilir. GT'nin aynı graf/görev/query tekrarları elenir; farklı gösterimleri aynı soru diye çoğaltılmaz. Hazır GT örnek havuzu 440 instance'tır; büyük benchmark'ın tamamını temsil ettiğini iddia etme. GT verisi GTA yazarlarına atıflı CC BY 4.0 kaynağıdır; repo lisansı eklenmedi.
 
-## 4. Üç smoke kontrolü
+## 4. İsteğe bağlı tekil smoke kontrolleri (tanı için)
+
+Normal kullanımda bunları tek tek başlatma: `bash scripts/mixed_wsl.sh ready` zaten tamamını ve performans pilotunu yapar. Aşağıdaki komutlar tek başlarına full kapısını açmaz:
 
 ```bash
 bash scripts/run_mixed_wsl.sh smoke hf kv

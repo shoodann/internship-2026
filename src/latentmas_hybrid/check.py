@@ -7,13 +7,14 @@ from pathlib import Path
 
 import numpy as np
 
-from .data import load
+from .data import load, pilot_items
 
 
 def check(root):
     manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
     config=manifest['settings']
     items,_=load(Path(config['suite']),config['smoke'])
+    items=pilot_items(items,config.get('pilot_per_benchmark',0))
     rows=[json.loads(x) for x in (root/'results.jsonl').read_text(encoding='utf-8').splitlines()]
     methods=config['methods']
     conditions=[c for m in methods for c in (['latent_mas','latent_mas_direct'] if m=='latent_pair' else [m])]

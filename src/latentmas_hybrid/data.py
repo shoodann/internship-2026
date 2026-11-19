@@ -86,6 +86,16 @@ def load(path, smoke=False):
     return payload['smoke' if smoke else 'evaluation'], expected
 
 
+def pilot_items(items,per_benchmark=0):
+    if not per_benchmark: return items
+    chosen=[]
+    for name in REVISIONS:
+        candidates=sorted([x for x in items if x['benchmark']==name],key=lambda x:(-len(x['question']),x['id']))
+        if len(candidates)<per_benchmark: raise ValueError('Insufficient smoke questions for pilot')
+        chosen.extend(candidates[:per_benchmark])
+    return chosen
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, default=Path('data/mixed600-v1.json'))
