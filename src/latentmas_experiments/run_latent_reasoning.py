@@ -184,7 +184,11 @@ def contains_answer(text: str, expected: str) -> bool:
 def run(args) -> None:
     print(f"[1/7] Loading local model: {args.model}")
     device = select_device(args.backend)
-    dtype = torch.float16 if args.model_dtype == "float16" else torch.float32
+    dtype = {
+        "bfloat16": torch.bfloat16,
+        "float16": torch.float16,
+        "float32": torch.float32,
+    }[args.model_dtype]
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(
         args.model,
@@ -297,15 +301,15 @@ def run(args) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="Qwen/Qwen3-4B")
-    parser.add_argument("--backend", choices=("directml", "cpu"), default="directml")
-    parser.add_argument("--model-dtype", choices=("float16", "float32"), default="float16")
-    parser.add_argument("--alignment", type=Path, default=Path("experiments/qwen3-4b/alignment-001/alignment_matrix.pt"))
+    parser.add_argument("--model", default="Qwen/Qwen3-8B")
+    parser.add_argument("--backend", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--model-dtype", choices=("bfloat16", "float16", "float32"), default="bfloat16")
+    parser.add_argument("--alignment", type=Path, default=Path("experiments/qwen3-8b/alignment-001/alignment_matrix.pt"))
     parser.add_argument("--latent-steps", type=int, default=10)
     parser.add_argument("--max-answer-tokens", type=int, default=48)
     parser.add_argument("--max-text-reasoning-tokens", type=int, default=512)
     parser.add_argument("--task-ids", nargs="+", default=["workshop-001"])
-    parser.add_argument("--output", type=Path, default=Path("experiments/qwen3-4b/latent-reasoning-001"))
+    parser.add_argument("--output", type=Path, default=Path("experiments/qwen3-8b/latent-reasoning-001"))
     run(parser.parse_args())
 
 

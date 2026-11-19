@@ -1,0 +1,201 @@
+item_id,benchmark,group,method,latent_steps,correct,prediction,gold,elapsed_sec,output_tokens,peak_gpu_mb,prompt_tokens,final_answer_tokens,evaluation_status,open_think,question_to_first_final_token_sec
+sample_16,cruxeval_o,output_prediction,baseline,,,,'zejrohaj',15.462,635,7888.13,145,635,pending_manual,False,0.4088214999064803
+sample_27,cruxeval_o,output_prediction,baseline,,,,False,51.0036,1726,8109.92,176,1726,pending_manual,False,0.03133419994264841
+sample_290,cruxeval_o,output_prediction,baseline,,,,'ABIXAAAILY',48.015,2052,8169.86,160,2052,pending_manual,False,0.03141240030527115
+sample_171,cruxeval_o,output_prediction,baseline,,,,"[1, 2, 3]",9.8898,417,7858.57,158,417,pending_manual,False,0.03201419999822974
+sample_187,cruxeval_o,output_prediction,baseline,,,,39,20.1116,853,7934.9,167,853,pending_manual,False,0.030086500104516745
+sample_521,cruxeval_o,output_prediction,baseline,,,,"[77, 9, 0, 2, 5, 77, 4, 0, 43]",23.0467,967,7962.1,167,967,pending_manual,False,0.029826799873262644
+sample_548,cruxeval_o,output_prediction,baseline,,,,'spider',12.6059,525,7871.35,150,525,pending_manual,False,0.03133000014349818
+sample_734,cruxeval_o,output_prediction,baseline,,,,"[5, 3, 3, 7]",22.1122,944,7957.75,168,944,pending_manual,False,0.029917099978774786
+sample_353,cruxeval_o,output_prediction,baseline,,,,4,15.5293,671,7905.81,194,671,pending_manual,False,0.0305031999014318
+sample_506,cruxeval_o,output_prediction,baseline,,,,'snts',98.5274,4096,8574.4,183,4096,pending_manual,True,0.030142799951136112
+sample_496,cruxeval_o,output_prediction,baseline,,,,0,31.7453,1354,8032.33,156,1354,pending_manual,False,0.03180160000920296
+sample_730,cruxeval_o,output_prediction,baseline,,,,2,33.7156,1459,8062.97,184,1459,pending_manual,False,0.030209199991077185
+sample_220,cruxeval_o,output_prediction,baseline,,,,'bagfedcacbagfedc',97.8135,4096,8573.21,176,4096,pending_manual,True,0.02989829983562231
+sample_258,cruxeval_o,output_prediction,baseline,,,,"[1, 2, 7, 3, 9]",97.738,4096,8582.18,218,4096,pending_manual,True,0.0306857000105083
+sample_791,cruxeval_o,output_prediction,baseline,,,,'08999',37.3157,1596,8082.65,163,1596,pending_manual,False,0.029398199636489153
+sample_226,cruxeval_o,output_prediction,baseline,,,,"[1, 3, 3]",15.7179,676,7899.67,152,676,pending_manual,False,0.03027139976620674
+sample_229,cruxeval_o,output_prediction,baseline,,,,"['9', 'm', 'm', 'A', '1', '0', 'L', 'k']",77.2729,3271,8415.51,189,3271,pending_manual,False,0.030057999771088362
+sample_564,cruxeval_o,output_prediction,baseline,,,,"[395, 666, 7, 4]",16.8194,727,7912.44,168,727,pending_manual,False,0.030023399740457535
+sample_742,cruxeval_o,output_prediction,baseline,,,,False,13.6279,586,7885.16,157,586,pending_manual,False,0.03143419977277517
+sample_463,cruxeval_o,output_prediction,baseline,,,,{3: 6},42.1812,1797,8127.46,175,1797,pending_manual,False,0.02965719997882843
+sample_416,cruxeval_o,output_prediction,baseline,,,,'jysrhfm ojwesf xgwwdyr dlrul ymba bpq',97.5282,4096,8580.83,207,4096,pending_manual,False,0.03065640013664961
+sample_404,cruxeval_o,output_prediction,baseline,,,,6,16.1291,682,7903.3,156,682,pending_manual,False,0.03131389990448952
+sample_180,cruxeval_o,output_prediction,baseline,,,,"[-1, -2, -6, 8, 8]",40.6278,1749,8114.23,182,1749,pending_manual,False,0.03026230027899146
+sample_297,cruxeval_o,output_prediction,baseline,,,,'Not found',12.2654,512,7869.0,155,512,pending_manual,False,0.03186260024085641
+sample_235,cruxeval_o,output_prediction,baseline,,,,[],11.6402,494,7863.9,153,494,pending_manual,False,0.03175000008195639
+sample_117,cruxeval_o,output_prediction,baseline,,,,-1,19.0681,800,7925.2,151,800,pending_manual,False,0.03141350019723177
+sample_371,cruxeval_o,output_prediction,baseline,,,,0,29.2017,1256,8019.32,177,1256,pending_manual,False,0.029521900229156017
+sample_46,cruxeval_o,output_prediction,baseline,,,,'manylettersasvszhelloman',13.8829,598,7881.03,142,598,pending_manual,False,0.030952800065279007
+sample_334,cruxeval_o,output_prediction,baseline,,,,'nU00 9 rCSAz00w00 lpA5BO00sizL00i7rlVr',14.159,602,7886.12,160,602,pending_manual,False,0.03160420013591647
+sample_303,cruxeval_o,output_prediction,baseline,,,,'mJklbn',50.6391,2156,8194.89,194,2156,pending_manual,False,0.030267799738794565
+sample_544,cruxeval_o,output_prediction,baseline,,,,'            tab tab tabulates',14.7747,632,7894.23,171,632,pending_manual,False,0.03041590005159378
+sample_207,cruxeval_o,output_prediction,baseline,,,,"{'brown': 2, 'blue': 5, 'bright': 4}",16.752,697,7904.35,153,697,pending_manual,False,0.03229340026155114
+sample_376,cruxeval_o,output_prediction,baseline,,,,'no',63.167,2708,8295.87,150,2708,pending_manual,False,0.03114310000091791
+sample_756,cruxeval_o,output_prediction,baseline,,,,'string',12.6031,530,7871.25,143,530,pending_manual,False,0.03263839986175299
+sample_716,cruxeval_o,output_prediction,baseline,,,,[],27.6451,1175,7999.53,165,1175,pending_manual,False,0.029834900051355362
+sample_691,cruxeval_o,output_prediction,baseline,,,,'rpytt',47.4001,2014,8162.08,159,2014,pending_manual,False,0.03087029978632927
+sample_570,cruxeval_o,output_prediction,baseline,,,,"[2, 1, 2]",10.5469,454,7858.57,158,454,pending_manual,False,0.03056359989568591
+sample_485,cruxeval_o,output_prediction,baseline,,,,'avdropj gsd  ',24.9393,1079,7984.54,175,1079,pending_manual,False,0.029180999845266342
+sample_157,cruxeval_o,output_prediction,baseline,,,,1,9.8879,424,7858.57,165,424,pending_manual,False,0.02906630001962185
+sample_777,cruxeval_o,output_prediction,baseline,,,,['avc  a .d e'],25.1445,1097,7985.02,165,1097,pending_manual,False,0.028887900058180094
+sample_789,cruxeval_o,output_prediction,baseline,,,,'bR',27.4862,1169,8005.83,197,1169,pending_manual,False,0.03063199995085597
+sample_190,cruxeval_o,output_prediction,baseline,,,,'jiojickldl',84.6068,3587,8469.86,162,3587,pending_manual,False,0.029641199856996536
+sample_341,cruxeval_o,output_prediction,baseline,,,,{},11.2074,481,7858.57,135,481,pending_manual,False,0.0316087999381125
+sample_400,cruxeval_o,output_prediction,baseline,,,,"'I, am, hungry!, eat, food.'",22.5113,975,7962.68,167,975,pending_manual,False,0.029606400057673454
+sample_423,cruxeval_o,output_prediction,baseline,,,,"[4, 2, 5, 1, 3, 2]",97.1066,4096,8574.57,184,4096,pending_manual,True,0.030170200392603874
+sample_701,cruxeval_o,output_prediction,baseline,,,,'31849 let it!31849 pass!',73.6063,3125,8386.84,171,3125,pending_manual,False,0.029975099954754114
+sample_464,cruxeval_o,output_prediction,baseline,,,,-50,16.6091,721,7912.51,178,721,pending_manual,False,0.029816000256687403
+sample_422,cruxeval_o,output_prediction,baseline,,,,"[1, 4, 1]",54.8159,2313,8222.48,151,2313,pending_manual,False,0.031110200099647045
+sample_370,cruxeval_o,output_prediction,baseline,,,,False,14.6646,630,7887.08,141,630,pending_manual,False,0.031186299864202738
+sample_286,cruxeval_o,output_prediction,baseline,,,,"[1, 2, 3, 4, 11, 6, 7, 8, 9, 10]",19.1376,824,7934.65,189,824,pending_manual,False,0.03042520023882389
+sample_607,cruxeval_o,output_prediction,baseline,,,,True,10.8401,453,7858.57,143,453,pending_manual,False,0.0316079999320209
+sample_434,cruxeval_o,output_prediction,baseline,,,,8,28.1668,1191,7998.87,145,1191,pending_manual,False,0.031109099742025137
+sample_678,cruxeval_o,output_prediction,baseline,,,,"{'h': 1, 'i': 1}",10.0504,426,7858.57,160,426,pending_manual,False,0.031658600084483624
+sample_240,cruxeval_o,output_prediction,baseline,,,,'3.121',76.055,3210,8400.14,175,3210,pending_manual,False,0.030156100168824196
+sample_344,cruxeval_o,output_prediction,baseline,,,,"[6, 4, 2, 8, 15]",37.1386,1598,8082.65,161,1598,pending_manual,False,0.02915230020880699
+sample_771,cruxeval_o,output_prediction,baseline,,,,"[2, 4, 6, 8]",48.2652,2049,8179.95,194,2049,pending_manual,False,0.030459099914878607
+sample_387,cruxeval_o,output_prediction,baseline,,,,"[3, 1, 0, 2]",18.1621,773,7914.86,146,773,pending_manual,False,0.03087189979851246
+sample_761,cruxeval_o,output_prediction,baseline,,,,[],16.4977,691,7903.2,145,691,pending_manual,False,0.031562000047415495
+sample_769,cruxeval_o,output_prediction,baseline,,,,'AKa?RIU',15.6058,662,7899.19,161,662,pending_manual,False,0.02839510003104806
+sample_749,cruxeval_o,output_prediction,baseline,,,,'l \nl ',80.7936,3448,8445.67,177,3448,pending_manual,False,0.030367900151759386
+sample_127,cruxeval_o,output_prediction,baseline,,,,3,19.8725,853,7934.17,141,853,pending_manual,False,0.0319472998380661
+sample_386,cruxeval_o,output_prediction,baseline,,,,'Done!',23.9274,1022,7969.04,171,1022,pending_manual,False,0.028881799895316362
+sample_554,cruxeval_o,output_prediction,baseline,,,,"[-5, 3, 9999, 1, 0, 2]",16.5011,707,7904.42,144,707,pending_manual,False,0.03174619982019067
+sample_19,cruxeval_o,output_prediction,baseline,,,,'',41.0523,1771,8125.28,179,1771,pending_manual,False,0.03016280010342598
+sample_601,cruxeval_o,output_prediction,baseline,,,,'ccccc sssss hhhhh AAAAA rrrrr ppppp',16.9176,730,7913.12,173,730,pending_manual,False,0.029578099958598614
+sample_717,cruxeval_o,output_prediction,baseline,,,,'t',77.7362,3295,8421.92,205,3295,pending_manual,False,0.030767499934881926
+sample_787,cruxeval_o,output_prediction,baseline,,,,'Xzd',12.3859,520,7871.25,151,520,pending_manual,False,0.030850499868392944
+sample_237,cruxeval_o,output_prediction,baseline,,,,'uuzlwaqiaj',97.5582,4096,8573.38,177,4096,pending_manual,False,0.029096500016748905
+sample_533,cruxeval_o,output_prediction,baseline,,,,0,12.4107,526,7877.15,189,526,pending_manual,False,0.030727899633347988
+sample_433,cruxeval_o,output_prediction,baseline,,,,"'T,T,Sspp,G ,.tB,Vxk,Cct'",66.7359,2887,8333.94,172,2887,pending_manual,False,0.029629300348460674
+sample_322,cruxeval_o,output_prediction,baseline,,,,"['lsi', 's', 't', 't', 'd']",19.8503,843,7934.79,174,843,pending_manual,False,0.0292345997877419
+sample_745,cruxeval_o,output_prediction,baseline,,,,'minimc@minimc.io',16.1732,689,7905.81,176,689,pending_manual,False,0.029945900198072195
+sample_455,cruxeval_o,output_prediction,baseline,,,,'?XyZ',11.6809,490,7864.16,162,490,pending_manual,False,0.029250800143927336
+sample_759,cruxeval_o,output_prediction,baseline,,,,[],34.9331,1523,8069.87,176,1523,pending_manual,False,0.029323399998247623
+sample_420,cruxeval_o,output_prediction,baseline,,,,True,8.208,340,7828.47,135,340,pending_manual,False,0.03035059990361333
+sample_594,cruxeval_o,output_prediction,baseline,,,,33,31.4778,1315,8023.7,142,1315,pending_manual,False,0.031253499910235405
+sample_698,cruxeval_o,output_prediction,baseline,,,,'(((((((((((d.(((((',100.5048,4119,8563.91,142,4119,pending_manual,True,0.030394999776035547
+sample_201,cruxeval_o,output_prediction,baseline,,,,'641524',22.8924,959,7959.18,159,959,pending_manual,False,0.03196239983662963
+sample_140,cruxeval_o,output_prediction,baseline,,,,'Hey',47.2368,2030,8166.55,160,2030,pending_manual,False,0.03183049988001585
+sample_794,cruxeval_o,output_prediction,baseline,,,,'normalcharsqwet42',63.6412,2707,8296.97,157,2707,pending_manual,False,0.031164299696683884
+sample_350,cruxeval_o,output_prediction,baseline,,,,"[1, 2, 3]",15.9499,672,7904.54,181,672,pending_manual,False,0.02954640006646514
+sample_90,cruxeval_o,output_prediction,baseline,,,,"[[1, 2, 3], [], [1, 2, 3]]",20.8367,899,7941.48,158,899,pending_manual,False,0.03079309966415167
+sample_262,cruxeval_o,output_prediction,baseline,,,,'BA',12.0081,513,7876.62,196,513,pending_manual,False,0.030465499963611364
+sample_578,cruxeval_o,output_prediction,baseline,,,,"{'R': 0, 'T': -3, 'F': -6, 'K': 0}",18.2772,769,7918.92,168,769,pending_manual,False,0.030531699769198895
+sample_132,cruxeval_o,output_prediction,baseline,,,,'abc',19.2412,830,7933.76,148,830,pending_manual,False,0.03217649972066283
+sample_378,cruxeval_o,output_prediction,baseline,,,,'No such key!',26.1192,1128,7992.69,191,1128,pending_manual,False,0.029411999974399805
+sample_409,cruxeval_o,output_prediction,baseline,,,,'querisT',38.1459,1634,8089.12,165,1634,pending_manual,False,0.029600799549371004
+sample_141,cruxeval_o,output_prediction,baseline,,,,"[1, 3, 1, 3, 3, 1, 1, 1, 1, 1, 1]",21.5265,916,7945.39,161,916,pending_manual,False,0.029183499980717897
+sample_680,cruxeval_o,output_prediction,baseline,,,,'we32r71g72ug94823658324',53.9768,2295,8223.14,174,2295,pending_manual,False,0.0290477997623384
+sample_707,cruxeval_o,output_prediction,baseline,,,,'udbs l',26.6296,1154,7998.7,181,1154,pending_manual,False,0.029603900387883186
+sample_475,cruxeval_o,output_prediction,baseline,,,,1,7.8672,329,7828.3,145,329,pending_manual,False,0.031809700187295675
+sample_470,cruxeval_o,output_prediction,baseline,,,,"['B', 'D']",11.6996,500,7871.4,183,500,pending_manual,False,0.02984720002859831
+sample_128,cruxeval_o,output_prediction,baseline,,,,'Mmohamt',28.5667,1235,8015.25,168,1235,pending_manual,False,0.029096900019794703
+sample_188,cruxeval_o,output_prediction,baseline,,,,['a'],14.0991,602,7887.63,174,602,pending_manual,False,0.03011510008946061
+sample_748,cruxeval_o,output_prediction,baseline,,,,"(('a', 123), ('b', 456))",15.6919,666,7899.04,155,666,pending_manual,False,0.03237289981916547
+sample_603,cruxeval_o,output_prediction,baseline,,,,'not oscillating',11.2598,472,7863.3,154,472,pending_manual,False,0.031145700253546238
+sample_360,cruxeval_o,output_prediction,baseline,,,,'g',9.5922,405,7858.57,173,405,pending_manual,False,0.029376199934631586
+sample_413,cruxeval_o,output_prediction,baseline,,,,'cwcuc',19.328,829,7930.38,141,829,pending_manual,False,0.031055899802595377
+sample_71,cruxeval_o,output_prediction,baseline,,,,"{1: 2, 3: 4, 5: 6, 7: 8, 10: 9}",51.507,2193,8203.51,181,2193,pending_manual,False,0.029749699868261814
+sample_473,cruxeval_o,output_prediction,baseline,,,,'scedvtvtkwqfqn',97.7402,4096,8574.57,184,4096,pending_manual,False,0.02970539964735508
+sample_474,cruxeval_o,output_prediction,baseline,,,,'#[)[]>[^e>\n 8',97.8772,4096,8568.22,165,4096,pending_manual,True,0.029046600218862295
+sample_210,cruxeval_o,output_prediction,baseline,,,,46,29.8919,1287,8028.57,186,1287,pending_manual,False,0.029851199593394995
+sample_597,cruxeval_o,output_prediction,baseline,,,,'JAAFODSFA SODOFJ AOAFJIS  JAFASIDFSA1',17.7558,758,7912.59,144,758,pending_manual,False,0.03177769994363189
+sample_293,cruxeval_o,output_prediction,baseline,,,,'no',11.8296,513,7869.08,155,513,pending_manual,False,0.03135110018774867
+sample_558,cruxeval_o,output_prediction,baseline,,,,False,28.5291,1228,8018.73,197,1228,pending_manual,False,0.03009320003911853
+sample_193,cruxeval_o,output_prediction,baseline,,,,'1:1',22.0763,932,7944.21,139,932,pending_manual,False,0.030936799943447113
+sample_91,cruxeval_o,output_prediction,baseline,,,,"['1', '2', 'a', 'b', '3', 'x', 'y']",22.0083,934,7945.0,141,934,pending_manual,False,0.031050400342792273
+sample_383,cruxeval_o,output_prediction,baseline,,,,'ellod!p.nkyp.exa.bi.y.hain',97.4391,4096,8573.55,178,4096,pending_manual,True,0.029335900209844112
+sample_278,cruxeval_o,output_prediction,baseline,,,,"{0: [], 132: [5, 32]}",22.2021,960,7962.87,184,960,pending_manual,False,0.02992010023444891
+sample_44,cruxeval_o,output_prediction,baseline,,,,'*+++n+z+o+h',40.0081,1705,8104.17,168,1705,pending_manual,False,0.029911000281572342
+sample_62,cruxeval_o,output_prediction,baseline,,,,"('ja', 'nee', 'coke', 'zoo')",16.9312,726,7912.51,175,726,pending_manual,False,0.02973440010100603
+sample_86,cruxeval_o,output_prediction,baseline,,,,"['sdfs', 'drcr', '2e']",61.2301,2634,8290.91,197,2634,pending_manual,False,0.03031529998406768
+sample_733,cruxeval_o,output_prediction,baseline,,,,'n',13.2957,555,7876.79,156,555,pending_manual,False,0.031454999931156635
+sample_432,cruxeval_o,output_prediction,baseline,,,,False,15.6099,671,7899.3,153,671,pending_manual,False,0.03152589965611696
+sample_661,cruxeval_o,output_prediction,baseline,,,,"'elrts,SSee'",16.5761,705,7904.15,142,705,pending_manual,False,0.033476300071924925
+sample_349,cruxeval_o,output_prediction,baseline,,,,"{'noeohqhk': 623, 1049: 55}",44.8252,1918,8141.23,161,1918,pending_manual,False,0.029490699991583824
+sample_446,cruxeval_o,output_prediction,baseline,,,,[],13.906,588,7881.63,148,588,pending_manual,False,0.030713700223714113
+sample_272,cruxeval_o,output_prediction,baseline,,,,"[9, 7, 5, 3, 1, 2, 4, 6, 8, 0, 2, 6, 0, 6, 6]",47.7433,2054,8176.43,184,2054,pending_manual,False,0.02957789972424507
+sample_731,cruxeval_o,output_prediction,baseline,,,,'Chris requires  ride to the irport on Fridy.',57.5522,2444,8241.11,139,2444,pending_manual,False,0.03091560024768114
+sample_580,cruxeval_o,output_prediction,baseline,,,,"[0, 1]",17.8737,766,7918.01,166,766,pending_manual,False,0.030169600155204535
+sample_790,cruxeval_o,output_prediction,baseline,,,,"(False, True)",12.0941,513,7871.4,171,513,pending_manual,False,0.02986389957368374
+sample_693,cruxeval_o,output_prediction,baseline,,,,'x0x0',20.3667,867,7934.93,154,867,pending_manual,False,0.03167459974065423
+sample_767,cruxeval_o,output_prediction,baseline,,,,'-',15.225,651,7898.85,168,651,pending_manual,False,0.02947639999911189
+sample_385,cruxeval_o,output_prediction,baseline,,,,"[0, 2, 2]",35.1641,1493,8069.79,205,1493,pending_manual,False,0.031093799974769354
+sample_495,cruxeval_o,output_prediction,baseline,,,,"('a1234', 'år')",48.8983,2071,8180.3,176,2071,pending_manual,False,0.02899090014398098
+sample_172,cruxeval_o,output_prediction,baseline,,,,[],9.7435,418,7858.57,143,418,pending_manual,False,0.031687399838119745
+sample_643,cruxeval_o,output_prediction,baseline,,,,'damdrodM',17.451,748,7912.51,151,748,pending_manual,False,0.031619499903172255
+sample_232,cruxeval_o,output_prediction,baseline,,,,'yesyes',62.6192,2707,8304.69,186,2707,pending_manual,False,0.030127400066703558
+sample_355,cruxeval_o,output_prediction,baseline,,,,'23x John z',33.5442,1427,8040.38,136,1427,pending_manual,False,0.03074820013716817
+sample_95,cruxeval_o,output_prediction,baseline,,,,{'fr': 'AAA'},13.8387,580,7877.61,139,580,pending_manual,False,0.0309984995983541
+sample_281,cruxeval_o,output_prediction,baseline,,,,"{1: 2, 3: 4, 5: 6, 8: 2}",17.9758,752,7922.25,193,752,pending_manual,False,0.030687199905514717
+sample_150,cruxeval_o,output_prediction,baseline,,,,"[-2, 4, -4]",98.1428,4096,8566.53,156,4096,pending_manual,True,0.03143730014562607
+sample_137,cruxeval_o,output_prediction,baseline,,,,[],70.386,3008,8363.5,193,3008,pending_manual,False,0.031156899873167276
+sample_593,cruxeval_o,output_prediction,baseline,,,,[],17.4782,745,7912.59,157,745,pending_manual,False,0.0316037000156939
+sample_757,cruxeval_o,output_prediction,baseline,,,,'an2a8',13.3525,567,7876.55,141,567,pending_manual,False,0.03128689993172884
+sample_197,cruxeval_o,output_prediction,baseline,,,,'1234567890 0',16.31,700,7908.64,173,700,pending_manual,False,0.029524500016123056
+sample_57,cruxeval_o,output_prediction,baseline,,,,1,10.6391,449,7858.57,167,449,pending_manual,False,0.029684700071811676
+sample_438,cruxeval_o,output_prediction,baseline,,,,'1                             3',98.0252,4095,8573.72,179,4095,pending_manual,True,0.02988619962707162
+sample_31,cruxeval_o,output_prediction,baseline,,,,8,19.958,852,7934.69,162,852,pending_manual,False,0.03002419974654913
+sample_177,cruxeval_o,output_prediction,baseline,,,,'HEy Dude tHIs $Nd^ &*&tHiS@#',98.3247,4096,8572.7,173,4096,pending_manual,False,0.029499500058591366
+sample_440,cruxeval_o,output_prediction,baseline,,,,'no',7.3797,317,7823.82,138,317,pending_manual,False,0.031192000024020672
+sample_682,cruxeval_o,output_prediction,baseline,,,,'hy',59.8977,2564,8268.93,157,2564,pending_manual,False,0.031750400085002184
+sample_776,cruxeval_o,output_prediction,baseline,,,,{},14.0419,594,7885.65,159,594,pending_manual,False,0.032196300104260445
+sample_677,cruxeval_o,output_prediction,baseline,,,,'I',33.5048,1447,8062.38,185,1447,pending_manual,False,0.029761299956589937
+sample_259,cruxeval_o,output_prediction,baseline,,,,'RES',95.1545,3966,8545.61,182,3966,pending_manual,False,0.0297368997707963
+sample_426,cruxeval_o,output_prediction,baseline,,,,"[1, 2, 3, 8]",23.138,985,7961.96,146,985,pending_manual,False,0.03162069991230965
+sample_296,cruxeval_o,output_prediction,baseline,,,,'https://www.www.ekapusta.com/image/url',9.7296,415,7858.57,139,415,pending_manual,False,0.03492280002683401
+sample_33,cruxeval_o,output_prediction,baseline,,,,"'{5:[5,5],2:[5,2,2],7:[5,2,7]}'",61.486,2621,8285.66,191,2621,pending_manual,False,0.029673899989575148
+sample_587,cruxeval_o,output_prediction,baseline,,,,"{0: 'abcca', 1: 'abcca', 2: 'abcca'}",24.9449,1071,7980.01,148,1071,pending_manual,False,0.030436899978667498
+sample_541,cruxeval_o,output_prediction,baseline,,,,True,17.0387,723,7905.28,136,723,pending_manual,False,0.030795299913734198
+sample_270,cruxeval_o,output_prediction,baseline,,,,{},16.9857,726,7908.56,145,726,pending_manual,False,0.03168660029768944
+sample_380,cruxeval_o,output_prediction,baseline,,,,'xxjarcz',49.5012,2111,8181.4,147,2111,pending_manual,False,0.03130180016160011
+sample_384,cruxeval_o,output_prediction,baseline,,,,'sfdellos',34.566,1464,8063.52,189,1464,pending_manual,False,0.02986370027065277
+sample_96,cruxeval_o,output_prediction,baseline,,,,True,11.739,498,7863.45,136,498,pending_manual,False,0.03101480007171631
+sample_599,cruxeval_o,output_prediction,baseline,,,,"['a', ' b c', 'b c', '', 'c', '']",57.1215,2430,8246.39,182,2430,pending_manual,False,0.030157600063830614
+sample_526,cruxeval_o,output_prediction,baseline,,,,'rpg',20.7738,873,7940.7,180,873,pending_manual,False,0.0304173999466002
+sample_503,cruxeval_o,output_prediction,baseline,,,,[],13.1531,567,7881.83,171,567,pending_manual,False,0.0294323000125587
+sample_253,cruxeval_o,output_prediction,baseline,,,,'umwwfv',7.7162,325,7828.47,150,325,pending_manual,False,0.031709699891507626
+sample_175,cruxeval_o,output_prediction,baseline,,,,' ',98.0674,4096,8581.94,216,4096,pending_manual,True,0.030292599927634
+sample_723,cruxeval_o,output_prediction,baseline,,,,"['d g a   n q d k', 'u l l   q c h a   k l']",98.099,4096,8567.85,163,4096,pending_manual,True,0.029593799728900194
+sample_571,cruxeval_o,output_prediction,baseline,,,,'a\\tb',15.7553,665,7893.96,136,665,pending_manual,False,0.031906899996101856
+sample_702,cruxeval_o,output_prediction,baseline,,,,"[-4, -5, 0]",44.5596,1892,8136.54,163,1892,pending_manual,False,0.02985429996624589
+sample_760,cruxeval_o,output_prediction,baseline,,,,"['k', 'j', 'h', 'f']",19.1564,813,7933.84,168,813,pending_manual,False,0.029881400056183338
+sample_481,cruxeval_o,output_prediction,baseline,,,,"[1, 1]",15.6921,665,7905.17,194,665,pending_manual,False,0.03133090026676655
+sample_484,cruxeval_o,output_prediction,baseline,,,,"[182, 32]",32.3852,1380,8041.55,189,1380,pending_manual,False,0.030475699808448553
+sample_104,cruxeval_o,output_prediction,baseline,,,,{'a': 1},14.1644,607,7888.22,173,607,pending_manual,False,0.02965510031208396
+sample_428,cruxeval_o,output_prediction,baseline,,,,[],9.6488,414,7858.57,150,414,pending_manual,False,0.031189100351184607
+sample_346,cruxeval_o,output_prediction,baseline,,,,False,29.5603,1284,8017.91,146,1284,pending_manual,False,0.031145600136369467
+sample_94,cruxeval_o,output_prediction,baseline,,,,"{'w': 3, 'wi': 10}",10.1836,430,7858.57,146,430,pending_manual,False,0.030442799907177687
+sample_78,cruxeval_o,output_prediction,baseline,,,,'mty',17.8565,761,7921.44,179,761,pending_manual,False,0.02999840024858713
+sample_52,cruxeval_o,output_prediction,baseline,,,,'seiq d',18.8748,811,7930.47,160,811,pending_manual,False,0.031504400074481964
+sample_283,cruxeval_o,output_prediction,baseline,,,,'Iron Man',67.8849,2909,8338.63,180,2909,pending_manual,False,0.031028599943965673
+sample_15,cruxeval_o,output_prediction,baseline,,,,'ZN KGD JW LNT',19.7042,827,7933.79,152,827,pending_manual,False,0.031849199905991554
+sample_214,cruxeval_o,output_prediction,baseline,,,,7,97.7048,4096,8568.41,166,4096,pending_manual,True,0.02989290002733469
+sample_274,cruxeval_o,output_prediction,baseline,,,,3,23.8125,1027,7968.92,165,1027,pending_manual,False,0.031015099957585335
+sample_184,cruxeval_o,output_prediction,baseline,,,,"[1, 2]",14.5702,630,7894.36,174,630,pending_manual,False,0.029655700083822012
+sample_147,cruxeval_o,output_prediction,baseline,,,,"[1, 1, 1]",18.4446,790,7918.73,146,790,pending_manual,False,0.031188999768346548
+sample_762,cruxeval_o,output_prediction,baseline,,,,'this and cpanel',42.6389,1823,8127.07,145,1823,pending_manual,False,0.031194900162518024
+sample_260,cruxeval_o,output_prediction,baseline,,,,"[1, 2, 3, 4, 6, 5]",18.3699,780,7922.08,164,780,pending_manual,False,0.03158879978582263
+sample_602,cruxeval_o,output_prediction,baseline,,,,4,8.4216,352,7831.56,141,352,pending_manual,False,0.03178479988127947
+sample_222,cruxeval_o,output_prediction,baseline,,,,'0aabbaa0b',97.9168,4096,8573.72,179,4096,pending_manual,True,0.030352099798619747
+sample_411,cruxeval_o,output_prediction,baseline,,,,False,12.9536,551,7876.43,155,551,pending_manual,False,0.03114179987460375
+sample_660,cruxeval_o,output_prediction,baseline,,,,4,96.077,4030,8557.2,172,4030,pending_manual,False,0.028974200133234262
+sample_133,cruxeval_o,output_prediction,baseline,,,,"[7, 1, 2]",26.528,1131,7989.09,167,1131,pending_manual,False,0.02968909963965416
+sample_647,cruxeval_o,output_prediction,baseline,,,,"['/alcm@ an)t//eprw)/e!/d', 'ujv']",66.6902,2836,8321.96,147,2836,pending_manual,False,0.031523500103503466
+sample_162,cruxeval_o,output_prediction,baseline,,,,'СBISHOPSWIFT',84.7101,3581,8466.93,149,3581,pending_manual,False,0.03093279991298914
+sample_424,cruxeval_o,output_prediction,baseline,,,,'akers of a Statement',64.4219,2765,8318.7,196,2765,pending_manual,False,0.03039410011842847
+sample_119,cruxeval_o,output_prediction,baseline,,,,'VsNlYgLtAw',23.2387,988,7964.2,168,988,pending_manual,False,0.02920440025627613
+sample_739,cruxeval_o,output_prediction,baseline,,,,False,13.4827,576,7885.07,165,576,pending_manual,False,0.029025699943304062
+sample_359,cruxeval_o,output_prediction,baseline,,,,"['dZwbSR', 'wijHeq', 'qluVok', 'dxjxbF']",27.6125,1186,8004.03,165,1186,pending_manual,False,0.029361899942159653
+sample_421,cruxeval_o,output_prediction,baseline,,,,'try.',11.4317,490,7863.51,148,490,pending_manual,False,0.031175000127404928
+sample_152,cruxeval_o,output_prediction,baseline,,,,20,10.079,422,7858.57,154,422,pending_manual,False,0.03248770022764802
+sample_431,cruxeval_o,output_prediction,baseline,,,,[],10.0048,424,7858.57,151,424,pending_manual,False,0.03212010022252798
+sample_131,cruxeval_o,output_prediction,baseline,,,,1,97.5287,4096,8575.42,189,4096,pending_manual,True,0.029482999816536903
+sample_49,cruxeval_o,output_prediction,baseline,,,,'816',20.4761,864,7934.65,149,864,pending_manual,False,0.031695600133389235
+sample_520,cruxeval_o,output_prediction,baseline,,,,6,23.2914,995,7962.68,147,995,pending_manual,False,0.030796099919825792
+sample_441,cruxeval_o,output_prediction,baseline,,,,"{37: 'forty-five', '23': 'what?'}",31.4425,1338,8029.89,148,1338,pending_manual,False,0.030103900004178286
+sample_4,cruxeval_o,output_prediction,baseline,,,,'           ',47.7596,2075,8174.04,144,2075,pending_manual,False,0.03062049997970462
+sample_36,cruxeval_o,output_prediction,baseline,,,,'ha',17.3819,737,7906.36,133,737,pending_manual,False,0.03083290020003915
+sample_626,cruxeval_o,output_prediction,baseline,,,,'baba',13.3913,566,7881.33,167,566,pending_manual,False,0.02950240019708872

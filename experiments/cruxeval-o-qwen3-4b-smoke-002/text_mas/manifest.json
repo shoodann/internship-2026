@@ -1,0 +1,28 @@
+{
+  "upstream_commit": "9a9e4d331eb11430bd9e64754c6b252b06d73031",
+  "dataset_revision": "b96af0450242eb4da433032b90998f25588a5d0f",
+  "benchmark": "cruxeval_o",
+  "method": "text_mas",
+  "model": "Qwen/Qwen3-4B",
+  "samples": 3,
+  "seed": 67,
+  "latent_steps": null,
+  "latent_space_realign": false,
+  "prompt": "sequential",
+  "max_new_tokens": 4096,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "manual_scoring": true,
+  "capture_diagnostics": true,
+  "think": false,
+  "selection_samples": 25,
+  "item_ids": [
+    "sample_16",
+    "sample_27",
+    "sample_290"
+  ],
+  "torch_version": "2.9.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "measurement_version": 1,
+  "direct_latent_final": false
+}

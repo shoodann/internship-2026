@@ -13,6 +13,7 @@ dist/
 .cache/
 huggingface/
 artifacts/
+external/
 
 # Runtime-only experiment files
 experiments/**/process-id.txt
@@ -21,6 +22,11 @@ experiments/**/*.interrupted.csv
 experiments/**/*.stdout.log
 experiments/**/*.stderr.log
 experiments/**/*.pt
+
+# Keep final Qwen3 alignment artifacts portable between experiment machines
+!experiments/qwen3-0.6b/**/*.pt
+!experiments/qwen3-8b/**/*.pt
+!experiments/qwen3-8b/**/*.partial.csv
 
 # Generated local previews
 sites/

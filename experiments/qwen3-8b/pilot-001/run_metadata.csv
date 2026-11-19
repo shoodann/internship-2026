@@ -1,0 +1,2 @@
+﻿model,backend,alignment,alignment_formula,task_ids,experts,step_sweep,seeds,temperature,top_p,thinking_prefix
+Qwen/Qwen3-8B,cuda,C:\Users\PC_7467\Desktop\LatCom\internship-2026\experiments\qwen3-8b\alignment-official-001\alignment_matrix.pt,official,algebra-001,"analyst,verifier,critic","1,5,10",11,0.7,0.95,disabled

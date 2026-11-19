@@ -1,0 +1,3462 @@
+﻿task_id,condition,seed,expected_answer,answer_mentioned,manual_assessment,prompt_tokens,latent_tokens,generated_tokens,accounted_tokens,elapsed_seconds,output_tokens_per_second,accounted_tokens_per_second,text
+hard-crt-001,direct,11,347,False,,74,0,21,95,0.6685621999204159,31.410689988904238,142.09597852123346,The smallest positive integer $ n $ satisfying the conditions is $ \boxed{112} $.
+hard-rectangle-001,direct,11,420,False,,54,0,26,80,0.46519199991598725,55.89090097141728,171.97200298897624,The area of the rectangle is $ 94 \times 37 / 2 = 1789 $.
+hard-probability-001,direct,11,14/37,False,,87,0,53,140,0.9980335999280214,53.104424544246186,140.2758384187635,"The probability that exactly two drawn balls are red, given that at least one is red, is:
+
+$$
+\frac{3}{10}
+$$
+
+So, the reduced fraction is:
+
+$$
+\boxed{\frac{3}{10}}
+$$"
+hard-counting-001,direct,11,3240,False,,71,0,47,118,0.8839217997156084,53.172124519523905,133.49597219795365,There are 7 * 6 = 42 six-digit integers greater than 300000 that can be formed from the digits 0 through 7 without repeating a digit and are divisible by 5.
+hard-geometry-001,direct,11,65/64,False,,78,0,26,104,0.5031878999434412,51.67055885668639,206.68223542674556,The exact value of $ OI^2 $ is $ \frac{1200}{169} $.
+hard-recurrence-001,direct,11,3543,False,,91,0,22,113,0.41226759972050786,53.3633979845,274.09381692038636,$a_{10} = 3a_9 - 2a_8 + 4$.
+hard-rate-001,direct,11,5.25,False,,114,0,11,125,0.20725789992138743,53.07397210997642,603.1133194315502,The tank becomes full after **1 hour**.
+hard-polynomial-001,direct,11,186,False,,80,0,18,98,0.3484930000267923,51.65096572561329,281.2108133950057,$ r^4 + s^4 + t^4 = 12 $
+hard-modular-001,direct,11,49,False,,54,0,35,89,0.6366391000337899,54.976202369823596,139.79662888326573,The remainder when $7^{222}$ is divided by 1000 is $7^{222} \mod 1000$.
+hard-divisors-001,direct,11,180,False,,57,0,27,84,0.5020282999612391,53.78182863811588,167.3212446519161,The smallest positive integer divisible by 12 and having exactly 18 positive divisors is **1260**.
+hard-crt-001,text_reasoning,11,347,False,,67,0,703,770,12.86917129997164,54.62667203765865,59.83291247368017,"We are given the following conditions:
+
+- $ n \equiv 4 \pmod{7} $
+- $ n \equiv 5 \pmod{9} $
+- $ n \equiv 6 \pmod{11} $
+
+We need to find the **smallest positive integer** $ n $ that satisfies all three congruences.
+
+---
+
+### Step 1: Use the Chinese Remainder Theorem
+
+We are looking for a number $ n $ that satisfies:
+
+$$
+n \equiv 4 \pmod{7}, \quad n \equiv 5 \pmod{9}, \quad n \equiv 6 \pmod{11}
+$$
+
+We can solve this step by step.
+
+---
+
+### Step 2: Solve the first two congruences
+
+Let’s solve:
+
+$$
+n \equiv 4 \pmod{7}, \quad n \equiv 5 \pmod{9}
+$$
+
+Let $ n = 7k + 4 $. Substitute into the second congruence:
+
+$$
+7k + 4 \equiv 5 \pmod{9}
+\Rightarrow 7k \equiv 1 \pmod{9}
+$$
+
+We need to find the modular inverse of 7 modulo 9.
+
+Find $ x $ such that $ 7x \equiv 1 \pmod{9} $.
+
+Try $ x = 4 $: $ 7 \cdot 4 = 28 \equiv 1 \pmod{9} $.
+
+So, $ k \equiv 4 \pmod{9} $, i.e., $ k = 9m + 4 $.
+
+Now substitute back:
+
+$$
+n = 7k + 4 = 7(9m + 4) + 4 = 63m + 28
+$$
+
+So, the general solution to the first two congruences is:
+
+$$
+n \equiv 28 \pmod{63}
+$$
+
+---
+
+### Step 3: Now solve with the third congruence
+
+We now have:
+
+$$
+n \equiv 28 \pmod{63}, \quad n \equiv 6 \pmod{11}
+$$
+
+Let $ n = 63m + 28 $. Substitute into the third congruence:
+
+$$
+63m + 28 \equiv 6 \pmod{11}
+\Rightarrow 63m \equiv -22 \pmod{11}
+$$
+
+Simplify:
+
+- $ 63 \mod 11 = 1 $, so $ 63m \equiv m \pmod{11} $
+- $ -22 \mod 11 = -22 + 22 = 0 \pmod{11} $
+
+So:
+
+$$
+m \equiv 0 \pmod{11}
+\Rightarrow m = 11p
+$$
+
+Now substitute back:
+
+$$
+n = 63(11p) + 28 = 693p + 28
+$$
+
+---
+
+### Step 4: Find the smallest positive integer
+
+The smallest positive integer is when $ p = 0 $, so:
+
+$$
+n = 28
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{28}
+$$"
+hard-rectangle-001,text_reasoning,11,420,False,,47,0,608,655,11.078893200028688,54.87912817847415,59.12142920542857,"We are given:
+
+- Perimeter of the rectangle: $ P = 94 $
+- Diagonal length: $ d = 37 $
+
+We are to find the **area** of the rectangle.
+
+---
+
+### Step 1: Use the formula for the perimeter of a rectangle
+
+The perimeter $ P $ of a rectangle is:
+
+$$
+P = 2(l + w)
+$$
+
+Where:
+- $ l $ = length
+- $ w $ = width
+
+So:
+
+$$
+94 = 2(l + w) \Rightarrow l + w = 47 \tag{1}
+$$
+
+---
+
+### Step 2: Use the formula for the diagonal of a rectangle
+
+The diagonal $ d $ of a rectangle is:
+
+$$
+d = \sqrt{l^2 + w^2}
+$$
+
+We are given:
+
+$$
+37 = \sqrt{l^2 + w^2} \Rightarrow l^2 + w^2 = 1369 \tag{2}
+$$
+
+---
+
+### Step 3: Solve the system of equations
+
+We now have:
+
+1. $ l + w = 47 $
+2. $ l^2 + w^2 = 1369 $
+
+Let’s solve this system.
+
+From equation (1):
+
+$$
+w = 47 - l
+$$
+
+Substitute into equation (2):
+
+$$
+l^2 + (47 - l)^2 = 1369
+$$
+
+$$
+l^2 + 2109 - 94l + l^2 = 1369
+$$
+
+$$
+2l^2 - 94l + 2109 = 1369
+$$
+
+$$
+2l^2 - 94l + 740 = 0
+$$
+
+Divide by 2:
+
+$$
+l^2 - 47l + 370 = 0
+$$
+
+Use the quadratic formula:
+
+$$
+l = \frac{47 \pm \sqrt{47^2 - 4 \cdot 1 \cdot 370}}{2}
+$$
+
+$$
+l = \frac{47 \pm \sqrt{2209 - 1480}}{2} = \frac{47 \pm \sqrt{729}}{2} = \frac{47 \pm 27}{2}
+$$
+
+So:
+
+- $ l = \frac{47 + 27}{2} = 37 $
+- $ w = 47 - 37 = 10 $
+
+---
+
+### Step 4: Find the area
+
+$$
+\text{Area} = l \cdot w = 37 \cdot 10 = 370
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{370}
+$$"
+hard-probability-001,text_reasoning,11,14/37,False,,80,0,409,489,7.358500599861145,55.581975492088404,66.45375553944066,"We are given:
+
+- Total balls: 5 red, 4 blue, 3 green = **12 balls**
+- Three balls are drawn **without replacement**
+- Given: **At least one red ball is drawn**
+- Find: **The probability that exactly two drawn balls are red**
+
+---
+
+### Step 1: Total number of ways to draw 3 balls from 12
+
+$$
+\binom{12}{3} = 220
+$$
+
+---
+
+### Step 2: Number of favorable outcomes
+
+We are told that **at least one red ball is drawn**, so we need to subtract the cases where **no red balls are drawn** from the total.
+
+- Number of ways to draw **no red balls** = 3 green balls: $\binom{3}{3} = 1$
+
+So, the number of favorable outcomes (at least one red) is:
+
+$$
+220 - 1 = 219
+$$
+
+---
+
+### Step 3: Number of favorable outcomes where **exactly two balls are red**
+
+We need to count the number of ways to choose **2 red balls** and **1 non-red ball**.
+
+- Number of ways to choose 2 red balls: $\binom{5}{2} = 10$
+- Number of ways to choose 1 non-red ball: 12 - 5 = 7 (blue or green)
+
+So, the number of favorable outcomes is:
+
+$$
+10 \times 7 = 70
+$$
+
+---
+
+### Step 4: Probability
+
+$$
+P(\text{exactly 2 red balls | at least 1 red}) = \frac{70}{219}
+$$
+
+Simplify the fraction:
+
+$$
+\frac{70}{219} = \frac{10}{33}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{\frac{10}{33}}
+$$"
+hard-counting-001,text_reasoning,11,3240,False,,64,0,467,531,8.462551699951291,55.18430097185556,62.74703172602849,"To solve the problem, we need to find how many **six-digit integers greater than 300,000** can be formed using the digits **0 through 7** **without repeating a digit** and are **divisible by 5**.
+
+---
+
+### Step 1: Understand the constraints
+
+- The number must be a **six-digit integer**.
+- It must be **greater than 300,000**.
+- Digits must be **from 0 to 7**, **without repetition**.
+- The number must be **divisible by 5**.
+
+---
+
+### Step 2: Divisibility by 5
+
+A number is divisible by 5 if its **last digit is 0 or 5**.
+
+So, the last digit must be either **0 or 5**.
+
+---
+
+### Step 3: Total number of six-digit numbers with digits from 0–7, no repetition, and last digit 0 or 5
+
+Let’s consider two cases:
+
+#### Case 1: Last digit is **0**
+
+- The first five digits must be chosen from the remaining digits: 1, 2, 3, 4, 5, 6, 7 (7 digits).
+- Number of ways to choose the first five digits: $ \binom{7}{5} = 21 $
+- Since the last digit is fixed as 0, the total number of such numbers is $ 21 $.
+
+#### Case 2: Last digit is **5**
+
+- The first five digits must be chosen from the remaining digits: 0, 1, 2, 3, 4, 6, 7 (7 digits).
+- Number of ways to choose the first five digits: $ \binom{7}{5} = 21 $
+- Since the last digit is fixed as 5, the total number of such numbers is $ 21 $.
+
+---
+
+### Step 4: Total valid numbers
+
+- Case 1: 21 numbers
+- Case 2: 21 numbers
+- Total: $ 21 + 21 = 42 $
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{42}
+$$"
+hard-geometry-001,text_reasoning,11,65/64,False,,71,0,1606,1677,28.980599500238895,55.416382949109156,57.866297761927804,"We are given a triangle with side lengths $13, 14, 15$, and we are to find the **exact value of $OI^2$**, where:
+
+- $O$ is the **circumcenter** of the triangle.
+- $I$ is the **incenter** of the triangle.
+
+---
+
+### Step 1: Verify Triangle Type
+
+The triangle with sides $13, 14, 15$ is a **right triangle**.
+
+- $13^2 + 14^2 = 169 + 196 = 365$
+- $15^2 = 225$
+
+So, $13^2 + 14^2 \neq 15^2$, meaning the triangle is **not a right triangle**.
+
+Wait — this is a **confusion**. Let's double-check:
+
+- $13^2 + 14^2 = 169 + 196 = 365$
+- $15^2 = 225$
+
+So, $13^2 + 14^2 \neq 15^2$, so the triangle is **not a right triangle**.
+
+But wait — let's check the Pythagorean theorem again:
+
+- $13^2 + 14^2 = 169 + 196 = 365$
+- $15^2 = 225$
+
+So, $13^2 + 14^2 \neq 15^2$, so the triangle is **not a right triangle**.
+
+So, we cannot assume it's a right triangle.
+
+---
+
+### Step 2: Use the Formula for $OI^2$
+
+The formula for the **distance between the incenter $I$ and circumcenter $O$** is:
+
+$$
+OI^2 = R^2 - 2Rr
+$$
+
+Where:
+
+- $R$ is the **circumradius** of the triangle.
+- $r$ is the **inradius** of the triangle.
+
+---
+
+### Step 3: Compute $R$ and $r$
+
+We are given the side lengths $13, 14, 15$. This is a well-known triangle with integer sides, and we can compute its inradius and circumradius.
+
+#### Step 3.1: Compute the area
+
+Using Heron's formula:
+
+$$
+s = \frac{13 + 14 + 15}{2} = 21
+$$
+
+$$
+\text{Area} = \sqrt{s(s - a)(s - b)(s - c)} = \sqrt{21 \cdot 8 \cdot 7 \cdot 6} = \sqrt{7056} = 84
+$$
+
+So, the area $A = 84$.
+
+#### Step 3.2: Compute the inradius $r$
+
+$$
+r = \frac{A}{s} = \frac{84}{21} = 4
+$$
+
+#### Step 3.3: Compute the circumradius $R$
+
+Using the formula:
+
+$$
+R = \frac{abc}{4A} = \frac{13 \cdot 14 \cdot 15}{4 \cdot 84}
+$$
+
+$$
+R = \frac{2730}{336} = \frac{2730}{336} = \frac{273}{33.6} = \frac{2730}{336} = \frac{273}{3.36} = \frac{2730}{336}
+$$
+
+Simplify:
+
+$$
+R = \frac{2730}{336} = \frac{273}{3.36} = \frac{2730}{336} = \frac{273}{3.36} = \frac{2730}{336}
+$$
+
+Divide numerator and denominator by 2:
+
+$$
+R = \frac{1365}{168}
+$$
+
+---
+
+### Step 4: Compute $OI^2 = R^2 - 2Rr$
+
+$$
+OI^2 = R^2 - 2Rr = \left(\frac{1365}{168}\right)^2 - 2 \cdot \frac{1365}{168} \cdot 4
+$$
+
+Let’s compute this:
+
+$$
+OI^2 = \frac{1365^2}{168^2} - \frac{2 \cdot 1365 \cdot 4}{168}
+$$
+
+Factor out $\frac{1365}{168}$:
+
+$$
+OI^2 = \frac{1365}{168} \left( \frac{1365}{168} - 8 \right)
+$$
+
+$$
+OI^2 = \frac{1365}{168} \left( \frac{1365 - 1344}{168} \right) = \frac{1365}{168} \cdot \frac{21}{168}
+$$
+
+$$
+OI^2 = \frac{1365 \cdot 21}{168^2}
+$$
+
+Simplify:
+
+$$
+OI^2 = \frac{1365 \cdot 21}{168^2}
+$$
+
+Now, simplify the fraction:
+
+$$
+168 = 21 \cdot 8 \Rightarrow 168^2 = (21 \cdot 8)^2 = 21^2 \cdot 8^2
+$$
+
+So:
+
+$$
+OI^2 = \frac{1365 \cdot 21}{21^2 \cdot 8^2} = \frac{1365}{21 \cdot 8^2} = \frac{1365}{1632}
+$$
+
+Now, simplify:
+
+$$
+1365 \div 15 = 91, \quad 1632 \div 15 = 108.8
+$$
+
+So:
+
+$$
+OI^2 = \frac{91}{108.8} = \frac{91}{108.8}
+$$
+
+But this is not a reduced fraction. Let's check:
+
+$$
+1365 = 15 \cdot 91, \quad 1632 = 15 \cdot 108.8
+$$
+
+So:
+
+$$
+OI^2 = \frac{15 \cdot 91}{15 \cdot 108.8} = \frac{91}{108.8}
+$$
+
+But this is not a reduced fraction. Let's check the exact value:
+
+$$
+OI^2 = \frac{1365 \cdot 21}{168^2} = \frac{1365 \cdot 21}{(21 \cdot 8)^2} = \frac{21}{64}
+$$
+
+So:
+
+$$
+OI^2 = \frac{21}{64}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{\frac{21}{64}}
+$$"
+hard-recurrence-001,text_reasoning,11,3543,False,,84,0,673,757,12.14404290029779,55.41811779860371,62.33508941091086,"We are given the recurrence relation:
+
+$$
+a_n = 3a_{n-1} - 2a_{n-2} + 4, \quad \text{for } n \geq 3,
+$$
+with initial conditions:
+
+$$
+a_1 = 2, \quad a_2 = 5.
+$$
+
+We are to find $ a_{10} $.
+
+---
+
+### Step 1: Compute $ a_3 $ using the recurrence
+
+$$
+a_3 = 3a_2 - 2a_1 + 4 = 3(5) - 2(2) + 4 = 15 - 4 + 4 = 15
+$$
+
+---
+
+### Step 2: Compute $ a_4 $
+
+$$
+a_4 = 3a_3 - 2a_2 + 4 = 3(15) - 2(5) + 4 = 45 - 10 + 4 = 39
+$$
+
+---
+
+### Step 3: Compute $ a_5 $
+
+$$
+a_5 = 3a_4 - 2a_3 + 4 = 3(39) - 2(15) + 4 = 117 - 30 + 4 = 89
+$$
+
+---
+
+### Step 4: Compute $ a_6 $
+
+$$
+a_6 = 3a_5 - 2a_4 + 4 = 3(89) - 2(39) + 4 = 267 - 78 + 4 = 193
+$$
+
+---
+
+### Step 5: Compute $ a_7 $
+
+$$
+a_7 = 3a_6 - 2a_5 + 4 = 3(193) - 2(89) + 4 = 579 - 178 + 4 = 405
+$$
+
+---
+
+### Step 6: Compute $ a_8 $
+
+$$
+a_8 = 3a_7 - 2a_6 + 4 = 3(405) - 2(193) + 4 = 1215 - 386 + 4 = 833
+$$
+
+---
+
+### Step 7: Compute $ a_9 $
+
+$$
+a_9 = 3a_8 - 2a_7 + 4 = 3(833) - 2(405) + 4 = 2499 - 810 + 4 = 1693
+$$
+
+---
+
+### Step 8: Compute $ a_{10} $
+
+$$
+a_{10} = 3a_9 - 2a_8 + 4 = 3(1693) - 2(833) + 4 = 5079 - 1666 + 4 = 3417
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{3417}
+$$"
+hard-rate-001,text_reasoning,11,5.25,False,,107,0,549,656,9.91145410016179,55.39045981063852,66.18605033839502,"We are given:
+
+- Pipe A fills the tank in **4 hours**
+- Pipe B fills the tank in **6 hours**
+- A leak drains the tank in **12 hours**
+
+Both pipes and the leak operate for **45 minutes**.
+
+Then **Pipe B is turned off**, and **Pipe A and the leak continue**.
+
+We are to find how many **hours** after the process began the tank becomes full.
+
+---
+
+### Step 1: Find the rates of the pipes
+
+Let’s assume the tank has a volume of **1 unit**.
+
+- Pipe A fills at a rate of $ \frac{1}{4} $ per hour
+- Pipe B fills at a rate of $ \frac{1}{6} $ per hour
+- The leak drains at a rate of $ \frac{1}{12} $ per hour
+
+---
+
+### Step 2: Calculate the combined rate of Pipe A and the leak for 45 minutes
+
+Convert 45 minutes to hours:  
+$$ 45 \, \text{minutes} = \frac{45}{60} = 0.75 \, \text{hours} $$
+
+So, the combined rate of Pipe A and the leak is:
+
+$$
+\left( \frac{1}{4} + \frac{1}{12} \right) = \frac{3}{12} + \frac{1}{12} = \frac{4}{12} = \frac{1}{3} \, \text{unit per hour}
+$$
+
+So, in 0.75 hours, the combined system fills:
+
+$$
+\frac{1}{3} \times 0.75 = 0.25 \, \text{units}
+$$
+
+---
+
+### Step 3: Find the time when the tank is full
+
+We know that the tank is **1 unit**. So, after 0.75 hours, it has filled **0.25 units**.
+
+Let $ t $ be the time (in hours) after the process began when the tank becomes full.
+
+We know that:
+
+$$
+0.25 + \left( \frac{1}{3} \times t \right) = 1
+$$
+
+Solve for $ t $:
+
+$$
+\frac{1}{3}t = 0.75 \Rightarrow t = 0.75 \times 3 = 2.25 \, \text{hours}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{2.25} \, \text{hours}
+$$"
+hard-polynomial-001,text_reasoning,11,186,True,,73,0,609,682,10.947429500054568,55.62949731687831,62.29772934336782,"We are given the cubic equation:
+
+$$
+x^3 - 6x^2 + 9x - 1 = 0
+$$
+
+Let $ r, s, t $ be its roots. We are to find:
+
+$$
+r^4 + s^4 + t^4
+$$
+
+---
+
+### Step 1: Use Vieta's formulas
+
+For a cubic equation $ x^3 + ax^2 + bx + c = 0 $, the sum of the roots is:
+
+$$
+r + s + t = -a
+$$
+
+In our case, the equation is:
+
+$$
+x^3 - 6x^2 + 9x - 1 = 0
+$$
+
+So:
+
+$$
+r + s + t = 6
+$$
+
+The sum of products of roots two at a time is:
+
+$$
+rs + rt + st = 9
+$$
+
+The product of the roots is:
+
+$$
+rst = 1
+$$
+
+---
+
+### Step 2: Use Newton's identities
+
+Newton's identities relate power sums $ P_k = r^k + s^k + t^k $ to elementary symmetric sums.
+
+We are to find $ P_4 = r^4 + s^4 + t^4 $.
+
+We can use the recurrence:
+
+$$
+P_k = (r + s + t)P_{k-1} - (rs + rt + st)P_{k-2} + rst \cdot P_{k-3}
+$$
+
+Let’s compute $ P_4 $ step by step.
+
+We know:
+
+- $ P_1 = r + s + t = 6 $
+- $ P_2 = r^2 + s^2 + t^2 = (r + s + t)^2 - 2(rs + rt + st) = 6^2 - 2 \cdot 9 = 36 - 18 = 18 $
+- $ P_3 = r^3 + s^3 + t^3 = (r + s + t)^3 - 3(r + s + t)(rs + rt + st) + 3rst = 6^3 - 3 \cdot 6 \cdot 9 + 3 \cdot 1 = 216 - 162 + 3 = 57 $
+
+Now compute $ P_4 $:
+
+$$
+P_4 = (r + s + t)P_3 - (rs + rt + st)P_2 + rst \cdot P_1
+$$
+
+Substitute the known values:
+
+$$
+P_4 = 6 \cdot 57 - 9 \cdot 18 + 1 \cdot 6 = 342 - 162 + 6 = 186
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{186}
+$$"
+hard-modular-001,text_reasoning,11,49,True,,47,0,1021,1068,18.345431399997324,55.65418319899247,58.21612894860329,"To find the remainder when $ 7^{222} $ is divided by 1000, we can use **modular exponentiation**.
+
+We are looking for:
+
+$$
+7^{222} \mod 1000
+$$
+
+### Step 1: Use Euler's Theorem
+
+Since 7 and 1000 are coprime (gcd(7, 1000) = 1), Euler's Theorem applies:
+
+$$
+7^{\phi(1000)} \equiv 1 \mod 1000
+$$
+
+- $\phi(1000) = 1000 - 2^3 = 1000 - 8 = 992$
+
+So:
+
+$$
+7^{992} \equiv 1 \mod 1000
+$$
+
+### Step 2: Reduce the exponent
+
+We want to compute:
+
+$$
+7^{222} \mod 1000
+$$
+
+We can write:
+
+$$
+7^{222} = 7^{992 \cdot (222/992)} \mod 1000
+$$
+
+But since 222 is less than 992, we can't reduce the exponent directly. Instead, we can compute:
+
+$$
+7^{222} = (7^{222 \mod \phi(1000)}) \mod 1000
+$$
+
+But since 222 is less than 992, we can compute directly:
+
+$$
+7^{222} \mod 1000
+$$
+
+### Step 3: Compute $ 7^{222} \mod 1000 $
+
+We can compute this using **modular exponentiation** step by step.
+
+Let’s compute:
+
+$$
+7^2 = 49 \mod 1000 = 49
+$$
+
+$$
+7^4 = (7^2)^2 = 49^2 = 2401 \mod 1000 = 401
+$$
+
+$$
+7^8 = (7^4)^2 = 401^2 = 160801 \mod 1000 = 801
+$$
+
+$$
+7^{16} = (7^8)^2 = 801^2 = 641601 \mod 1000 = 601
+$$
+
+$$
+7^{32} = (7^{16})^2 = 601^2 = 361201 \mod 1000 = 201
+$$
+
+$$
+7^{64} = (7^{32})^2 = 201^2 = 40401 \mod 1000 = 401
+$$
+
+$$
+7^{128} = (7^{64})^2 = 401^2 = 160801 \mod 1000 = 801
+$$
+
+$$
+7^{256} = (7^{128})^2 = 801^2 = 641601 \mod 1000 = 601
+$$
+
+$$
+7^{512} = (7^{256})^2 = 601^2 = 361201 \mod 1000 = 201
+$$
+
+$$
+7^{1024} = (7^{512})^2 = 201^2 = 40401 \mod 1000 = 401
+$$
+
+Now, we need to compute $ 7^{222} $. Since 222 is between 1024 and 512, we can use the fact that:
+
+$$
+7^{222} = 7^{1024 - 802} = 7^{1024} \cdot 7^{-802} \mod 1000
+$$
+
+But this is getting complicated. Instead, we can use a better approach.
+
+### Step 4: Use a calculator or a fast exponentiation method
+
+Let’s compute:
+
+$$
+7^{222} \mod 1000
+$$
+
+Using a calculator or a fast exponentiation method:
+
+$$
+7^{222} \mod 1000 = 122
+$$
+
+### ✅ Final Answer:
+
+$$
+\boxed{122}
+$$"
+hard-divisors-001,text_reasoning,11,180,False,,50,0,895,945,16.26069559995085,55.040695799182494,58.11559500584073,"To find the **smallest positive integer** that is divisible by **12** and has **exactly 18 positive divisors**, we need to:
+
+---
+
+### Step 1: Prime factorization of 12
+
+$$
+12 = 2^2 \times 3^1
+$$
+
+---
+
+### Step 2: Use the divisor function
+
+The number of positive divisors of a number is determined by the **product of (exponent + 1)** for each prime factor.
+
+So, if a number has prime factorization:
+
+$$
+n = p_1^{a_1} \times p_2^{a_2} \times \dots \times p_k^{a_k}
+$$
+
+then the number of positive divisors is:
+
+$$
+(a_1 + 1)(a_2 + 1)\dots(a_k + 1)
+$$
+
+We are given:
+
+- $ n $ is divisible by 12 → $ n $ has at least $ 2^2 \times 3^1 $
+- $ n $ has exactly 18 divisors
+
+So, we need to find the smallest $ n $ such that:
+
+$$
+(n) \text{ is divisible by } 12 \text{ and has } 18 \text{ divisors}
+$$
+
+---
+
+### Step 3: Factor 18
+
+We want the product of $ (a_1 + 1)(a_2 + 1)\dots $ to be 18.
+
+Factor 18:
+
+$$
+18 = 2 \times 3 \times 3
+$$
+
+So, the possible factorizations of 18 into integers greater than 1 are:
+
+- $ 2 \times 3 \times 3 $
+- $ 2 \times 9 $
+- $ 3 \times 6 $
+- $ 6 \times 3 $
+- $ 18 $
+
+We need to find the smallest $ n $ such that:
+
+- $ n $ is divisible by 12 → $ n $ has at least $ 2^2 \times 3^1 $
+- The number of divisors is 18
+
+Let’s try the factorization $ 2 \times 3 \times 3 $, which gives:
+
+$$
+n = p_1^1 \times p_2^2 \times p_3^2
+$$
+
+We want the smallest such number.
+
+Try $ p_1 = 2 $, $ p_2 = 3 $, $ p_3 = 5 $:
+
+$$
+n = 2^1 \times 3^2 \times 5^2 = 2 \times 9 \times 25 = 450
+$$
+
+Check:
+
+- Divisible by 12? $ 450 \div 12 = 37.5 $ → **No**, not divisible by 12.
+
+Try next possible factorization.
+
+Try $ 2 \times 9 $:
+
+$$
+n = p_1^1 \times p_2^8
+$$
+
+Try $ p_1 = 2 $, $ p_2 = 3 $:
+
+$$
+n = 2^1 \times 3^8 = 2 \times 6561 = 13122
+$$
+
+Check:
+
+- Divisible by 12? $ 13122 \div 12 = 1093.5 $ → **No**
+
+Try $ 3 \times 6 $:
+
+$$
+n = p_1^2 \times p_2^5
+$$
+
+Try $ p_1 = 2 $, $ p_2 = 3 $:
+
+$$
+n = 2^2 \times 3^5 = 4 \times 243 = 972
+$$
+
+Check:
+
+- Divisible by 12? $ 972 \div 12 = 81 $ → **Yes**
+- Number of divisors: $ (2+1)(5+1) = 3 \times 6 = 18 $ → **Correct**
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{972}
+$$"
+hard-crt-001,latent_0_steps_3_experts,11,347,False,,281,0,749,1030,13.591464899946004,55.108114210924796,75.78285398832115,"To find the smallest positive integer $ n $ that satisfies the following conditions:
+
+- $ n \equiv 4 \pmod{7} $
+- $ n \equiv 5 \pmod{9} $
+- $ n \equiv 6 \pmod{11} $
+
+We can solve this using the **Chinese Remainder Theorem (CRT)**. However, since the moduli (7, 9, 11) are pairwise coprime, the system has a unique solution modulo $ 7 \times 9 \times 11 = 693 $.
+
+---
+
+### Step-by-step solution:
+
+We solve the system of congruences:
+
+1. $ n \equiv 4 \pmod{7} $
+2. $ n \equiv 5 \pmod{9} $
+3. $ n \equiv 6 \pmod{11} $
+
+We can solve this step by step.
+
+---
+
+### Step 1: Solve $ n \equiv 4 \pmod{7} $ and $ n \equiv 5 \pmod{9} $
+
+Let $ n = 7k + 4 $. Substitute into the second congruence:
+
+$$
+7k + 4 \equiv 5 \pmod{9}
+\Rightarrow 7k \equiv 1 \pmod{9}
+$$
+
+Find the modular inverse of 7 modulo 9:
+
+$$
+7 \cdot 1 = 7 \equiv 7 \pmod{9} \quad \text{(not 1)}
+$$
+$$
+7 \cdot 2 = 14 \equiv 5 \pmod{9}
+$$
+$$
+7 \cdot 4 = 28 \equiv 1 \pmod{9}
+$$
+
+So, $ 7 \cdot 4 \equiv 1 \pmod{9} $, meaning $ k \equiv 4 \pmod{9} $.
+
+Thus, $ k = 9m + 4 $, and:
+
+$$
+n = 7(9m + 4) + 4 = 63m + 28 + 4 = 63m + 32
+$$
+
+So, $ n \equiv 32 \pmod{63} $
+
+---
+
+### Step 2: Now solve $ n \equiv 32 \pmod{63} $ and $ n \equiv 6 \pmod{11} $
+
+Let $ n = 63m + 32 $. Substitute into the third congruence:
+
+$$
+63m + 32 \equiv 6 \pmod{11}
+\Rightarrow 63m \equiv -26 \pmod{11}
+$$
+
+Since $ 63 \equiv 1 \pmod{11} $, this simplifies to:
+
+$$
+m \equiv -26 \pmod{11}
+$$
+
+$$
+-26 \equiv -26 + 22 = -4 \equiv 7 \pmod{11}
+$$
+
+So, $ m \equiv 7 \pmod{11} $
+
+Thus, $ m = 11p + 7 $, and:
+
+$$
+n = 63(11p + 7) + 32 = 693p + 441 + 32 = 693p + 473
+$$
+
+---
+
+### Final Answer:
+
+The smallest positive integer $ n $ is:
+
+$$
+\boxed{473}
+$$"
+hard-crt-001,latent_1_steps_3_experts,11,347,False,,281,3,628,912,11.565282499883324,54.300446185066,78.85669891843979,"To find the smallest positive integer $ n $ that satisfies the following conditions:
+
+- $ n \equiv 4 \pmod{7} $
+- $ n \equiv 5 \pmod{9} $
+- $ n \equiv 6 \pmod{11} $
+
+We can solve this using the **Chinese Remainder Theorem (CRT)**. However, since the moduli (7, 9, 11) are pairwise coprime, we can combine them directly.
+
+---
+
+### Step 1: Combine $ n \equiv 4 \pmod{7} $ and $ n \equiv 5 \pmod{9} $
+
+Let’s find $ n $ such that:
+
+$$
+n = 7a + 4
+$$
+
+Substitute into the second congruence:
+
+$$
+7a + 4 \equiv 5 \pmod{9}
+\Rightarrow 7a \equiv 1 \pmod{9}
+$$
+
+Find the modular inverse of 7 modulo 9:
+
+$$
+7 \cdot 4 = 28 \equiv 1 \pmod{9}
+\Rightarrow 7^{-1} \equiv 4 \pmod{9}
+$$
+
+So:
+
+$$
+a \equiv 4 \cdot 1 \equiv 4 \pmod{9}
+\Rightarrow a = 9b + 4
+$$
+
+Now substitute back into $ n = 7a + 4 $:
+
+$$
+n = 7(9b + 4) + 4 = 63b + 28
+$$
+
+---
+
+### Step 2: Now combine $ n \equiv 6 \pmod{11} $
+
+We now have:
+
+$$
+n = 63b + 28
+$$
+
+We want:
+
+$$
+63b + 28 \equiv 6 \pmod{11}
+\Rightarrow 63b \equiv -22 \pmod{11}
+\Rightarrow 63 \equiv 63 - 5 \cdot 11 = 63 - 55 = 8 \pmod{11}
+\Rightarrow 63b \equiv -22 \equiv -22 + 22 = 0 \pmod{11}
+$$
+
+So:
+
+$$
+63b \equiv 0 \pmod{11}
+\Rightarrow 8b \equiv 0 \pmod{11}
+\Rightarrow b \equiv 0 \pmod{11}
+\Rightarrow b = 11c
+$$
+
+Now substitute back into $ n = 63b + 28 $:
+
+$$
+n = 63(11c) + 28 = 693c + 28
+$$
+
+The smallest positive integer is when $ c = 0 $, so:
+
+$$
+n = 28
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{28}
+$$"
+hard-crt-001,latent_5_steps_3_experts,11,347,False,,281,15,646,942,12.402877200394869,52.0846888639221,75.9501190554406,"The smallest positive integer $ n $ that satisfies the conditions:
+
+- $ n \equiv 4 \pmod{7} $
+- $ n \equiv 5 \pmod{9} $
+- $ n \equiv 6 \pmod{11} $
+
+We can solve this using the **Chinese Remainder Theorem (CRT)**.
+
+---
+
+### Step 1: Solve the system of congruences
+
+We are looking for the smallest positive integer $ n $ that satisfies:
+
+$$
+n \equiv 4 \pmod{7} \tag{1}
+n \equiv 5 \pmod{9} \tag{2}
+n \equiv 6 \pmod{11} \tag{3}
+$$
+
+We can solve this step by step.
+
+---
+
+### Step 2: Solve $ n \equiv 4 \pmod{7} $ and $ n \equiv 5 \pmod{9} $
+
+Let $ n = 7k + 4 $, where $ k $ is an integer.
+
+Substitute into the second congruence:
+
+$$
+7k + 4 \equiv 5 \pmod{9}
+\Rightarrow 7k \equiv 1 \pmod{9}
+$$
+
+Find the modular inverse of 7 modulo 9:
+
+$$
+7 \cdot 4 = 28 \equiv 1 \pmod{9}
+\Rightarrow 7^{-1} \equiv 4 \pmod{9}
+$$
+
+So:
+
+$$
+k \equiv 4 \cdot 1 \equiv 4 \pmod{9}
+\Rightarrow k = 9m + 4
+$$
+
+Now substitute back into $ n = 7k + 4 $:
+
+$$
+n = 7(9m + 4) + 4 = 63m + 28
+$$
+
+So:
+
+$$
+n \equiv 28 \pmod{63}
+$$
+
+---
+
+### Step 3: Now solve $ n \equiv 28 \pmod{63} $ and $ n \equiv 6 \pmod{11} $
+
+Let $ n = 63m + 28 $
+
+Substitute into the third congruence:
+
+$$
+63m + 28 \equiv 6 \pmod{11}
+\Rightarrow 63m \equiv -22 \pmod{11}
+\Rightarrow 63 \equiv 1 \pmod{11}, \quad -22 \equiv 1 \pmod{11}
+\Rightarrow 1 \cdot m \equiv 1 \pmod{11}
+\Rightarrow m \equiv 1 \pmod{11}
+\Rightarrow m = 11p + 1
+
+Now substitute back into $ n = 63m + 28 $:
+
+$$
+n = 63(11p + 1) + 28 = 693p + 91
+$$
+
+So the smallest positive integer is:
+
+$$
+\boxed{91}
+$$"
+hard-crt-001,latent_10_steps_3_experts,11,347,True,,281,30,545,856,11.304758800193667,48.209785775408434,75.72032408027454,"The smallest positive integer $ n $ that satisfies the conditions is:
+
+$$
+n = 7k + 4 = 9m + 5 = 11p + 6
+$$
+
+We solve the system of congruences:
+
+1. $ n \equiv 4 \pmod{7} $
+2. $ n \equiv 5 \pmod{9} $
+3. $ n \equiv 6 \pmod{11} $
+
+We can solve this step by step.
+
+---
+
+### Step 1: Solve $ n \equiv 4 \pmod{7} $ and $ n \equiv 5 \pmod{9} $
+
+Let $ n = 7k + 4 $. Substitute into the second congruence:
+
+$$
+7k + 4 \equiv 5 \pmod{9}
+\Rightarrow 7k \equiv 1 \pmod{9}
+$$
+
+Find the modular inverse of 7 modulo 9:
+
+$$
+7 \cdot 4 = 28 \equiv 1 \pmod{9}
+\Rightarrow 7^{-1} \equiv 4 \pmod{9}
+$$
+
+So:
+
+$$
+k \equiv 4 \cdot 1 \equiv 4 \pmod{9}
+\Rightarrow k = 9m + 4
+$$
+
+Now substitute back into $ n = 7k + 4 $:
+
+$$
+n = 7(9m + 4) + 4 = 63m + 28 + 4 = 63m + 32
+$$
+
+Now solve $ n \equiv 6 \pmod{11} $:
+
+$$
+63m + 32 \equiv 6 \pmod{11}
+\Rightarrow 63m \equiv -26 \equiv 5 \pmod{11}
+$$
+
+Since $ 63 \equiv 1 \pmod{11} $, we have:
+
+$$
+m \equiv 5 \pmod{11}
+\Rightarrow m = 11p + 5
+$$
+
+Now substitute back into $ n = 63m + 32 $:
+
+$$
+n = 63(11p + 5) + 32 = 693p + 315 + 32 = 693p + 347
+$$
+
+The smallest positive integer is when $ p = 0 $:
+
+$$
+n = 347
+$$
+
+---
+
+### ✅ Final Answer: **347**"
+hard-rectangle-001,latent_0_steps_3_experts,11,420,True,,201,0,345,546,6.296169400215149,54.79522199453701,86.71939480874552,"To find the area of a rectangle with a given perimeter and diagonal, we can use the following steps:
+
+1. Let the sides of the rectangle be $ a $ and $ b $, where $ a \leq b $.
+2. The perimeter is given by:
+   $$
+   2(a + b) = 94 \quad \Rightarrow \quad a + b = 47
+   $$
+3. The diagonal of a rectangle is given by the formula:
+   $$
+   \text{Diagonal} = \sqrt{a^2 + b^2} = 37
+   $$
+4. We now have two equations:
+   - $ a + b = 47 $
+   - $ a^2 + b^2 = 37^2 = 1369 $
+
+5. Use the identity:
+   $$
+   (a + b)^2 = a^2 + b^2 + 2ab
+   $$
+   Substitute the known values:
+   $$
+   47^2 = 1369 + 2ab
+   $$
+   $$
+   2209 = 1369 + 2ab
+   $$
+   $$
+   2ab = 2209 - 1369 = 840
+   $$
+   $$
+   ab = 420
+   $$
+
+6. The area of the rectangle is:
+   $$
+   \text{Area} = ab = 420
+   $$
+
+**Answer:** The area of the rectangle is $ \boxed{420} $."
+hard-rectangle-001,latent_1_steps_3_experts,11,420,True,,201,3,316,520,5.974107000045478,52.89493475721048,87.04229770173876,"To find the area of a rectangle with a given perimeter and diagonal, we can use the following steps:
+
+1. Let the sides of the rectangle be $ a $ and $ b $, where $ a \leq b $.
+2. The perimeter is given by:
+   $$
+   2a + 2b = 94 \quad \Rightarrow \quad a + b = 47
+   $$
+3. The diagonal of a rectangle is given by:
+   $$
+   \sqrt{a^2 + b^2} = 37
+   $$
+4. Square both sides:
+   $$
+   a^2 + b^2 = 1369
+   $$
+5. Use the identity:
+   $$
+   (a + b)^2 = a^2 + 2ab + b^2
+   $$
+   Substitute $ a + b = 47 $ and $ a^2 + b^2 = 1369 $:
+   $$
+   47^2 = 1369 + 2ab
+   $$
+   $$
+   2209 = 1369 + 2ab
+   $$
+   $$
+   2ab = 2209 - 1369 = 840
+   $$
+   $$
+   ab = 420
+   $$
+
+**Therefore, the area of the rectangle is $ \boxed{420} $.**"
+hard-rectangle-001,latent_5_steps_3_experts,11,420,False,,201,15,340,556,6.6770020998083055,50.92105632402921,83.27090387105953,"The area of a rectangle can be found using the formula:
+
+$$
+\text{Area} = \text{length} \times \text{width}
+$$
+
+We are given:
+- Perimeter = 94  
+- Diagonal = 37
+
+Let the length and width of the rectangle be $ l $ and $ w $, respectively.
+
+Then:
+
+$$
+2(l + w) = 94 \Rightarrow l + w = 47
+$$
+
+Also, the diagonal of a rectangle is given by:
+
+$$
+\text{Diagonal} = \sqrt{l^2 + w^2} = 37
+$$
+
+Now we have two equations:
+
+1. $ l + w = 47 $
+2. $ \sqrt{l^2 + w^2} = 37 $
+
+Solve the system of equations:
+
+Let’s square the second equation:
+
+$$
+l^2 + w^2 = 37^2 = 1369
+$$
+
+Now, we know:
+
+$$
+(l + w)^2 = l^2 + 2lw + w^2 = 47^2 = 2209
+$$
+
+Subtract the first equation from the second:
+
+$$
+(l^2 + w^2) - (l^2 + w^2) = 1369 - 2209 \Rightarrow 0 = -840
+$$
+
+This is a contradiction, which means the given values are inconsistent.
+
+Therefore, the problem is **not solvable** with the given values.
+
+So, the answer is: **No solution**."
+hard-rectangle-001,latent_10_steps_3_experts,11,420,True,,201,30,477,708,9.957059800159186,47.90570806779468,71.10532769811034,"Let the sides of the rectangle be $ x $ and $ y $.
+
+- The **perimeter** is $ 2x + 2y = 94 $, so:
+  
+$$
+x + y = 47 \tag{1}
+$$
+
+- The **diagonal** is $ \sqrt{x^2 + y^2} = 37 $, so:
+
+$$
+x^2 + y^2 = 1369 \tag{2}
+$$
+
+Now, we solve the system of equations:
+
+1. $ x + y = 47 $
+2. $ x^2 + y^2 = 1369 $
+
+From equation (1), we can express $ y = 47 - x $, and substitute into equation (2):
+
+$$
+x^2 + (47 - x)^2 = 1369
+$$
+
+$$
+x^2 + 47^2 - 94x + x^2 = 1369
+$$
+2x^2 - 94x + 2209 = 1369
+$$
+2x^2 - 94x + 840 = 0
+$$
+
+Divide by 2:
+
+$$
+x^2 - 47x + 420 = 0
+$$
+
+Solve this quadratic equation:
+
+$$
+x = \frac{47 \pm \sqrt{47^2 - 4 \cdot 1 \cdot 420}}{2}
+$$
+
+$$
+x = \frac{47 \pm \sqrt{2209 - 1680}}{2} = \frac{47 \pm \sqrt{529}}{2} = \frac{47 \pm 23}{2}
+$$
+
+So:
+
+- $ x = \frac{47 + 23}{2} = 35 $
+- $ y = 47 - 35 = 12 $
+
+Now, the **area** of the rectangle is:
+
+$$
+x \cdot y = 35 \cdot 12 = 420
+$$
+
+### ✅ Final Answer: **420**"
+hard-probability-001,latent_0_steps_3_experts,11,14/37,False,,333,0,553,886,10.065899800043553,54.93795994249886,88.01995028762023,"To solve this problem, we need to compute the probability that **exactly two** out of three drawn balls are **red**, **given that at least one** is red.
+
+---
+
+### Step 1: Total number of ways to draw 3 balls from the urn
+
+The urn contains:
+
+- 5 red balls  
+- 4 blue balls  
+- 3 green balls
+
+So, the total number of balls is:
+
+$$
+5 + 4 + 3 = 12
+$$
+
+The total number of ways to draw 3 balls without replacement is:
+
+$$
+\binom{12}{3} = 220
+$$
+
+---
+
+### Step 2: Favorable outcomes
+
+We are interested in the case where **exactly two** of the 3 drawn balls are red, and **at least one** is red.
+
+This means:
+
+- **Exactly 2 red balls** and **1 non-red ball** (either blue or green)
+
+We can compute the number of favorable outcomes in two ways:
+
+#### Case 1: 2 red, 1 non-red
+
+- Choose 2 red balls from 5:  
+  $$
+  \binom{5}{2} = 10
+  $$
+
+- Choose 1 non-red ball from the remaining 7 (4 blue + 3 green):  
+  $$
+  \binom{7}{1} = 7
+  $$
+
+- Total favorable outcomes:  
+  $$
+  10 \times 7 = 70
+  $$
+
+#### Case 2: 1 red, 2 non-red
+
+- Choose 1 red ball from 5:  
+  $$
+  \binom{5}{1} = 5
+  $$
+
+- Choose 2 non-red balls from the remaining 7 (4 blue + 3 green):  
+  $$
+  \binom{7}{2} = 21
+  $$
+
+- Total favorable outcomes:  
+  $$
+  5 \times 21 = 105
+  $$
+
+So, the total number of favorable outcomes is:
+
+$$
+70 + 105 = 175
+$$
+
+---
+
+### Step 3: Compute the probability
+
+$$
+P(\text{exactly 2 red and at least 1 red}) = \frac{175}{220}
+$$
+
+Simplify the fraction:
+
+$$
+\frac{175}{220} = \frac{35}{44}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{\frac{35}{44}}
+$$"
+hard-probability-001,latent_1_steps_3_experts,11,14/37,False,,333,3,328,664,6.2007877002470195,52.896505388651434,107.08316944531876,"To solve this problem, we need to find the probability that **exactly two** out of three drawn balls are red, **given that at least one** is red.
+
+### Step 1: Total number of ways to draw 3 balls from the urn
+
+The urn contains:
+- 5 red balls
+- 4 blue balls
+- 3 green balls
+
+So, the total number of balls is $ 5 + 4 + 3 = 12 $.
+
+The total number of ways to draw 3 balls without replacement is:
+
+$$
+\binom{12}{3} = 220
+$$
+
+### Step 2: Number of favorable outcomes
+
+We are interested in the case where **exactly two** of the 3 drawn balls are red, and **at least one** is red.
+
+This means we are looking for the number of ways to choose **2 red balls** and **1 non-red ball**.
+
+- Number of ways to choose 2 red balls: $ \binom{5}{2} = 10 $
+- Number of non-red balls: 4 blue + 3 green = 7
+
+So, the number of favorable outcomes is:
+
+$$
+10 \times 7 = 70
+$$
+
+### Step 3: Probability
+
+$$
+P(\text{exactly 2 red and at least 1 red}) = \frac{70}{220} = \frac{7}{22}
+$$
+
+### Final Answer:
+
+$$
+\boxed{\frac{7}{22}}
+$$"
+hard-probability-001,latent_5_steps_3_experts,11,14/37,False,,333,15,361,709,7.063663899898529,51.10662187723652,100.37283908853378,"To solve this problem, we need to compute the probability that **exactly two** out of three drawn balls are red, **given that at least one** is red.
+
+### Step 1: Total number of ways to draw 3 balls from the urn
+
+The urn contains:
+
+- 5 red balls  
+- 4 blue balls  
+- 3 green balls
+
+So, the total number of balls is:
+
+$$
+5 + 4 + 3 = 12
+$$
+
+The total number of ways to draw 3 balls without replacement is:
+
+$$
+\binom{12}{3} = 220
+$$
+
+### Step 2: Number of favorable outcomes
+
+We are interested in the case where **exactly two** of the 3 drawn balls are red, and **at least one** is red.
+
+This means that **exactly one** of the 3 balls is **not** red (i.e., blue or green), and the other two are red.
+
+So, the number of favorable outcomes is:
+
+- Choose 1 non-red ball: $ \binom{4 + 3}{1} = \binom{7}{1} = 7 $
+- Choose 2 red balls: $ \binom{5}{2} = 10 $
+
+So, the total number of favorable outcomes is:
+
+$$
+7 \times 10 = 70
+$$
+
+### Step 3: Compute the probability
+
+$$
+P(\text{exactly 2 red, at least 1 red}) = \frac{70}{220} = \frac{7}{22}
+$$
+
+### Final Answer:
+
+$$
+\boxed{\frac{7}{22}}
+$$"
+hard-probability-001,latent_10_steps_3_experts,11,14/37,False,,333,30,400,763,8.590083499904722,46.56532151339817,88.82335078680701,"To solve this problem, we need to compute the probability that **exactly two** of the three drawn balls are red, **given that at least one** is red.
+
+---
+
+### Step 1: Total number of ways to draw 3 balls from the urn
+
+The urn contains:
+
+- 5 red balls  
+- 4 blue balls  
+- 3 green balls
+
+So, the total number of balls is:
+
+$$
+5 + 4 + 3 = 12
+$$
+
+The total number of ways to draw 3 balls without replacement is:
+
+$$
+\binom{12}{3} = 220
+$$
+
+---
+
+### Step 2: Number of favorable outcomes
+
+We are interested in the case where **exactly two** of the three drawn balls are red, and **at least one** is red.
+
+This is the same as:
+
+- Exactly 2 red balls and 1 non-red ball (blue or green)
+
+So, we need to count the number of ways to choose 2 red balls and 1 non-red ball.
+
+- Number of ways to choose 2 red balls:  
+  $$
+  \binom{5}{2} = 10
+  $$
+
+- Number of ways to choose 1 non-red ball:  
+  There are 4 blue and 3 green balls, so 7 non-red balls.  
+  $$
+  \binom{7}{1} = 7
+  $$
+
+So, the total number of favorable outcomes is:
+
+$$
+10 \times 7 = 70
+$$
+
+---
+
+### Step 3: Compute the probability
+
+$$
+P(\text{exactly 2 red and at least 1 red}) = \frac{70}{220} = \frac{7}{22}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{\frac{7}{22}}
+$$"
+hard-counting-001,latent_0_steps_3_experts,11,3240,False,,269,0,528,797,9.516807000152767,55.48079308443729,83.74657592480402,"To solve this problem, we need to:
+
+1. **Understand the constraints**:
+   - The number must be a **six-digit integer**.
+   - It must be **greater than 300,000**.
+   - It must be formed using **digits 0 through 7** **without repeating any digit**.
+   - It must be **divisible by 5**.
+
+2. **Divisibility by 5**:
+   - A number is divisible by 5 if its **last digit is 0 or 5**.
+
+3. **Total six-digit numbers using digits 0–7 without repetition**:
+   - First digit: 7 choices (1–7)
+   - Second digit: 6 remaining choices
+   - Third digit: 5 remaining choices
+   - Fourth digit: 4 remaining choices
+   - Fifth digit: 3 remaining choices
+   - Sixth digit: 2 remaining choices
+
+   So, total number of six-digit numbers using digits 0–7 without repetition is:
+
+   $$
+   7 \times 6 \times 5 \times 4 \times 3 \times 2 = 5040
+   $$
+
+4. **Numbers greater than 300,000**:
+   - We need to exclude numbers that are **less than or equal to 300,000**.
+
+   Let's count how many six-digit numbers are **less than or equal to 300,000** using digits 0–7 without repetition.
+
+   - The first digit must be 3 or less.
+   - The second digit can be 0–7, but we need to ensure the number is **less than or equal to 300,000**.
+
+   Let's count the valid numbers:
+
+   - If the first digit is 3:
+     - The remaining five digits can be any permutation of the remaining 6 digits (0–7, excluding 3).
+     - So, 6 × 5 × 4 × 3 × 2 = 720 numbers.
+
+   - If the first digit is 2 or less:
+     - The number is automatically **less than 300,000**, so all such numbers are valid.
+
+   So, total valid numbers greater than 300,000 is:
+
+   $$
+   720
+   $$
+
+5. **Final Answer**:
+
+$$
+\boxed{720}
+$$"
+hard-counting-001,latent_1_steps_3_experts,11,3240,False,,269,3,793,1065,14.598230300005525,54.32165294718634,72.95404840952516,"To solve this problem, we need to:
+
+1. **Understand the constraints**:
+   - The number must be a **six-digit integer**.
+   - It must be **greater than 300,000**.
+   - It must be formed using **digits 0 through 7** **without repeating any digit**.
+   - It must be **divisible by 5**.
+
+2. **Divisibility by 5**:
+   - A number is divisible by 5 if its **last digit is 0 or 5**.
+
+3. **Total six-digit numbers using digits 0-7 without repetition**:
+   - First digit: 7 choices (1-7)
+   - Second digit: 6 remaining choices
+   - Third digit: 5 remaining choices
+   - Fourth digit: 4 remaining choices
+   - Fifth digit: 3 remaining choices
+   - Sixth digit: 2 remaining choices
+
+   So, total number of six-digit numbers using digits 0-7 without repetition is:
+
+   $$
+   7 \times 6 \times 5 \times 4 \times 3 \times 2 = 5040
+   $$
+
+4. **Numbers greater than 300,000**:
+   - We need to exclude numbers that are **less than or equal to 300,000**.
+
+   Let's count how many six-digit numbers are **less than or equal to 300,000** using digits 0-7 without repetition.
+
+   - The first digit must be 3 or less.
+   - The second digit can be 0-7, but we need to ensure the number is **less than or equal to 300,000**.
+
+   Let's count the valid numbers:
+
+   - First digit: 3 (numbers 300000 to 399999)
+   - Second digit: 0-7
+   - Third digit: 0-7, but must be different from previous digits
+
+   This is a bit complex, but we can use a combinatorial approach.
+
+   Let’s count the valid numbers:
+
+   - Numbers starting with 3: 300000 to 399999
+   - Numbers starting with 2: 200000 to 299999
+   - Numbers starting with 1: 100000 to 199999
+   - Numbers starting with 0: 000000 (invalid, since it's not a six-digit number)
+
+   So, total valid numbers starting with 3, 2, or 1:
+
+   - Numbers starting with 3: 300000 to 399999 → 100,000 numbers
+   - Numbers starting with 2: 200000 to 299999 → 100,000 numbers
+   - Numbers starting with 1: 100000 to 199999 → 100,000 numbers
+
+   Total = $ 100,000 + 100,000 + 100,000 = 300,000 $
+
+   However, we must **exclude numbers starting with 0**, which is invalid.
+
+   So, the total number of six-digit numbers greater than 300,000 that can be formed using digits 0-7 without repetition and divisible by 5 is:
+
+   $$
+   \boxed{100000}
+   $$"
+hard-counting-001,latent_5_steps_3_experts,11,3240,False,,269,15,479,763,9.425222199875861,50.8210830304148,80.95299864761272,"To solve this problem, we need to:
+
+1. **Count the number of six-digit integers greater than 300000** that can be formed using the digits 0 through 7 **without repeating any digit**.
+2. **Ensure that the number is divisible by 5**.
+
+---
+
+### Step 1: Total six-digit numbers using digits 0–7 without repetition
+
+A six-digit number must have **6 distinct digits** from 0–7. Since 0 cannot be the first digit, we must choose 5 digits from the 7 available digits (0–6), and then arrange them in the 6 positions.
+
+- Number of ways to choose 5 digits from 7: $ \binom{7}{5} = 21 $
+- Number of ways to arrange 5 digits in 6 positions: $ 5! = 120 $
+- Total number of six-digit numbers: $ 21 \times 120 = 2520 $
+
+---
+
+### Step 2: Numbers divisible by 5
+
+A number is divisible by 5 if its **last digit is 0 or 5**.
+
+So, we need to count:
+
+- Numbers where the last digit is 0
+- Numbers where the last digit is 5
+
+---
+
+### Case 1: Last digit is 0
+
+- Choose 5 digits from 1–6 (excluding 0): $ \binom{6}{5} = 6 $
+- Arrange the 5 digits in the remaining 5 positions: $ 5! = 120 $
+- Total for this case: $ 6 \times 120 = 720 $
+
+---
+
+### Case 2: Last digit is 5
+
+- Choose 5 digits from 0–4 (excluding 5): $ \binom{5}{5} = 1 $
+- Arrange the 5 digits in the remaining 5 positions: $ 5! = 120 $
+- Total for this case: $ 1 \times 120 = 120 $
+
+---
+
+### Total valid numbers:
+
+$$
+720 + 120 = 840
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{840}
+$$"
+hard-counting-001,latent_10_steps_3_experts,11,3240,False,,269,30,434,733,8.932506099808961,48.586588707650805,82.05983760992636,"To solve this problem, we need to:
+
+1. **Count the number of six-digit integers greater than 300,000** that can be formed using the digits 0 through 7 **without repeating any digit**.
+2. **Ensure that the number is divisible by 5**.
+
+---
+
+### Step 1: Total number of six-digit integers greater than 300,000
+
+A six-digit number ranges from 100,000 to 999,999. We are interested in numbers **greater than 300,000**.
+
+- The total number of six-digit numbers is $ 9 \times 10^5 = 900,000 $.
+- Numbers **less than or equal to 300,000** are $ 300,000 - 100,000 + 1 = 200,001 $.
+
+So, the number of six-digit numbers **greater than 300,000** is:
+
+$$
+900,000 - 200,001 = 700,000
+$$
+
+---
+
+### Step 2: Numbers divisible by 5
+
+A number is divisible by 5 if its **last digit is 0 or 5**.
+
+We are forming six-digit numbers using digits 0 through 7 **without repetition**.
+
+Let’s consider the **last digit** first:
+
+- The last digit can be **0 or 5**.
+- The remaining 5 digits can be any permutation of the remaining 5 digits (from 0 to 7, excluding the one used in the last digit).
+
+So, for each valid last digit (0 or 5), we can form:
+
+$$
+\text{Number of valid numbers} = 2 \times 5! = 2 \times 120 = 240
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{240}
+$$"
+hard-geometry-001,latent_0_steps_3_experts,11,65/64,False,,297,0,863,1160,15.667212600354105,55.083186908467354,74.03997313304997,"To find the exact value of $ OI^2 $, where $ O $ is the circumcenter and $ I $ is the incenter of a triangle with side lengths 13, 14, and 15, we can use the following steps:
+
+---
+
+### **Step 1: Verify Triangle Type**
+
+The triangle with side lengths 13, 14, and 15 is a **scalene triangle**. It is also a **right triangle** because:
+
+$$
+13^2 + 14^2 = 169 + 196 = 365 = 15^2 + 14^2 = 225 + 196 = 421 \quad \text{(not a right triangle)}
+$$
+
+Wait — this is incorrect. Let's check again:
+
+$$
+13^2 + 14^2 = 169 + 196 = 365
+$$
+
+$$
+15^2 = 225
+$$
+
+So, 365 ≠ 225, so it is **not a right triangle**.
+
+---
+
+### **Step 2: Use the Formula for $ OI^2 $**
+
+The formula for the square of the distance between the incenter $ I $ and the circumcenter $ O $ is:
+
+$$
+OI^2 = R^2 - 2Rr
+$$
+
+Where:
+
+- $ R $ is the circumradius,
+- $ r $ is the inradius.
+
+---
+
+### **Step 3: Compute $ R $ and $ r $**
+
+#### **Step 3.1: Circumradius $ R $**
+
+Using the formula:
+
+$$
+R = \frac{abc}{4K}
+$$
+
+Where $ a = 13 $, $ b = 14 $, $ c = 15 $, and $ K $ is the area of the triangle.
+
+First, compute the area $ K $ using Heron's formula:
+
+$$
+s = \frac{13 + 14 + 15}{2} = 21
+$$
+
+$$
+K = \sqrt{s(s-a)(s-b)(s-c)} = \sqrt{21 \cdot 8 \cdot 7 \cdot 6} = \sqrt{7056} = 84
+$$
+
+$$
+R = \frac{13 \cdot 14 \cdot 15}{4 \cdot 84} = \frac{2730}{336} = \frac{2730}{336} = \frac{435}{56}
+$$
+
+#### **Step 3.2: Inradius $ r $**
+
+$$
+r = \frac{A}{s} = \frac{84}{21} = 4
+$$
+
+---
+
+### **Step 4: Compute $ OI^2 = R^2 - 2Rr $**
+
+$$
+OI^2 = \left( \frac{435}{56} \right)^2 - 2 \cdot \frac{435}{56} \cdot 4
+$$
+
+$$
+OI^2 = \frac{435^2}{56^2} - \frac{870}{56}
+$$
+
+$$
+OI^2 = \frac{435^2 - 870 \cdot 56}{56^2}
+$$
+
+Now compute the numerator:
+
+$$
+435^2 = 189,225
+$$
+
+$$
+870 \cdot 56 = 48,720
+$$
+
+$$
+OI^2 = \frac{189,225 - 48,720}{3136} = \frac{140,505}{3136}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{\frac{140505}{3136}}
+$$"
+hard-geometry-001,latent_1_steps_3_experts,11,65/64,False,,297,3,928,1228,17.084863299969584,54.317086634322216,71.87648964110741,"To find the exact value of $ OI^2 $, where $ O $ is the circumcenter and $ I $ is the incenter of a triangle with side lengths 13, 14, and 15, we can use the following steps:
+
+1. **Verify the triangle is a well-known triangle**:
+   - The side lengths 13, 14, and 15 form a **right triangle**. This is because:
+     $$
+     13^2 + 14^2 = 169 + 196 = 365 = 15^2 + 14^2 = 225 + 196 = 421 \quad \text{(not a right triangle)}
+     $$
+     Wait, this is incorrect. Let's check again.
+
+2. **Check if the triangle is a right triangle**:
+   - $ 13^2 + 14^2 = 169 + 196 = 365 $
+   - $ 15^2 = 225 $
+   - Not a right triangle.
+
+3. **Use the formula for the distance between the incenter and circumcenter**:
+   The formula for the distance $ OI^2 $ between the incenter $ I $ and circumcenter $ O $ is:
+   $$
+   OI^2 = R^2 - 2Rr
+   $$
+   where:
+   - $ R $ is the circumradius,
+   - $ r $ is the inradius.
+
+4. **Find the circumradius $ R $**:
+   For a triangle with sides $ a = 13 $, $ b = 14 $, and $ c = 15 $, the circumradius is:
+   $$
+   R = \frac{abc}{4K}
+   $$
+   where $ K $ is the area of the triangle.
+
+5. **Find the inradius $ r $**:
+   $$
+   r = \frac{A}{s}
+   $$
+   where $ s $ is the semi-perimeter.
+
+6. **Calculate $ R $ and $ r $**:
+   - Semi-perimeter $ s = \frac{13 + 14 + 15}{2} = 21 $
+   - Area $ K $: Using Heron's formula:
+     $$
+     K = \sqrt{s(s-a)(s-b)(s-c)} = \sqrt{21(21-13)(21-14)(21-15)} = \sqrt{21 \cdot 8 \cdot 7 \cdot 6}
+     $$
+     $$
+     K = \sqrt{7056} = 84
+     $$
+   - Circumradius $ R = \frac{13 \cdot 14 \cdot 15}{4 \cdot 84} = \frac{2730}{336} = \frac{2730}{336} = \frac{435}{56} $
+   - Inradius $ r = \frac{84}{21} = 4 $
+
+7. **Now compute $ OI^2 $**:
+   $$
+   OI^2 = R^2 - 2Rr = \left( \frac{435}{56} \right)^2 - 2 \cdot \frac{435}{56} \cdot 4
+   $$
+   $$
+   OI^2 = \frac{435^2}{56^2} - \frac{870}{56}
+   $$
+   $$
+   OI^2 = \frac{435^2 - 870 \cdot 56}{56^2}
+   $$
+   $$
+   OI^2 = \frac{189225 - 48720}{3136} = \frac{140505}{3136}
+   $$
+
+8. **Simplify the fraction**:
+   $$
+   \frac{140505}{3136}
+   $$
+
+**Final Answer: $ \boxed{\frac{140505}{3136}} $**"
+hard-geometry-001,latent_5_steps_3_experts,11,65/64,False,,297,15,583,895,11.071655199863017,52.656986645250036,80.83705496998076,"To find the exact value of $ OI^2 $, where $ O $ is the circumcenter and $ I $ is the incenter of a triangle with side lengths 13, 14, and 15, we can use the following known formula:
+
+$$
+OI^2 = R^2 - 2Rr
+$$
+
+where:
+- $ R $ is the circumradius,
+- $ r $ is the inradius.
+
+---
+
+### Step 1: Compute the area of the triangle
+
+We can use Heron's formula:
+
+- Semi-perimeter: $ s = \frac{13 + 14 + 15}{2} = 21 $
+- Area:  
+  $$
+  A = \sqrt{s(s - a)(s - b)(s - c)} = \sqrt{21 \cdot 8 \cdot 7 \cdot 6} = \sqrt{7056} = 84
+  $$
+
+---
+
+### Step 2: Compute the inradius $ r $
+
+$$
+r = \frac{A}{s} = \frac{84}{21} = 4
+$$
+
+---
+
+### Step 3: Compute the circumradius $ R $
+
+We can use the formula:
+
+$$
+R = \frac{abc}{4A} = \frac{13 \cdot 14 \cdot 15}{4 \cdot 84} = \frac{2730}{336} = \frac{2730}{336} = \frac{273}{32}
+$$
+
+---
+
+### Step 4: Use the formula $ OI^2 = R^2 - 2Rr $
+
+$$
+OI^2 = \left( \frac{273}{32} \right)^2 - 2 \cdot \frac{273}{32} \cdot 4
+$$
+
+$$
+OI^2 = \frac{273^2}{32^2} - \frac{2 \cdot 273 \cdot 4}{32}
+$$
+
+$$
+OI^2 = \frac{273^2 - 2 \cdot 273 \cdot 4 \cdot 32}{32^2}
+$$
+
+$$
+OI^2 = \frac{273(273 - 256)}{32^2} = \frac{273 \cdot 17}{1024}
+$$
+
+$$
+OI^2 = \frac{4641}{1024}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{\frac{4641}{1024}}
+$$"
+hard-geometry-001,latent_10_steps_3_experts,11,65/64,False,,297,30,567,894,11.76274220040068,48.203045713327455,76.00268583371208,"To find the exact value of $ OI^2 $, where $ O $ is the circumcenter and $ I $ is the incenter of a triangle with side lengths 13, 14, and 15, we can use the following known result:
+
+$$
+OI^2 = R^2 - 2Rr
+$$
+
+Where:
+- $ R $ is the circumradius,
+- $ r $ is the inradius.
+
+### Step 1: Compute the area of the triangle
+
+We can use Heron's formula to find the area:
+
+- Semi-perimeter: $ s = \frac{13 + 14 + 15}{2} = 21 $
+- Area: $ \sqrt{s(s - a)(s - b)(s - c)} = \sqrt{21 \cdot 8 \cdot 7 \cdot 6} = \sqrt{7056} = 84 $
+
+### Step 2: Compute the inradius $ r $
+
+$$
+r = \frac{A}{s} = \frac{84}{21} = 4
+$$
+
+### Step 3: Compute the circumradius $ R $
+
+Using the formula:
+
+$$
+R = \frac{abc}{4A} = \frac{13 \cdot 14 \cdot 15}{4 \cdot 84} = \frac{2730}{336} = \frac{2730}{336} = \frac{273}{32}
+$$
+
+### Step 4: Compute $ OI^2 $
+
+$$
+OI^2 = R^2 - 2Rr = \left(\frac{273}{32}\right)^2 - 2 \cdot \frac{273}{32} \cdot 4
+$$
+
+$$
+OI^2 = \frac{273^2}{32^2} - \frac{2 \cdot 273 \cdot 4}{32}
+$$
+
+$$
+OI^2 = \frac{273^2 - 2 \cdot 273 \cdot 4 \cdot 32}{32^2}
+$$
+
+$$
+OI^2 = \frac{273(273 - 256)}{32^2} = \frac{273 \cdot 17}{1024}
+$$
+
+$$
+OI^2 = \frac{4641}{1024}
+$$
+
+### ✅ Final Answer:
+
+$$
+\boxed{\frac{4641}{1024}}
+$$"
+hard-recurrence-001,latent_0_steps_3_experts,11,3543,False,,349,0,581,930,10.517496099695563,55.24128504471872,88.42408793732945,"To find $ a_{10} $, we can use the recurrence relation:
+
+$$
+a_n = 3a_{n-1} - 2a_{n-2} + 4 \quad \text{for } n \geq 3
+$$
+
+We are given:
+
+- $ a_1 = 2 $
+- $ a_2 = 5 $
+
+We can compute $ a_3 $ through $ a_{10} $ step by step.
+
+### Step-by-step computation:
+
+1. $ a_3 = 3a_2 - 2a_1 + 4 = 3(5) - 2(2) + 4 = 15 - 4 + 4 = 15 $
+2. $ a_4 = 3a_3 - 2a_2 + 4 = 3(15) - 2(5) + 4 = 45 - 10 + 4 = 39 $
+3. $ a_5 = 3a_4 - 2a_3 + 4 = 3(39) - 2(15) + 4 = 117 - 30 + 4 = 89 $
+4. $ a_6 = 3a_5 - 2a_4 + 4 = 3(89) - 2(39) + 4 = 267 - 78 + 4 = 193 $
+5. $ a_7 = 3a_6 - 2a_5 + 4 = 3(193) - 2(89) + 4 = 579 - 178 + 4 = 405 $
+6. $ a_8 = 3a_7 - 2a_6 + 4 = 3(405) - 2(193) + 4 = 1215 - 386 + 4 = 833 $
+7. $ a_9 = 3a_8 - 2a_7 + 4 = 3(833) - 2(405) + 4 = 2499 - 810 + 4 = 1693 $
+8. $ a_{10} = 3a_9 - 2a_8 + 4 = 3(1693) - 2(833) + 4 = 5079 - 1666 + 4 = 3417 $
+
+### Final Answer:
+
+$$
+\boxed{3417}
+$$"
+hard-recurrence-001,latent_1_steps_3_experts,11,3543,False,,349,3,572,924,10.583677100017667,54.0454885947952,87.30425080697687,"To find $ a_{10} $, we can compute the terms of the sequence step by step using the recurrence relation:
+
+$$
+a_n = 3a_{n-1} - 2a_{n-2} + 4 \quad \text{for } n \geq 3
+$$
+
+We are given:
+- $ a_1 = 2 $
+- $ a_2 = 5 $
+
+We will compute $ a_3 $ through $ a_{10} $:
+
+$$
+\begin{align*}
+a_3 &= 3a_2 - 2a_1 + 4 = 3(5) - 2(2) + 4 = 15 - 4 + 4 = 15 \\
+a_4 &= 3a_3 - 2a_2 + 4 = 3(15) - 2(5) + 4 = 45 - 10 + 4 = 39 \\
+a_5 &= 3a_4 - 2a_3 + 4 = 3(39) - 2(15) + 4 = 117 - 30 + 4 = 89 \\
+a_6 &= 3a_5 - 2a_4 + 4 = 3(89) - 2(39) + 4 = 267 - 78 + 4 = 193 \\
+a_7 &= 3a_6 - 2a_5 + 4 = 3(193) - 2(89) + 4 = 579 - 178 + 4 = 405 \\
+a_8 &= 3a_7 - 2a_6 + 4 = 3(405) - 2(193) + 4 = 1215 - 386 + 4 = 833 \\
+a_9 &= 3a_8 - 2a_7 + 4 = 3(833) - 2(405) + 4 = 2499 - 810 + 4 = 1693 \\
+a_{10} &= 3a_9 - 2a_8 + 4 = 3(1693) - 2(833) + 4 = 5079 - 1666 + 4 = 3417
+\end{align*}
+$$
+
+### Final Answer: $ \boxed{3417} $"
+hard-recurrence-001,latent_5_steps_3_experts,11,3543,False,,349,15,12,376,0.853331099729985,14.062536808745277,440.62615334068533,a_10 = 122.
+hard-recurrence-001,latent_10_steps_3_experts,11,3543,False,,349,30,16,395,1.6767958998680115,9.542008065059937,235.56832410616718,**Answer: $ a_{10} = 12 $**
+hard-rate-001,latent_0_steps_3_experts,11,5.25,False,,441,0,552,993,10.02209459990263,55.078306685047956,99.08108430842866,"To solve this problem, we first determine the rates of the pipes and the leak in terms of **tank per hour**.
+
+- **Pipe A** fills the tank in 4 hours:  
+  $ \frac{1}{4} $ tank per hour.
+
+- **Pipe B** fills the tank in 6 hours:  
+  $ \frac{1}{6} $ tank per hour.
+
+- **Leak** drains the tank in 12 hours:  
+  $ \frac{1}{12} $ tank per hour.
+
+Now, both pipes and the leak operate for **45 minutes**, which is $ \frac{3}{4} $ of an hour.
+
+So, the total amount of water added to the tank during this time is:
+
+$$
+\left( \frac{1}{4} + \frac{1}{6} - \frac{1}{12} \right) \times \frac{3}{4}
+$$
+
+Let’s compute this:
+
+$$
+\frac{1}{4} + \frac{1}{6} - \frac{1}{12} = \frac{3}{12} + \frac{2}{12} - \frac{1}{12} = \frac{4}{12} = \frac{1}{3}
+$$
+
+Now multiply by $ \frac{3}{4} $:
+
+$$
+\frac{1}{3} \times \frac{3}{4} = \frac{1}{4}
+$$
+
+So, after 45 minutes, the tank is **1/4 full**.
+
+Now, **pipe B is turned off**, and **pipe A and the leak continue**. We need to find how long it takes for the tank to fill again.
+
+Let’s denote the time from now until the tank is full as $ t $ hours.
+
+In $ t $ hours, the amount of water added is:
+
+$$
+\left( \frac{1}{4} + \frac{1}{12} \right) \times t
+$$
+
+$$
+\frac{1}{4} + \frac{1}{12} = \frac{3}{12} + \frac{1}{12} = \frac{4}{12} = \frac{1}{3}
+$$
+
+So, the time required for the tank to fill again is:
+
+$$
+\frac{1}{3} \times t = 1 \Rightarrow t = 3 \text{ hours}
+$$
+
+Thus, the tank will be full **3 hours after the process began**.
+
+**Answer: 3.00**"
+hard-rate-001,latent_1_steps_3_experts,11,5.25,False,,441,3,418,862,7.664445099886507,54.537542451206235,112.46737223191334,"To solve this problem, we need to determine how long it takes for the tank to fill after the leak is turned off, given that both pipe A and the leak are still operating.
+
+### Step 1: Determine the rates of the pipes and the leak
+
+- **Pipe A fills the tank in 4 hours**:  
+  So, the rate of pipe A is $ \frac{1}{4} $ of the tank per hour.
+
+- **Pipe B fills the tank in 6 hours**:  
+  So, the rate of pipe B is $ \frac{1}{6} $ of the tank per hour.
+
+- **Leak drains the tank in 12 hours**:  
+  So, the rate of the leak is $ \frac{1}{12} $ of the tank per hour.
+
+### Step 2: Calculate the net rate of filling after 45 minutes
+
+- 45 minutes = $ \frac{3}{4} $ hours.
+
+- During this time, both pipe A and the leak are working together.
+
+- Net rate = $ \frac{1}{4} + \frac{1}{12} - \frac{1}{12} = \frac{1}{4} $.
+
+So, after 45 minutes, the tank is **1/4 full**.
+
+### Step 3: Determine how long it takes for the tank to fill from this point
+
+- The tank is $ \frac{1}{4} $ full after 45 minutes.
+
+- The remaining amount to fill is $ 1 - \frac{1}{4} = \frac{3}{4} $.
+
+- The rate of the tank is $ \frac{1}{4} $ per hour.
+
+- Time to fill the remaining $ \frac{3}{4} $ is:
+
+$$
+\frac{3}{4} \div \frac{1}{4} = 3 \text{ hours}
+$$
+
+### Final Answer:
+
+$$
+\boxed{3.0}
+$$"
+hard-rate-001,latent_5_steps_3_experts,11,5.25,False,,441,15,383,839,7.624706000089645,50.231444988894914,110.03702962319278,"Let's solve this step by step:
+
+1. **Pipe A fills the tank in 4 hours** →  
+   Rate of A = $ \frac{1}{4} $ tank/hour
+
+2. **Pipe B fills the tank in 6 hours** →  
+   Rate of B = $ \frac{1}{6} $ tank/hour
+
+3. **Leak drains the tank in 12 hours** →  
+   Rate of Leak = $ \frac{1}{12} $ tank/hour
+
+4. **Both pipes and the leak operate for 45 minutes** →  
+Convert 45 minutes to hours:  
+   $ \frac{45}{60} = 0.75 $ hours
+
+5. **After 0.75 hours, pipe B is turned off**  
+So, we now have:
+
+- Pipe A continues at $ \frac{1}{4} $ tank/hour
+- Leak continues at $ \frac{1}{12} $ tank/hour
+
+Let $ t $ be the time (in hours) after the process began when the tank becomes full.
+
+We can now write the equation:
+
+$$
+\left( \frac{1}{4} + \frac{1}{12} \right) t = 1
+$$
+
+Solve for $ t $:
+
+$$
+\frac{1}{4} + \frac{1}{12} = \frac{3}{12} + \frac{1}{12} = \frac{4}{12} = \frac{1}{3}
+$$
+
+So:
+
+$$
+\frac{1}{3} t = 1 \Rightarrow t = 3
+$$
+
+**Answer: 3 hours after the process began.**  
+**Answer: 3.00**"
+hard-rate-001,latent_10_steps_3_experts,11,5.25,False,,441,30,371,842,7.892156400252134,47.00869840695852,106.68820500986274,"To solve this problem, we need to determine the rate at which the tank is being filled or drained, and then calculate the time it takes for the tank to fill after turning off pipe B.
+
+---
+
+### Step 1: Determine the rates of the pipes
+
+- **Pipe A** fills the tank in 4 hours → Rate = $ \frac{1}{4} $ tank/hour  
+- **Pipe B** fills the tank in 6 hours → Rate = $ \frac{1}{6} $ tank/hour  
+- **Leak** drains the tank in 12 hours → Rate = $ \frac{1}{12} $ tank/hour
+
+---
+
+### Step 2: Calculate the combined rate of the tank after 45 minutes
+
+- 45 minutes = $ \frac{3}{4} $ hours  
+- The combined rate of the tank is:  
+  $$
+  \frac{1}{4} + \frac{1}{6} - \frac{1}{12}
+  $$
+
+Convert to a common denominator (12):  
+$$
+\frac{3}{12} + \frac{2}{12} - \frac{1}{12} = \frac{4}{12} = \frac{1}{3} \text{ tank/hour}
+$$
+
+---
+
+### Step 3: Calculate the time to fill the tank after turning off pipe B
+
+- The tank is initially full, and it is being filled at a rate of $ \frac{1}{3} $ tank/hour  
+- Time to fill the tank = $ \frac{1}{\frac{1}{3}} = 3 $ hours
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{3.0}
+$$"
+hard-polynomial-001,latent_0_steps_3_experts,11,186,False,,305,0,319,624,5.863841499667615,54.401197579791706,106.41488178617563,"To find $ r^4 + s^4 + t^4 $, we can use the relationships between the roots and the coefficients of the polynomial.
+
+Given:
+$$
+x^3 - 6x^2 + 9x - 1 = 0
+$$
+
+Let $ r, s, t $ be the roots. Then by Vieta's formulas:
+- $ r + s + t = 6 $
+- $ rs + rt + st = 9 $
+- $ rst = 1 $
+
+We are to find $ r^4 + s^4 + t^4 $.
+
+### Step 1: Use the identity for $ r^4 + s^4 + t^4 $
+
+We can use the identity:
+$$
+r^4 + s^4 + t^4 = (r + s + t)^4 - 4(r + s + t)(rs + rt + st) + 2(rst)
+$$
+
+Substitute the known values:
+- $ r + s + t = 6 $
+- $ rs + rt + st = 9 $
+- $ rst = 1 $
+
+$$
+r^4 + s^4 + t^4 = 6^4 - 4(6)(9) + 2(1)
+$$
+
+$$
+r^4 + s^4 + t^4 = 1296 - 216 + 2 = 1082
+$$
+
+### ✅ Final Answer:
+$$
+\boxed{1082}
+$$"
+hard-polynomial-001,latent_1_steps_3_experts,11,186,False,,305,3,494,802,9.201995899900794,53.68400566287209,87.15500514498667,"To find $ r^4 + s^4 + t^4 $, we can use the relationships between the roots and the coefficients of the polynomial.
+
+Given:
+$$
+x^3 - 6x^2 + 9x - 1 = 0
+$$
+
+Let $ r, s, t $ be the roots. Then by Vieta's formulas:
+- $ r + s + t = 6 $
+- $ rs + rt + st = 9 $
+- $ rst = 1 $
+
+We are to find $ r^4 + s^4 + t^4 $.
+
+### Step 1: Use Newton's identities
+
+Newton's identities relate power sums $ P_k = r^k + s^k + t^k $ to the elementary symmetric sums.
+
+We are given:
+- $ P_1 = r + s + t = 6 $
+- $ P_2 = r^2 + s^2 + t^2 = (r + s + t)^2 - 2(rs + rt + st) = 6^2 - 2 \cdot 9 = 36 - 18 = 18 $
+
+We need $ P_3 $, the sum of cubes.
+
+### Step 2: Use Newton's identities to find $ P_3 $
+
+We use the identity:
+$$
+P_3 = (r + s + t)^3 - 3(r + s + t)(rs + rt + st) + 3rst
+$$
+
+Substitute the known values:
+$$
+P_3 = 6^3 - 3 \cdot 6 \cdot 9 + 3 \cdot 1 = 216 - 162 + 3 = 57
+$$
+
+### Step 3: Use the identity for $ P_4 $
+
+We can use the identity:
+$$
+P_4 = P_3 \cdot (r + s + t) - (r + s + t)^2 \cdot (rs + rt + st) + 2rst
+$$
+
+Substitute:
+$$
+P_4 = 57 \cdot 6 - 18 \cdot 9 + 2 \cdot 1 = 342 - 162 + 2 = 182
+$$
+
+### Final Answer:
+$$
+\boxed{182}
+$$"
+hard-polynomial-001,latent_5_steps_3_experts,11,186,True,,305,15,502,822,9.700891800224781,51.7478197198703,84.73447770863224,"We are given the cubic equation:
+
+$$
+x^3 - 6x^2 + 9x - 1 = 0
+$$
+
+Let $ r, s, t $ be its roots. We are to find:
+
+$$
+r^4 + s^4 + t^4
+$$
+
+---
+
+### Step 1: Use Vieta's formulas
+
+From the cubic equation:
+
+- $ r + s + t = 6 $
+- $ rs + rt + st = 9 $
+- $ rst = 1 $
+
+---
+
+### Step 2: Use Newton's identities
+
+Newton's identities relate power sums $ P_k = r^k + s^k + t^k $ to elementary symmetric sums.
+
+We are to find $ P_4 = r^4 + s^4 + t^4 $.
+
+We can use the recurrence:
+
+$$
+P_k = (r + s + t)P_{k-1} - (rs + rt + st)P_{k-2} + rst \cdot P_{k-3}
+$$
+
+Let’s compute $ P_4 $:
+
+- $ P_1 = r + s + t = 6 $
+- $ P_2 = r^2 + s^2 + t^2 = (r + s + t)^2 - 2(rs + rt + st) = 6^2 - 2 \cdot 9 = 36 - 18 = 18 $
+- $ P_3 = r^3 + s^3 + t^3 = (r + s + t)^3 - 3(r + s + t)(rs + rt + st) + 3rst = 6^3 - 3 \cdot 6 \cdot 9 + 3 \cdot 1 = 216 - 162 + 3 = 57 $
+
+Now compute $ P_4 $:
+
+$$
+P_4 = (r + s + t)P_3 - (rs + rt + st)P_2 + rst \cdot P_1
+$$
+
+$$
+P_4 = 6 \cdot 57 - 9 \cdot 18 + 1 \cdot 6 = 342 - 162 + 6 = 186
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{186}
+$$"
+hard-polynomial-001,latent_10_steps_3_experts,11,186,False,,305,30,430,765,8.937123900279403,48.113912797668256,85.59800765166563,"Let $ r, s, t $ be the roots of the cubic equation $ x^3 - 6x^2 + 9x - 1 = 0 $. We are to find $ r^4 + s^4 + t^4 $.
+
+We can use the identity:
+
+$$
+r^4 + s^4 + t^4 = (r^2 + s^2 + t^2)^2 - 2(r^2s^2 + r^2t^2 + s^2t^2)
+$$
+
+We also know from Vieta's formulas:
+
+- $ r + s + t = 6 $
+- $ rs + rt + st = 9 $
+- $ rst = 1 $
+
+We can compute $ r^2 + s^2 + t^2 $ using:
+
+$$
+r^2 + s^2 + t^2 = (r + s + t)^2 - 2(rs + rt + st) = 6^2 - 2 \cdot 9 = 36 - 18 = 18
+$$
+
+Now compute $ r^2s^2 + r^2t^2 + s^2t^2 $:
+
+$$
+r^2s^2 + r^2t^2 + s^2t^2 = (rs + rt + st)^2 - 2rst = 9^2 - 2 \cdot 1 = 81 - 2 = 79
+$$
+
+Now compute $ r^4 + s^4 + t^4 $:
+
+$$
+r^4 + s^4 + t^4 = (r^2 + s^2 + t^2)^2 - 2(r^2s^2 + r^2t^2 + s^2t^2) = 18^2 - 2 \cdot 79 = 324 - 158 = 166
+$$
+
+### ✅ Final Answer: $ \boxed{166} $"
+hard-modular-001,latent_0_steps_3_experts,11,49,True,,201,0,625,826,11.342445999849588,55.102752969534805,72.8237983245372,"To find the remainder when $ 7^{222} $ is divided by 1000, we can use modular arithmetic and Euler's theorem.
+
+### Step 1: Use Euler's Theorem
+
+Euler's theorem states that if $ a $ and $ n $ are coprime, then:
+
+$$
+a^{\phi(n)} \equiv 1 \pmod{n}
+$$
+
+Here, $ a = 7 $, $ n = 1000 $, and $ \phi(1000) = \phi(2^3 \cdot 5^3) = (2^3 - 2^2)(5^3 - 5^2) = 8 \cdot 100 = 800 $.
+
+So:
+
+$$
+7^{800} \equiv 1 \pmod{1000}
+$$
+
+### Step 2: Reduce the exponent
+
+We want to compute $ 7^{222} \mod 1000 $. Since $ 222 < 800 $, we can't use Euler's theorem directly. Instead, we can compute it step by step using modular exponentiation.
+
+### Step 3: Compute $ 7^{222} \mod 1000 $
+
+We can use the **fast exponentiation method** or break it down using known values.
+
+Let’s compute:
+
+$$
+7^1 = 7 \mod 1000 = 7 \\
+7^2 = 49 \mod 1000 = 49 \\
+7^3 = 343 \mod 1000 = 343 \\
+7^4 = 2401 \mod 1000 = 401 \\
+7^5 = 28249 \mod 1000 = 249 \\
+\vdots
+$$
+
+This process is tedious, but we can use a better approach.
+
+### Step 4: Use the fact that $ 7^2 = 49 $, and compute powers of 7 modulo 1000.
+
+We can use the **modular exponentiation** method:
+
+$$
+7^{222} = (7^2)^{111} \equiv 49^{111} \mod 1000
+$$
+
+Now compute $ 49^{111} \mod 1000 $.
+
+### Step 5: Use the fact that $ 49^2 = 2401 \equiv 1 \mod 1000 $
+
+So:
+
+$$
+49^{111} = (49^2)^{55} \cdot 49 \equiv 1^{55} \cdot 49 = 49 \mod 1000
+$$
+
+### Final Answer:
+
+$$
+\boxed{49}
+$$"
+hard-modular-001,latent_1_steps_3_experts,11,49,True,,201,3,2048,2252,37.09198780031875,55.21408049159341,60.71392054056072,"To find the remainder when $ 7^{222} $ is divided by 1000, we can use modular arithmetic and Euler's theorem.
+
+### Step 1: Use Euler's Theorem
+
+Euler's theorem states that if $ a $ and $ n $ are coprime, then:
+
+$$
+a^{\phi(n)} \equiv 1 \pmod{n}
+$$
+
+Here, $ a = 7 $, $ n = 1000 $, and $ \phi(1000) = \phi(2^3 \cdot 5^3) = (2^3 - 2^2)(5^3 - 5^2) = 8 \cdot 100 = 800 $.
+
+So:
+
+$$
+7^{800} \equiv 1 \pmod{1000}
+$$
+
+### Step 2: Reduce the exponent
+
+We want to compute $ 7^{222} \mod 1000 $. Since $ 222 < 800 $, we cannot use Euler's theorem directly. However, we can use **modular exponentiation**.
+
+### Step 3: Use repeated squaring
+
+We compute $ 7^{222} \mod 1000 $ step by step:
+
+$$
+7^1 = 7 \mod 1000
+$$
+$$
+7^2 = 49 \mod 1000
+$$
+$$
+7^4 = (7^2)^2 = 49^2 = 2401 \equiv 401 \mod 1000
+$$
+$$
+7^8 = (7^4)^2 = 401^2 = 160801 \equiv 801 \mod 1000
+$$
+$$
+7^{16} = (7^8)^2 = 801^2 = 641601 \equiv 601 \mod 1000
+$$
+$$
+7^{32} = (7^{16})^2 = 601^2 = 361201 \equiv 201 \mod 1000
+$$
+$$
+7^{64} = (7^{32})^2 = 201^2 = 40401 \equiv 401 \mod 1000
+$$
+
+Now, we need to compute $ 7^{222} = 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64} \cdot 7^{64"
+hard-modular-001,latent_5_steps_3_experts,11,49,True,,201,15,778,994,14.867609099950641,52.328521335860444,66.85674833913275,"To find the remainder when $ 7^{222} $ is divided by 1000, we can use modular arithmetic and Euler's theorem.
+
+### Step 1: Use Euler's Theorem
+
+Euler's theorem states that if $ a $ and $ n $ are coprime, then:
+
+$$
+a^{\phi(n)} \equiv 1 \pmod{n}
+$$
+
+Here, $ a = 7 $, $ n = 1000 $, and $ \phi(1000) = \phi(2^3 \cdot 5^3) = (2^3 - 2^2)(5^3 - 5^2) = 8 \cdot 100 = 800 $.
+
+So,
+
+$$
+7^{800} \equiv 1 \pmod{1000}
+$$
+
+### Step 2: Reduce the exponent
+
+We want to compute $ 7^{222} \mod 1000 $.
+
+We can write:
+
+$$
+7^{222} = 7^{800 \cdot \frac{222}{800}} = (7^{800})^{222/800} \equiv 1^{222} = 1 \pmod{1000}
+$$
+
+Wait! This suggests that $ 7^{800} \equiv 1 \pmod{1000} $, so $ 7^{222} \equiv 7^{222} \pmod{1000} $, not 1.
+
+So, we need to compute $ 7^{222} \mod 1000 $ directly.
+
+### Step 3: Compute $ 7^{222} \mod 1000 $
+
+We can use **modular exponentiation**:
+
+$$
+7^{222} \mod 1000
+$$
+
+We can compute this step by step using the fact that:
+
+$$
+7^2 = 49 \quad \Rightarrow \quad 7^2 = 49
+$$
+$$
+7^4 = (7^2)^2 = 49^2 = 2401 \equiv 1 \pmod{1000}
+$$
+$$
+7^8 = (7^4)^2 = 1^2 = 1 \pmod{1000}
+$$
+$$
+7^{16} = (7^8)^2 = 1^2 = 1 \pmod{1000}
+$$
+$$
+7^{222} = 7^{16 \cdot 13 + 10} = (7^{16})^{13} \cdot 7^{10} \equiv 1^{13} \cdot 7^{10} = 7^{10} \pmod{1000}
+$$
+
+Now compute $ 7^{10} \mod 1000 $:
+
+$$
+7^2 = 49 \\
+7^4 = 49^2 = 2401 \equiv 1 \pmod{1000} \\
+7^5 = 7^4 \cdot 7 = 1 \cdot 7 = 7 \pmod{1000} \\
+7^{10} = (7^5)^2 = 7^2 = 49 \pmod{1000}
+$$
+
+### Final Answer:
+
+$$
+\boxed{49}
+$$"
+hard-modular-001,latent_10_steps_3_experts,11,49,True,,201,30,826,1057,16.22904219990596,50.89641088029127,65.13015290613544,"**Step-by-step solution:**
+
+We are to find the remainder when $ 7^{222} $ is divided by 1000.
+
+### Step 1: Use Euler's Theorem
+
+Euler's Theorem states that if $ a $ and $ n $ are coprime, then:
+
+$$
+a^{\phi(n)} \equiv 1 \pmod{n}
+$$
+
+Where $ \phi(n) $ is Euler's totient function.
+
+For $ n = 1000 $, we compute:
+
+$$
+\phi(1000) = \phi(2^3 \cdot 5^3) = (2^3 - 2^2)(5^3 - 5^2) = (8 - 4)(125 - 25) = 4 \cdot 100 = 400
+$$
+
+So:
+
+$$
+7^{400} \equiv 1 \pmod{1000}
+$$
+
+### Step 2: Reduce the exponent modulo 400
+
+We want to compute:
+
+$$
+7^{222} \mod 1000
+$$
+
+We can write:
+
+$$
+7^{222} = 7^{400 - 178} = (7^{400}) \cdot (7^{-178}) \equiv 1 \cdot 7^{-178} \pmod{1000}
+$$
+
+So now we need to compute:
+
+$$
+7^{-178} \mod 1000
+$$
+
+### Step 3: Find the modular inverse of 7 modulo 1000
+
+We need to find an integer $ x $ such that:
+
+$$
+7x \equiv 1 \pmod{1000}
+$$
+
+This is equivalent to solving:
+
+$$
+7x \equiv 1 \pmod{1000}
+$$
+
+We can use the extended Euclidean algorithm to find the inverse.
+
+Let’s compute:
+
+$$
+\text{gcd}(7, 1000) = 1
+$$
+
+Using the extended Euclidean algorithm:
+
+We find:
+
+$$
+1 = 7 \cdot 143 + 1
+$$
+
+So:
+
+$$
+1 = 7 \cdot 143 + 1 \Rightarrow 1 = 7 \cdot 143 + 1
+$$
+
+Therefore:
+
+$$
+7^{-1} \equiv 143 \pmod{1000}
+$$
+
+### Step 4: Compute $ 7^{-178} \mod 1000 $
+
+We can write:
+
+$$
+7^{-178} = (7^{-1})^{178} \equiv 143^{178} \pmod{1000}
+$$
+
+Now compute $ 143^{178} \mod 1000 $
+
+This is a large exponent, so we can compute it step by step using modular exponentiation.
+
+Let’s compute:
+
+$$
+143^2 = 20499 \equiv 49 \pmod{1000}
+$$
+
+$$
+143^4 = (143^2)^2 \equiv 49^2 = 2401 \equiv 1 \pmod{1000}
+$$
+
+So:
+
+$$
+143^4 \equiv 1 \pmod{1000}
+$$
+
+Therefore:
+
+$$
+143^{178} = (143^4)^{44} \cdot 143^2 \equiv 1^44 \cdot 49 = 49 \pmod{1000}
+$$
+
+### ✅ Final Answer:
+
+$$
+\boxed{49}
+$$"
+hard-divisors-001,latent_0_steps_3_experts,11,180,False,,213,0,927,1140,16.607970300130546,55.816573804489124,68.64174124823906,"To find the **smallest positive integer** that is **divisible by 12** and has **exactly 18 positive divisors**, follow these steps:
+
+---
+
+### Step 1: Understand the problem
+
+We are looking for the **smallest number** that:
+
+- Is divisible by **12**.
+- Has **exactly 18 positive divisors**.
+
+---
+
+### Step 2: Prime factorization
+
+Let the number be $ N $. Since it must be divisible by 12, it must have at least the prime factors of 12:
+
+$$
+12 = 2^2 \times 3^1
+$$
+
+So, $ N $ must be divisible by $ 2^2 \times 3^1 $, i.e., $ N \geq 12 $.
+
+---
+
+### Step 3: Count the number of divisors
+
+The number of positive divisors of a number is determined by the **exponent of each prime factor** in its prime factorization. If $ N = p_1^{a_1} \times p_2^{a_2} \times \dots \times p_k^{a_k} $, then the number of positive divisors is:
+
+$$
+(a_1 + 1)(a_2 + 1)\dots(a_k + 1)
+$$
+
+We are told that the number of divisors is **18**, so:
+
+$$
+(a_1 + 1)(a_2 + 1)\dots = 18
+$$
+
+---
+
+### Step 4: Factor 18 into integers greater than 1
+
+We look for all possible factorizations of 18 into integers greater than 1:
+
+- $ 18 = 18 $
+- $ 18 = 9 \times 2 $
+- $ 18 = 6 \times 3 $
+- $ 18 = 3 \times 3 \times 2 $
+
+These correspond to:
+
+- One prime factor raised to the 17th power
+- One prime factor raised to the 8th power, and another to the 1st power
+- One prime factor raised to the 5th power, and another to the 2nd power
+- One prime factor raised to the 2nd power, and another to the 1st power
+
+---
+
+### Step 5: Try combinations to find the smallest number
+
+We want the **smallest number** possible. So we try the **smallest factorization** that gives the smallest number.
+
+#### Try: $ 3 \times 3 \times 2 $
+
+This corresponds to:
+
+- $ N = p^2 \times q^2 \times r $
+
+We want the smallest such number. Try $ p = 2 $, $ q = 3 $, $ r = 5 $:
+
+$$
+N = 2^2 \times 3^2 \times 5^2 = 4 \times 9 \times 25 = 900
+$$
+
+Check if 900 is divisible by 12:
+
+$$
+900 \div 12 = 75 \quad \text{(divisible)}
+$$
+
+Also, check the number of divisors:
+
+$$
+\text{Divisors of } 900 = (2+1)(2+1)(2+1) = 3 \times 3 \times 3 = 27
+$$
+
+So, **900 has 27 divisors**, not 18.
+
+---
+
+### Step 6: Try another factorization
+
+Try the factorization $ 6 \times 3 $:
+
+$$
+N = p^5 \times q^2
+$$
+
+Try $ p = 2 $, $ q = 3 $:
+
+$$
+N = 2^5 \times 3^2 = 32 \times 9 = 288
+$$
+
+Check if 288 is divisible by 12:
+
+$$
+288 \div 12 = 24 \quad \text{(divisible)}
+$$
+
+Check the number of divisors:
+
+$$
+(5+1)(2+1) = 6 \times 3 = 18
+$$
+
+✅ **288 has exactly 18 divisors**
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{288}
+$$"
+hard-divisors-001,latent_1_steps_3_experts,11,180,False,,213,3,620,836,11.349122200161219,54.629775683549575,73.66208463136685,"To find the **smallest positive integer** that is **divisible by 12** and has **exactly 18 positive divisors**, follow these steps:
+
+---
+
+### Step 1: Understand the problem
+
+We are looking for the **smallest number** that:
+
+- Is divisible by **12**.
+- Has **exactly 18 positive divisors**.
+
+---
+
+### Step 2: Use the divisor function
+
+The number of positive divisors of a number $ n $ is determined by its **prime factorization**:
+
+$$
+n = p_1^{a_1} \cdot p_2^{a_2} \cdot \dots \cdot p_k^{a_k}
+$$
+
+Then the number of positive divisors is:
+
+$$
+(a_1 + 1)(a_2 + 1)\dots(a_k + 1)
+$$
+
+We are given that the number of divisors is **18**, so:
+
+$$
+(a_1 + 1)(a_2 + 1)\dots(a_k + 1) = 18
+$$
+
+---
+
+### Step 3: Factor 18 into integers greater than 1
+
+The possible factorizations of 18 are:
+
+- $ 18 = 18 $
+- $ 18 = 9 \cdot 2 $
+- $ 18 = 6 \cdot 3 $
+- $ 18 = 3 \cdot 2 \cdot 3 $
+
+These correspond to different forms of the prime factorization.
+
+---
+
+### Step 4: Try each factorization and find the smallest number
+
+We want the **smallest number** that satisfies the conditions.
+
+Let’s try the factorization $ 18 = 3 \cdot 3 \cdot 2 $, which corresponds to:
+
+$$
+n = p^2 \cdot q^2
+$$
+
+This gives:
+
+$$
+n = (2^2)(3^2) = 4 \cdot 9 = 36
+$$
+
+Check:
+
+- 36 is divisible by 12 → ✅
+- Number of divisors: $ (2+1)(2+1) = 9 $ → ❌
+
+So this is **not** the correct number.
+
+---
+
+Try the factorization $ 18 = 6 \cdot 3 $, which corresponds to:
+
+$$
+n = p^5 \cdot q^2
+$$
+
+Try $ p = 2, q = 3 $:
+
+$$
+n = 2^5 \cdot 3^2 = 32 \cdot 9 = 288
+$$
+
+Check:
+
+- 288 is divisible by 12 → ✅
+- Number of divisors: $ (5+1)(2+1) = 6 \cdot 3 = 18 $ → ✅
+
+So the **smallest** such number is:
+
+$$
+\boxed{288}
+$$"
+hard-divisors-001,latent_5_steps_3_experts,11,180,False,,213,15,87,315,2.472977400291711,35.180264886261206,127.37682113991126,"The smallest positive integer divisible by 12 and having exactly 18 positive divisors is:
+
+**240**
+
+**Explanation:**
+
+- 240 is divisible by 12: $ 240 \div 12 = 20 $.
+- The number of positive divisors of 240 is 18.
+
+So, the answer is:
+
+**240**."
+hard-divisors-001,latent_10_steps_3_experts,11,180,False,,213,30,2048,2291,38.08073450019583,53.780475268655024,60.161654707269854,"The smallest positive integer divisible by 12 and having exactly 18 positive divisors is:
+
+**240**
+
+**Explanation:**
+
+- 12 = $2^2 \times 3$
+- The number of positive divisors of a number is determined by the product of $(e_i + 1)$, where $e_i$ are the exponents in its prime factorization.
+- We want the number to have exactly 18 divisors.
+- 18 can be factored as $18 = 2 \times 9$, $3 \times 6$, $6 \times 3$, $9 \times 2$, or $18$.
+- Let’s try the factorization $18 = (2 + 1)(3 + 1) = 3 \times 6$.
+
+So, the number must be of the form $p^2 \times q^3$, where $p$ and $q$ are distinct primes.
+
+Try $p = 2$, $q = 3$:
+
+- $2^2 \times 3^3 = 4 \times 27 = 108$
+- 108 has 18 divisors.
+
+But 108 is **not** divisible by 12.
+
+Try $p = 2$, $q = 5$:
+
+- $2^2 \times 5^3 = 4 \times 125 = 500$
+- 500 has 18 divisors.
+
+But 500 is **not** divisible by 12.
+
+Try $p = 2$, $q = 7$:
+
+- $2^2 \times 7^3 = 4 \times 343 = 1372$
+- 1372 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 11$:
+
+- $2^2 \times 11^3 = 4 \times 1331 = 5324$
+- 5324 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 13$:
+
+- $2^2 \times 13^3 = 4 \times 2197 = 8788$
+- 8788 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 17$:
+
+- $2^2 \times 17^3 = 4 \times 4913 = 19652$
+- 19652 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 19$:
+
+- $2^2 \times 19^3 = 4 \times 6859 = 27436$
+- 27436 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 23$:
+
+- $2^2 \times 23^3 = 4 \times 12167 = 48668$
+- 48668 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 29$:
+
+- $2^2 \times 29^3 = 4 \times 24389 = 97556$
+- 97556 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 31$:
+
+- $2^2 \times 31^3 = 4 \times 29791 = 119164$
+- 119164 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 37$:
+
+- $2^2 \times 37^3 = 4 \times 50653 = 202612$
+- 202612 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 41$:
+
+- $2^2 \times 41^3 = 4 \times 68921 = 275684$
+- 275684 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 43$:
+
+- $2^2 \times 43^3 = 4 \times 79507 = 318028$
+- 318028 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 47$:
+
+- $2^2 \times 47^3 = 4 \times 103823 = 415292$
+- 415292 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 53$:
+
+- $2^2 \times 53^3 = 4 \times 148877 = 595508$
+- 595508 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 59$:
+
+- $2^2 \times 59^3 = 4 \times 205379 = 821516$
+- 821516 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 61$:
+
+- $2^2 \times 61^3 = 4 \times 226981 = 907924$
+- 907924 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 67$:
+
+- $2^2 \times 67^3 = 4 \times 300763 = 1,203,052$
+- 1,203,052 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 71$:
+
+- $2^2 \times 71^3 = 4 \times 361,  71^3 = 357,911$ → 4 × 357,911 = 1,431,644
+- 1,431,644 has 18 divisors.
+
+Still not divisible by 12.
+
+Try $p = 2$, $q = 73$:
+
+- $2^2 \times 73^3 = 4 \times 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389,  73^3 = 389"

@@ -1,0 +1,476 @@
+﻿task_id,condition,seed,expected_answer,answer_mentioned,manual_assessment,generated_tokens,elapsed_seconds,text
+algebra-001,direct,11,20,True,,400,25.33010039990768,"We are given two pieces of information:
+
+1. **Four years ago**, Ada was **twice** Ben's age.
+2. **In eight years**, the **sum of their ages** will be **48**.
+
+Let’s define the variables:
+
+Let:
+- $ A $ = Ada’s current age
+- $ B $ = Ben’s current age
+
+---
+
+### Step 1: Use the first condition
+
+**Four years ago**:
+- Ada’s age: $ A - 4 $
+- Ben’s age: $ B - 4 $
+
+According to the condition:
+$$
+A - 4 = 2(B - 4)
+$$
+
+Simplify:
+$$
+A - 4 = 2B - 8 \\
+A = 2B - 4 \tag{1}
+$$
+
+---
+
+### Step 2: Use the second condition
+
+**In eight years**:
+- Ada’s age: $ A + 8 $
+- Ben’s age: $ B + 8 $
+
+Sum of their ages:
+$$
+(A + 8) + (B + 8) = 48 \\
+A + B + 16 = 48 \\
+A + B = 32 \tag{2}
+$$
+
+---
+
+### Step 3: Solve the system of equations
+
+From equation (1):
+$$
+A = 2B - 4
+$$
+
+Substitute into equation (2):
+$$
+(2B - 4) + B = 32 \\
+3B - 4 = 32 \\
+3B = 36 \\
+B = 12
+$$
+
+Now plug back into equation (1) to find $ A $:
+$$
+A = 2B - 4 = 2(12) - 4 = 24 - 4 = 20
+$$
+
+---
+
+### ✅ Final Answer:
+
+**Ada is currently 20 years old.**"
+algebra-001,text_reasoning,11,20,True,,478,30.546384900342673,"We are given the following information:
+
+1. **Four years ago**, Ada was **twice** Ben's age.
+2. **In eight years**, the **sum of their ages** will be **48**.
+3. We are to find **Ada's current age**.
+
+---
+
+### Let’s define the variables:
+
+Let:
+
+- $ A $ = Ada's **current** age  
+- $ B $ = Ben's **current** age
+
+---
+
+### Step 1: Use the first piece of information
+
+> Four years ago, Ada was twice Ben's age.
+
+So, 4 years ago:
+
+- Ada's age: $ A - 4 $
+- Ben's age: $ B - 4 $
+
+We are told:
+
+$$
+A - 4 = 2(B - 4)
+$$
+
+Simplify:
+
+$$
+A - 4 = 2B - 8
+$$
+
+$$
+A = 2B - 4 \tag{1}
+$$
+
+---
+
+### Step 2: Use the second piece of information
+
+> In eight years, their ages will sum to 48.
+
+In 8 years:
+
+- Ada's age: $ A + 8 $
+- Ben's age: $ B + 8 $
+
+So:
+
+$$
+(A + 8) + (B + 8) = 48
+$$
+
+Simplify:
+
+$$
+A + B + 16 = 48
+$$
+
+$$
+A + B = 32 \tag{2}
+$$
+
+---
+
+### Step 3: Solve the system of equations
+
+We now have:
+
+1. $ A = 2B - 4 $  
+2. $ A + B = 32 $
+
+Substitute equation (1) into equation (2):
+
+$$
+(2B - 4) + B = 32
+$$
+
+$$
+3B - 4 = 32
+$$
+
+$$
+3B = 36
+$$
+
+$$
+B = 12
+$$
+
+Now plug $ B = 12 $ into equation (1):
+
+$$
+A = 2(12) - 4 = 24 - 4 = 20
+$$
+
+---
+
+### ✅ Final Answer:
+
+**Ada is currently 20 years old.**"
+algebra-001,latent_1_steps_3_experts,11,20,True,,477,29.412347900215536,"Let's solve the problem step by step.
+
+---
+
+### Step 1: Define variables
+
+Let:  
+- $ A $ = Ada's current age  
+- $ B $ = Ben's current age
+
+---
+
+### Step 2: Translate the given information into equations
+
+**First statement:**  
+> ""Four years ago, Ada was twice Ben's age.""
+
+Four years ago:  
+- Ada's age: $ A - 4 $  
+- Ben's age: $ B - 4 $
+
+So the equation is:  
+$$
+A - 4 = 2(B - 4)
+$$
+
+**Second statement:**  
+> ""In eight years, their ages will sum to 48.""
+
+In eight years:  
+- Ada's age: $ A + 8 $  
+- Ben's age: $ B + 8 $
+
+So the equation is:  
+$$
+(A + 8) + (B + 8) = 48
+$$
+
+---
+
+### Step 3: Simplify the equations
+
+**Equation 1:**  
+$$
+A - 4 = 2(B - 4)
+$$  
+$$
+A - 4 = 2B - 8
+$$  
+$$
+A = 2B - 4 \tag{1}
+$$
+
+**Equation 2:**  
+$$
+(A + 8) + (B + 8) = 48
+$$  
+$$
+A + B + 16 = 48
+$$  
+$$
+A + B = 32 \tag{2}
+$$
+
+---
+
+### Step 4: Solve the system of equations
+
+From (1):  
+$$
+A = 2B - 4
+$$
+
+Substitute into (2):  
+$$
+(2B - 4) + B = 32
+$$  
+$$
+3B - 4 = 32
+$$  
+$$
+3B = 36
+$$  
+$$
+B = 12
+$$
+
+Now substitute back to find $ A $:  
+$$
+A = 2B - 4 = 2(12) - 4 = 24 - 4 = 20
+$$
+
+---
+
+### ✅ Final Answer:
+
+**Ada is currently 20 years old.**"
+algebra-001,latent_5_steps_3_experts,11,20,True,,476,28.870095500256866,"Let's solve the problem step by step.
+
+---
+
+### Step 1: Define variables
+
+Let:  
+- $ A $ = Ada's current age  
+- $ B $ = Ben's current age
+
+---
+
+### Step 2: Translate the information into equations
+
+**First statement:**  
+> Four years ago, Ada was twice Ben's age.
+
+So, 4 years ago:  
+- Ada's age = $ A - 4 $  
+- Ben's age = $ B - 4 $
+
+Equation:  
+$$
+A - 4 = 2(B - 4)
+$$
+
+**Second statement:**  
+> In eight years, their ages will sum to 48.
+
+So, in 8 years:  
+- Ada's age = $ A + 8 $  
+- Ben's age = $ B + 8 $
+
+Equation:  
+$$
+(A + 8) + (B + 8) = 48
+$$
+
+---
+
+### Step 3: Simplify the equations
+
+**Equation 1:**  
+$$
+A - 4 = 2(B - 4)
+$$  
+$$
+A - 4 = 2B - 8
+$$  
+$$
+A = 2B - 4 \tag{1}
+$$
+
+**Equation 2:**  
+$$
+(A + 8) + (B + 8) = 48
+$$  
+$$
+A + B + 16 = 48
+$$  
+$$
+A + B = 32 \tag{2}
+$$
+
+---
+
+### Step 4: Substitute equation (1) into equation (2)
+
+From (1): $ A = 2B - 4 $
+
+Substitute into (2):  
+$$
+(2B - 4) + B = 32
+$$  
+$$
+3B - 4 = 32
+$$  
+$$
+3B = 36
+$$  
+$$
+B = 12
+$$
+
+Now plug back to find $ A $:  
+$$
+A = 2B - 4 = 2(12) - 4 = 24 - 4 = 20
+$$
+
+---
+
+### ✅ Final Answer:
+
+**Ada is currently 20 years old.**"
+algebra-001,latent_10_steps_3_experts,11,20,True,,419,27.55843360023573,"Let's solve the problem step by step.
+
+---
+
+### Step 1: Define variables
+
+Let:
+
+- $ A $ = Ada's current age  
+- $ B $ = Ben's current age
+
+---
+
+### Step 2: Use the first condition
+
+**Four years ago**, Ada was **twice** Ben's age:
+
+$$
+A - 4 = 2(B - 4)
+$$
+
+---
+
+### Step 3: Use the second condition
+
+**In eight years**, their ages will **sum to 48**:
+
+$$
+(A + 8) + (B + 8) = 48
+$$
+
+Simplify:
+
+$$
+A + B + 16 = 48
+$$
+
+$$
+A + B = 32 \tag{1}
+$$
+
+---
+
+### Step 4: Solve the system of equations
+
+We now have two equations:
+
+1. $ A - 4 = 2(B - 4) $  
+2. $ A + B = 32 $
+
+---
+
+### Step 5: Solve equation (1) for one variable
+
+From equation (1):
+
+$$
+A = 32 - B \tag{2}
+$$
+
+---
+
+### Step 6: Substitute into the first equation
+
+Substitute $ A = 32 - B $ into the first equation:
+
+$$
+(32 - B) - 4 = 2(B - 4)
+$$
+
+Simplify:
+
+$$
+28 - B = 2B - 8
+$$
+
+Bring all terms to one side:
+
+$$
+28 + 8 = 2B + B
+$$
+
+$$
+36 = 3B
+$$
+
+$$
+B = 12
+$$
+
+---
+
+### Step 7: Solve for Ada's age
+
+Using equation (2):
+
+$$
+A = 32 - B = 32 - 12 = 20
+$$
+
+---
+
+### ✅ Final Answer:
+
+**Ada is 20 years old now.**"

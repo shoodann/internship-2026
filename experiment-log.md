@@ -314,3 +314,14 @@ Serbest text reasoning doğru `48` sonucunu bulurken latent 1/3/5 koşulları `4
 - **Trajectory:** Aligned L2 normu yaklaşık `0.925069` değerinde stabil kaldı. 10-step Critic hidden cosine değeri step 4'te yaklaşık `0.91`, step 9–10'da yaklaşık `0.96` oldu; buna rağmen accuracy 5-step'in üzerine çıkmadı. Sayısal yakınsama doğru reasoning anlamına gelmedi.
 - **Evaluator doğrulaması:** Otomatik `answer_mentioned` latent koşullarını `8/18`, `10/18`, `9/18` sayarken manuel sonuçlar `11/18`, `13/18`, `13/18` oldu. Başlıca neden LaTeX `\frac{3}{28}` biçiminin kaçırılmasıdır; otomatik sayı eşleme accuracy olarak kullanılmamalıdır.
 - **Sonuç:** Qwen3-0.6B üzerinde repo tarzı mekanizma teknik olarak çalıştı ve latent-5 bir miktar hız/çıktı tasarrufu sundu; fakat direct veya text reasoning accuracy'sini geçmedi. Bu, mevcut model ve küçük görev seti için olumsuz accuracy sonucudur; daha büyük modeller hakkındaki paper iddiasının doğrudan replikasyonu veya reddi değildir.
+# 2026-10-22 — Qwen3-8B aktarımı ve zor suite hazırlığı
+
+- Masaüstündeki gerçek `experiments` klasöründeki 90 dosya SHA-256 kontrolüyle CUDA worktree'sine birleştirildi; kaynak klasör korunmuştur.
+- Qwen3-8B `full-tasks-001` koşusu yarım kalmıştır: direct 24/24, visible text 24/24, latent koşullar ise toplam 46/72 satıra ulaşmıştır. Bu nedenle dosya final karşılaştırma değil, kurtarılmış ara sonuçtur.
+- Tamamlanan basit görevlerde direct ve text koşulları beklenen cevabı 21/24 satırda düz metin eşleyiciyle yakaladı. Kaçan üç satırın tamamı doğru `3/28` cevabını LaTeX `\frac{3}{28}` biçiminde verdi; bu, `answer_mentioned` alanının doğruluk ölçütü olarak kullanılamayacağını tekrar gösterdi.
+- Tamamlanan latent satırlarında cevaplar basit görevlerde direct/text ile büyük ölçüde aynı kaldı; bu ara koşu latent yöntemin üstünlüğünü göstermiyor. Ayrıca koşu eksik olduğu için yöntemler arasında nihai accuracy karşılaştırması yapılmamalıdır.
+- Yeni varsayılan protokol seed sweep yerine greedy tek koşu, 10 daha zor ve yeniden yazılmış görev, latent adım sweep'i `1/5/10`, ayrıntılı süre ve token muhasebesi kullanır.
+- Qwen3-8B alignment matrisleri yaklaşık 64 MiB olduğu için `.pt` artefact'ları Git LFS kapsamına alındı.
+- Validity kontrolü sonrasında sweep'e `latent-0` eklendi. Bu koşul expert prompt'ları ve KV aktarımını koruyup latent vektör eklemediği için latent adımın etkisini prompt/cache etkisinden ayırır.
+- Direct prompt kısa ve doğrudan cevap isteyecek şekilde text reasoning prompt'undan ayrıştırıldı; katı bir final-answer formatı zorunlu tutulmadı.
+

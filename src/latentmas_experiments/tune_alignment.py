@@ -99,7 +99,7 @@ def tune_alignment(model_id: str, backend: str, alignment_path: Path, output_dir
 
     print(f"[2/7] Loading local model: {model_id}")
     device = select_device(backend)
-    dtype = torch.float16 if backend == "directml" else torch.float32
+    dtype = torch.bfloat16 if backend == "cuda" else torch.float32
     tokenizer = AutoTokenizer.from_pretrained(model_id, local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
@@ -168,7 +168,7 @@ def tune_alignment(model_id: str, backend: str, alignment_path: Path, output_dir
 
 ## Explanation
 
-Qwen3-0.6B ties its input and output embedding weights, so the paper alignment is approximately a scalar identity matrix. This experiment therefore tunes only the global scale while preserving every hidden-state direction. Calibration prompts generate candidate scales; separate validation prompts choose among them. The selected value is not fitted directly on the final latent-reasoning test.
+Model: `{model_id}`. Tied input/output embeddings: `{bool(model.config.tie_word_embeddings)}`. When these weights are tied, the paper alignment can be approximately a scalar identity matrix. This experiment tunes only the global scale while preserving every hidden-state direction. Calibration prompts generate candidate scales; separate validation prompts choose among them. The selected value is not fitted directly on the final latent-reasoning test.
 
 The score penalizes deviations from the input embedding's standard deviation, RMS, and middle-98% width. It also includes a smaller one-dimensional sorted-distribution distance term. This is a stability heuristic, not a replacement for the paper's multivariate Wasserstein bound or a proof of semantic preservation.
 """
@@ -181,10 +181,10 @@ The score penalizes deviations from the input embedding's standard deviation, RM
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="Qwen/Qwen3-0.6B")
-    parser.add_argument("--backend", choices=("directml", "cpu"), default="directml")
-    parser.add_argument("--alignment", default="experiments/qwen3-0.6b/alignment-001/alignment_matrix.pt")
-    parser.add_argument("--output", default="experiments/qwen3-0.6b/alignment-tuning-001")
+    parser.add_argument("--model", default="Qwen/Qwen3-8B")
+    parser.add_argument("--backend", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--alignment", default="experiments/qwen3-8b/alignment-001/alignment_matrix.pt")
+    parser.add_argument("--output", default="experiments/qwen3-8b/alignment-tuning-001")
     args = parser.parse_args()
     tune_alignment(args.model, args.backend, Path(args.alignment), Path(args.output))
 

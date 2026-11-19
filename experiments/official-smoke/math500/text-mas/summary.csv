@@ -1,0 +1,4 @@
+item_id,benchmark,group,method,latent_steps,correct,prediction,gold,elapsed_sec,output_tokens,peak_gpu_mb,prompt_tokens,final_answer_tokens
+test/algebra/864.json,math500,Algebra::2,text_mas,,True,(-1 6),"(-1,6)",76.5307,2602,17902.75,4552,540
+test/algebra/435.json,math500,Algebra::3,text_mas,,True,25,25,69.4581,2673,17349.22,4553,957
+test/algebra/2470.json,math500,Algebra::1,text_mas,,True,137\frac{1}{2},137 \frac{1}{2},95.3984,3530,19072.39,6128,819
