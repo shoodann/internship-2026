@@ -1,0 +1,69 @@
+test_hybrid_protocol (unittest.loader._FailedTest.test_hybrid_protocol) ... ERROR
+test_hybrid_readiness (unittest.loader._FailedTest.test_hybrid_readiness) ... ERROR
+test_hybrid_runtime (unittest.loader._FailedTest.test_hybrid_runtime) ... ERROR
+test_hybrid_tune (unittest.loader._FailedTest.test_hybrid_tune) ... ERROR
+
+======================================================================
+ERROR: test_hybrid_protocol (unittest.loader._FailedTest.test_hybrid_protocol)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_hybrid_protocol
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/tests/test_hybrid_protocol.py", line 8, in <module>
+    from latentmas_hybrid.data import digest, load, select
+ModuleNotFoundError: No module named 'latentmas_hybrid'
+
+
+======================================================================
+ERROR: test_hybrid_readiness (unittest.loader._FailedTest.test_hybrid_readiness)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_hybrid_readiness
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/tests/test_hybrid_readiness.py", line 9, in <module>
+    from latentmas_hybrid import readiness
+ModuleNotFoundError: No module named 'latentmas_hybrid'
+
+
+======================================================================
+ERROR: test_hybrid_runtime (unittest.loader._FailedTest.test_hybrid_runtime)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_hybrid_runtime
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/tests/test_hybrid_runtime.py", line 10, in <module>
+    from latentmas_hybrid.runtime import HF, VLLM, replay_prompt
+ModuleNotFoundError: No module named 'latentmas_hybrid'
+
+
+======================================================================
+ERROR: test_hybrid_tune (unittest.loader._FailedTest.test_hybrid_tune)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_hybrid_tune
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/tests/test_hybrid_tune.py", line 9, in <module>
+    from latentmas_hybrid.data import load, pilot_items
+ModuleNotFoundError: No module named 'latentmas_hybrid'
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+FAILED (errors=4)

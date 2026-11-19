@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Linux/WSL Python 3.12 and venv",
+    "status": "PASS"
+  },
+  {
+    "name": "Git and Git LFS",
+    "status": "PASS"
+  },
+  {
+    "name": "Package versions",
+    "status": "PASS"
+  },
+  {
+    "name": "Dependency consistency",
+    "status": "PASS"
+  },
+  {
+    "name": "GPU driver and telemetry",
+    "status": "PASS"
+  },
+  {
+    "name": "CUDA/BF16 allocation and kernel",
+    "status": "PASS"
+  },
+  {
+    "name": "vLLM imports and embedding API",
+    "status": "PASS"
+  },
+  {
+    "name": "Pinned upstream code",
+    "status": "PASS"
+  },
+  {
+    "name": "Frozen dataset integrity",
+    "status": "PASS"
+  },
+  {
+    "name": "Output storage and write access",
+    "status": "PASS"
+  },
+  {
+    "name": "Cached 4B model and real chat templates",
+    "status": "PASS"
+  },
+  {
+    "name": "CPU protocol/runtime regression tests",
+    "status": "PASS"
+  },
+  {
+    "name": "GPU smoke hf/kv",
+    "status": "PASS"
+  },
+  {
+    "name": "GPU smoke hf/replay",
+    "status": "PASS"
+  },
+  {
+    "name": "GPU smoke vllm/replay",
+    "status": "PASS"
+  },
+  {
+    "name": "HF/vLLM pair comparison",
+    "status": "FAIL",
+    "error": "backend: prompt or shared preparation changed; inspect /mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/experiments/readiness/20261119T100100Z-8040/backend-comparison.json",
+    "repair": "Inspect the smoke manifests and dataset IDs; do not mix old run folders. A differing preparation hash needs investigation, not a bypass."
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Linux/WSL Python 3.12 and venv",
+    "status": "PASS"
+  },
+  {
+    "name": "Git and Git LFS",
+    "status": "PASS"
+  },
+  {
+    "name": "Package versions",
+    "status": "FAIL",
+    "error": "vllm must be 0.11.2",
+    "repair": "source .venv-wsl/bin/activate; python -m pip install -r requirements-wsl.txt; python -m pip check"
+  },
+  {
+    "name": "Dependency consistency",
+    "status": "FAIL",
+    "error": "Exit 1; log: /mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/experiments/readiness/20261119T092500Z-7362/pip-check.log\nmistral-common 1.11.7 has requirement numpy<2.4,>=1.25; python_version <= \"3.12\", but you have numpy 2.5.2.\nnumba 0.65.0 has requirement numpy<2.5,>=1.22, but you have numpy 2.5.2.\n",
+    "repair": "source .venv-wsl/bin/activate; python -m pip install -r requirements-wsl.txt; python -m pip check"
+  },
+  {
+    "name": "GPU driver and telemetry",
+    "status": "PASS"
+  },
+  {
+    "name": "CUDA/BF16 allocation and kernel",
+    "status": "PASS"
+  },
+  {
+    "name": "vLLM imports and embedding API",
+    "status": "PASS"
+  },
+  {
+    "name": "Pinned upstream code",
+    "status": "FAIL",
+    "error": "Official LatentMAS is missing at /mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/external/LatentMAS. Run scripts/setup_official_latentmas.py first.",
+    "repair": "python scripts/setup_official_latentmas.py. If the upstream has local edits, preserve them first; do not reset them."
+  },
+  {
+    "name": "Frozen dataset integrity",
+    "status": "PASS"
+  },
+  {
+    "name": "Output storage and write access",
+    "status": "PASS"
+  },
+  {
+    "name": "Cached 4B model and real chat templates",
+    "status": "PASS"
+  },
+  {
+    "name": "CPU protocol/runtime regression tests",
+    "status": "FAIL",
+    "error": "Exit 1; log: /mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/experiments/readiness/20261119T092500Z-7362/unit-tests.log\ntest_hybrid_protocol (unittest.loader._FailedTest.test_hybrid_protocol) ... ERROR\ntest_hybrid_readiness (unittest.loader._FailedTest.test_hybrid_readiness) ... ERROR\ntest_hybrid_runtime (unittest.loader._FailedTest.test_hybrid_runtime) ... ERROR\ntest_hybrid_tune (unittest.loader._FailedTest.test_hybrid_tune) ... ERROR\n\n======================================================================\nERROR: test_hybrid_protocol (unittest.loader._FailedTest.test_hybrid_protocol)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_hybrid_protocol\nTraceback (most recent call last):\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 394, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 337, in _get_module_from_name\n    __import__(name)\n  File \"/mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/tests/test_hybrid_protocol.py\", line 8, in <module>\n    from latentmas_hybrid.data import digest, load, select\nModuleNotFoundError: No module named 'latentmas_hybrid'\n\n\n======================================================================\nERROR: test_hybrid_readiness (unittest.loader._FailedTest.test_hybrid_readiness)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_hybrid_readiness\nTraceback (most recent call last):\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 394, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 337, in _get_module_from_name\n    __import__(name)\n  File \"/mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/tests/test_hybrid_readiness.py\", line 9, in <module>\n    from latentmas_hybrid import readiness\nModuleNotFoundError: No module named 'latentmas_hybrid'\n\n\n======================================================================\nERROR: test_hybrid_runtime (unittest.loader._FailedTest.test_hybrid_runtime)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_hybrid_runtime\nTraceback (most recent call last):\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 394, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 337, in _get_module_from_name\n    __import__(name)\n  File \"/mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/tests/test_hybrid_runtime.py\", line 10, in <module>\n    from latentmas_hybrid.runtime import HF, VLLM, replay_prompt\nModuleNotFoundError: No module named 'latentmas_hybrid'\n\n\n======================================================================\nERROR: test_hybrid_tune (unittest.loader._FailedTest.test_hybrid_tune)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_hybrid_tune\nTraceback (most recent call last):\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 394, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 337, in _get_module_from_name\n    __import__(name)\n  File \"/mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/tests/test_hybrid_tune.py\", line 9, in <module>\n    from latentmas_hybrid.data import load, pilot_items\nModuleNotFoundError: No module named 'latentmas_hybrid'\n\n\n----------------------------------------------------------------------\nRan 4 tests in 0.003s\n\nFAILED (errors=4)\n",
+    "repair": "git pull --ff-only origin main; rerun tests. Send unit-tests.log if they still fail; do not bypass the gate."
+  }
+]

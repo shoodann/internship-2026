@@ -1,0 +1,22 @@
+test_balanced_and_deterministic (test_hybrid_protocol.ProtocolTests.test_balanced_and_deterministic) ... ok
+test_frozen_hash (test_hybrid_protocol.ProtocolTests.test_frozen_hash) ... ok
+test_published_frozen_suite (test_hybrid_protocol.ProtocolTests.test_published_frozen_suite) ... ok
+test_roles_and_no_gold (test_hybrid_protocol.ProtocolTests.test_roles_and_no_gold) ... ok
+test_changed_artifact (test_hybrid_readiness.ReadinessTests.test_changed_artifact) ... ok
+test_changed_environment (test_hybrid_readiness.ReadinessTests.test_changed_environment) ... ok
+test_failed_check (test_hybrid_readiness.ReadinessTests.test_failed_check) ... ok
+test_missing_artifact (test_hybrid_readiness.ReadinessTests.test_missing_artifact) ... ok
+test_missing_receipt (test_hybrid_readiness.ReadinessTests.test_missing_receipt) ... ok
+test_valid_receipt (test_hybrid_readiness.ReadinessTests.test_valid_receipt) ... ok
+test_embedding_insertion (test_hybrid_runtime.RuntimeTests.test_embedding_insertion) ... ok
+test_native_cache_isolation (test_hybrid_runtime.RuntimeTests.test_native_cache_isolation) ... ok
+test_vllm_first_token_and_length (test_hybrid_runtime.RuntimeTests.test_vllm_first_token_and_length) ... ok
+test_identical_pilot_subset (test_hybrid_tune.TuneTests.test_identical_pilot_subset) ... ok
+test_missing_selection_blocks_full (test_hybrid_tune.TuneTests.test_missing_selection_blocks_full) ... ok
+test_only_valid_candidates_rank (test_hybrid_tune.TuneTests.test_only_valid_candidates_rank) ... ok
+test_rejects_unvalidated_flags (test_hybrid_tune.TuneTests.test_rejects_unvalidated_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 7.682s
+
+OK

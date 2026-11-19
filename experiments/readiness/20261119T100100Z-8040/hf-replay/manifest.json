@@ -1,0 +1,36 @@
+{
+  "version": "hybrid-v1",
+  "settings": {
+    "backend": "hf",
+    "conditioning": "replay",
+    "suite": "data/mixed600-v1.json",
+    "smoke": true,
+    "steps": 20,
+    "max_new_tokens": 4096,
+    "max_model_len": 32768,
+    "gpu_fraction": 0.45,
+    "budget_gib": 26,
+    "engine_mode": "eager",
+    "prefill_tokens": 2048,
+    "pilot_per_benchmark": 0,
+    "methods": [
+      "baseline",
+      "text_mas",
+      "latent_pair"
+    ]
+  },
+  "suite_hash": "126d114cbb5cf9227c91dfc5610d1e782bfc934e839556d93495d971f38559fd",
+  "code_hash": "2fa72e58f48d41d28046c0232aa8a6ef2595dc52fff41bf091d74e608941bd03",
+  "model": "Qwen/Qwen3-4B",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "prompt_version": "roles-v1",
+  "dtype": "bfloat16",
+  "representation_dtype": "float32",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k_disabled": true,
+  "latent_transfer": "upstream-vllm-user-embedding-insertion",
+  "prefix_caching": false,
+  "batch_size": 1,
+  "scoring": "pending_manual"
+}

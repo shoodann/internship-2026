@@ -1,0 +1,43 @@
+[1/4] Frozen suite: 9 questions; output: /mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/experiments/readiness/20261119T100100Z-8040/hf-replay
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 221.85it/s]
+[2/4] Unscored warmup (excluded from question timings)
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[3/4] Running; completed records resume by question and condition
+  1/9 baseline: 57.56s, 3581 tokens
+  1/9 text_mas: 22.04s, 1373 tokens
+  1/9 latent_mas: 15.03s, 884 tokens
+  1/9 latent_mas_direct: 3.83s, 175 tokens
+  2/9 baseline: 3.43s, 220 tokens
+  2/9 text_mas: 16.24s, 1021 tokens
+  2/9 latent_mas: 3.57s, 161 tokens
+  2/9 latent_mas_direct: 3.16s, 135 tokens
+  3/9 baseline: 43.63s, 2733 tokens
+  3/9 text_mas: 75.07s, 4578 tokens
+  3/9 latent_mas: 43.66s, 2616 tokens
+  3/9 latent_mas_direct: 3.13s, 125 tokens
+  4/9 baseline: 64.82s, 3964 tokens
+  4/9 text_mas: 106.82s, 6396 tokens
+  4/9 latent_mas: 64.05s, 3857 tokens
+  4/9 latent_mas_direct: 53.91s, 3239 tokens
+  5/9 baseline: 66.71s, 4096 tokens
+  5/9 text_mas: 241.27s, 14078 tokens
+  5/9 latent_mas: 68.41s, 4096 tokens
+  5/9 latent_mas_direct: 44.48s, 2651 tokens
+  6/9 baseline: 21.24s, 1347 tokens
+  6/9 text_mas: 37.15s, 2316 tokens
+  6/9 latent_mas: 15.77s, 928 tokens
+  6/9 latent_mas_direct: 3.49s, 153 tokens
+  7/9 baseline: 33.53s, 2095 tokens
+  7/9 text_mas: 63.34s, 3888 tokens
+  7/9 latent_mas: 35.01s, 2068 tokens
+  7/9 latent_mas_direct: 5.49s, 255 tokens
+  8/9 baseline: 66.06s, 4096 tokens
+  8/9 text_mas: 141.41s, 8541 tokens
+  8/9 latent_mas: 67.89s, 4096 tokens
+  8/9 latent_mas_direct: 6.49s, 326 tokens
+  9/9 baseline: 23.99s, 1509 tokens
+  9/9 text_mas: 45.75s, 2834 tokens
+  9/9 latent_mas: 22.52s, 1334 tokens
+  9/9 latent_mas_direct: 6.01s, 304 tokens
+[4/4] Saved results: /mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/experiments/readiness/20261119T100100Z-8040/hf-replay/results.jsonl. Accuracy remains pending manual review.
