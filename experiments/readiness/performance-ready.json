@@ -1,1 +1,275 @@
-{"passed": false, "session": "/mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/experiments/performance/20261119T144739Z-15069"}
+{
+  "passed": true,
+  "fingerprint": {
+    "python": "/usr/bin/python3.12",
+    "python_version": "3.12.3",
+    "packages": {
+      "torch": "2.9.0",
+      "vllm": "0.11.2",
+      "transformers": "4.57.6",
+      "numpy": "2.2.6",
+      "datasets": "4.8.5",
+      "psutil": "7.2.2",
+      "matplotlib": "3.11.2",
+      "safetensors": "0.8.0",
+      "huggingface-hub": "0.36.2"
+    },
+    "environment": {
+      "HF_HOME": "/home/pc_7467/hf-cache",
+      "VLLM_WORKER_MULTIPROC_METHOD": "spawn"
+    },
+    "gpu": "GPU-a2a8906a-eeaf-4a78-7012-b56577491d8d, 610.62, NVIDIA GeForce RTX 5090, 32607",
+    "code": {
+      "src/latentmas_hybrid/analyze.py": "2d8a644df9047ee003a0d9611470cb2ea07427af3393dcf5fc68a8ea387ac95d",
+      "src/latentmas_hybrid/budget.py": "0169b11a88d80b145e1a8afb6dcefb3bcb0b96835ae9cb5771f08bf80c1c6847",
+      "src/latentmas_hybrid/check.py": "8cbc25c045c55bb7f2a383eb7a87fa4caac07eea00f7b1af62eeae26a491c2db",
+      "src/latentmas_hybrid/compare.py": "eb8851b6b00665dbd4891dd7765371bf9ec1339a9ca1463c581b1bd872a66c3a",
+      "src/latentmas_hybrid/data.py": "e8bea74e89e4b9d5897bf6861c723aa5fb730dc86e2922ba2aaf936cf1b128f2",
+      "src/latentmas_hybrid/prompts.py": "d31d9c7d3fb34971075cd1e29c2d419827b5db311dd56c72684229ad580f9cce",
+      "src/latentmas_hybrid/readiness.py": "31b4c487494fb36b89652ac3c2aa9431945b6271a7541928740153fbcff59948",
+      "src/latentmas_hybrid/references.py": "ba66895126add0309c16332b28b07df50fdf7e7c3b154b04e02b7b5719c81a5c",
+      "src/latentmas_hybrid/replay_hidden.py": "2154e6ab565941bd16c736ce0b56df7d18d444a903cbe79999435926f7103403",
+      "src/latentmas_hybrid/reuse.py": "fdd74815c7f02a5d9cec6888b2daa8023393efc6cfb61c39b4ec4093417fdbe4",
+      "src/latentmas_hybrid/run.py": "13708f6397816b2500d5c4a48fcdea15580a8b5d6b13aedc1bc62a87e0ee2c0e",
+      "src/latentmas_hybrid/runtime.py": "bf2041b5972c7670406087bc4360c73e21717c5b0d2ade6c04c22dd5c8408f6b",
+      "src/latentmas_hybrid/tune.py": "286cc20f9fb0c80c52213a5caff0f63a0ba81cc6f1b7f05945bde0e50d47d420",
+      "src/latentmas_hybrid/worker.py": "43cbcc849163bede5f376459863cfbb2ffe6fbc9f6e5902f7a6e857ded979a91",
+      "src/latentmas_hybrid/__init__.py": "a6a67164a62d3b8f954463fe4d1af503c95a1f35edd52ef0a275e098e30905be",
+      "requirements-wsl.txt": "446e325bb06af35b732169b1d00b17dd9da93fabbb15d6ba3c3b9e1aebcc3fa0",
+      "scripts/run_mixed_wsl.sh": "47ceff04d903a67fef9b44624e33b8eda96146aa8ae06f4d2aee77173d73708a",
+      "scripts/check_wsl_ready.py": "91b6c034127b04a2afbdddeb76b04ffb946cb302ced4e9470a89f98e4a833ece",
+      "data/mixed600-v1.json": "1afca686cfa0ea19322d9a3e97d0597871566a1d632729230d4fe2400b848798",
+      "data/mixed600-v1-answers.json": "1fbee497440cdf82ff7fb827707f147f032f4feee4329e6e2bd787a91adc14bf"
+    },
+    "upstream_commit": "9a9e4d331eb11430bd9e64754c6b252b06d73031",
+    "upstream_files": {
+      "__init__.py": "f030efab43de6fffe519572eae197852f8ab29b3a583095ea198ade243a961de",
+      "data.py": "166de5ebb479ea1053ace0d7330b12ced1beb9cd07bb56061342cb9ad679a91b",
+      "methods/__init__.py": "eb00b86252532810d444b2449aefd0b005903e23b8fc8df54610ced26b26c6ae",
+      "methods/baseline.py": "4701e5ee2d8147703b3cdb09efc933bcc05fc750bbe15bb8c385e594a6ea7b32",
+      "methods/latent_mas.py": "db200a7eaea1648c663e0f779adf79ab49690ebacbfe018295a977c5d167259a",
+      "methods/text_mas.py": "fecbea12eb74bdb3e59177fb06384702408b4d13c39a782165b1c9fb74ddf860",
+      "models.py": "186024e9f0bdd25be9d96f3bcb943d1992d0c9ff2546df9b3a43118e858f33e1",
+      "prompts.py": "74e7e940f1cf21fcc21ed44fe75ef53741408b5ae95ba3b7d00f88d25ca55ff0",
+      "run.py": "c0f65eacaa3fa54c9ff5c957cf051b42cc15a86bc534fb98386ac1e72ea3ccea",
+      "utils.py": "36a905981170d464e479b2f0b0c6efda874abc84788abc7ff13aa4e4a9560721"
+    }
+  },
+  "engine_mode": "graphs",
+  "prefill_tokens": 2048,
+  "ranking": [
+    {
+      "engine_mode": "eager",
+      "prefill_tokens": 2048,
+      "passed": true,
+      "median_seconds": 34.48625800079208,
+      "repeat_seconds": [
+        34.49297908516746,
+        34.47953691641669
+      ],
+      "final_limits": [
+        0,
+        0
+      ],
+      "repeat_tokens": [
+        43619,
+        43619
+      ],
+      "output_id_agreement": [
+        1.0,
+        1.0
+      ],
+      "gpu_mean_utilization": [
+        79.49509803921569,
+        78.42364532019704
+      ],
+      "peak_resident_mib": [
+        25310.0,
+        25325.0
+      ],
+      "initialization_seconds": [
+        [
+          97.69078611100122
+        ],
+        [
+          93.39861352499793
+        ]
+      ]
+    },
+    {
+      "engine_mode": "graphs",
+      "prefill_tokens": 2048,
+      "passed": true,
+      "median_seconds": 29.95661118466569,
+      "repeat_seconds": [
+        29.928577622415407,
+        29.984644746915972
+      ],
+      "final_limits": [
+        0,
+        0
+      ],
+      "repeat_tokens": [
+        44930,
+        44930
+      ],
+      "output_id_agreement": [
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "gpu_mean_utilization": [
+        88.38418079096046,
+        88.19318181818181
+      ],
+      "peak_resident_mib": [
+        25373.0,
+        25439.0
+      ],
+      "initialization_seconds": [
+        [
+          131.68725785999777
+        ],
+        [
+          111.5593654559998
+        ]
+      ]
+    },
+    {
+      "engine_mode": "eager",
+      "prefill_tokens": 4096,
+      "passed": true,
+      "median_seconds": 38.062923882000476,
+      "repeat_seconds": [
+        38.04400331375109,
+        38.08184445024987
+      ],
+      "final_limits": [
+        0,
+        0
+      ],
+      "repeat_tokens": [
+        47978,
+        47978
+      ],
+      "output_id_agreement": [
+        0.25,
+        0.25
+      ],
+      "gpu_mean_utilization": [
+        80.07142857142857,
+        79.40444444444445
+      ],
+      "peak_resident_mib": [
+        25527.0,
+        25527.0
+      ],
+      "initialization_seconds": [
+        [
+          93.53729172000021
+        ],
+        [
+          93.60163869900134
+        ]
+      ]
+    },
+    {
+      "engine_mode": "graphs",
+      "prefill_tokens": 4096,
+      "passed": true,
+      "median_seconds": 35.18430225633347,
+      "repeat_seconds": [
+        35.42113468466596,
+        34.947469828000976
+      ],
+      "final_limits": [
+        2,
+        2
+      ],
+      "repeat_tokens": [
+        51181,
+        51181
+      ],
+      "output_id_agreement": [
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "gpu_mean_utilization": [
+        87.29665071770334,
+        86.53883495145631
+      ],
+      "peak_resident_mib": [
+        25892.0,
+        25778.0
+      ],
+      "initialization_seconds": [
+        [
+          115.65529167399654
+        ],
+        [
+          115.95101887499914
+        ]
+      ]
+    }
+  ],
+  "artifacts": {
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/manifest.json": "1ce7fd4d713be9edd1fba0500aadacbd10fefd144c6fc4751f05f70adcd1c850",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/results.jsonl": "1e725360c7ad9ea417c6c000a061038d63b09d9273fb223c4b14b396781c2c98",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/alignment-operator.npz": "86b83f8c8b112741a0b0d95a4dc99439f67c252d221a1b45ecf0981fa3e0fcc5",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/representations/6009a0548732cff5-baseline.npz": "ca2f6730f7a520d72b1bb011da29a9510765841d7c75548cef9cf1b14e7e6466",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/representations/6009a0548732cff5-latent.npz": "04ee9b2d04499778aa95e42c6112c47e6820beb27d8a4c93b1885126168fe02c",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/representations/6009a0548732cff5-text_mas.npz": "37da2111f0bab8e3a307be7c48799c27c3cdc06bed38d257cf8568f5476b1a13",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/representations/9d4e7ddc68957874-baseline.npz": "41871ada6c4c627698ae2a9e5ce14421ec63c1e89c9020e163ada787fda034e7",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/representations/9d4e7ddc68957874-latent.npz": "89d49ed7b5e02e557aff33b7861a59a61797cbbf131d61d6306ac4974b00647a",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/representations/9d4e7ddc68957874-text_mas.npz": "8ee08b1f461a3382321f33fa62e01f78961549795e796292756ad99bfa09870b",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/representations/b4386c0c635dcfdb-baseline.npz": "bf551aad080a81f7b405399b6109627b6b663eeb6ee35464b4be75032ee2d042",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/representations/b4386c0c635dcfdb-latent.npz": "3d72c689f09de98a8382bfe1fb398f79601aae04eb60ea5b9c15e881b031b904",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/representations/b4386c0c635dcfdb-text_mas.npz": "d8beff4afb22830bb031312f2987a317aa23ace6127f044e5fc7483e1e1da823",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/gpu-e1e585ba84e5.jsonl": "c1aff52cda39f1d7e8daf4cd2475ecce4dd9228c5cad63f8261ab68c04d708fb",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/manifest.json": "1ce7fd4d713be9edd1fba0500aadacbd10fefd144c6fc4751f05f70adcd1c850",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/results.jsonl": "8f2667f12d97421034b2ca8aa48dfef91c4e135f7a54611e9591e21055a3a5a0",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/alignment-operator.npz": "86b83f8c8b112741a0b0d95a4dc99439f67c252d221a1b45ecf0981fa3e0fcc5",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/representations/6009a0548732cff5-baseline.npz": "ca2f6730f7a520d72b1bb011da29a9510765841d7c75548cef9cf1b14e7e6466",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/representations/6009a0548732cff5-latent.npz": "04ee9b2d04499778aa95e42c6112c47e6820beb27d8a4c93b1885126168fe02c",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/representations/6009a0548732cff5-text_mas.npz": "37da2111f0bab8e3a307be7c48799c27c3cdc06bed38d257cf8568f5476b1a13",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/representations/9d4e7ddc68957874-baseline.npz": "41871ada6c4c627698ae2a9e5ce14421ec63c1e89c9020e163ada787fda034e7",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/representations/9d4e7ddc68957874-latent.npz": "89d49ed7b5e02e557aff33b7861a59a61797cbbf131d61d6306ac4974b00647a",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/representations/9d4e7ddc68957874-text_mas.npz": "8ee08b1f461a3382321f33fa62e01f78961549795e796292756ad99bfa09870b",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/representations/b4386c0c635dcfdb-baseline.npz": "bf551aad080a81f7b405399b6109627b6b663eeb6ee35464b4be75032ee2d042",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/representations/b4386c0c635dcfdb-latent.npz": "3d72c689f09de98a8382bfe1fb398f79601aae04eb60ea5b9c15e881b031b904",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/representations/b4386c0c635dcfdb-text_mas.npz": "d8beff4afb22830bb031312f2987a317aa23ace6127f044e5fc7483e1e1da823",
+    "experiments/performance/20261119T151317Z-16430/graphs-p2048-r2/gpu-5bab81bea8a9.jsonl": "44af653932120d9c5d0fdbd5c511afe85044c2a78e49e09a3d9706bc6ba0f7da",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/manifest.json": "203551719474d7abd7370ec73b1f6a8662515160f51d5bfd526834a0c2765d2f",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/results.jsonl": "a6eabbd1e2a400aeddf6f83d2032020b231cc0283d4dd70d2a44408c3cbdda6c",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/alignment-operator.npz": "86b83f8c8b112741a0b0d95a4dc99439f67c252d221a1b45ecf0981fa3e0fcc5",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/173d7db38ea0af0d-baseline.npz": "e1a99514a9560d069912288db19f46f51cdf91e0e105ba4b78b908bdffd6df4f",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/173d7db38ea0af0d-latent.npz": "00bcbff96dbdbb768bab2aadb447e871b938a79ab5a4192a33307837584c90a9",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/173d7db38ea0af0d-text_mas.npz": "cb5ad454c93f6156ca97604b176fbb3e372d3cd4fe752ad6995b570c86906246",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/3ba5106161f98120-baseline.npz": "e7819db629f8c13b70c2f286b4d3c5dd0a63a0c6cc5fbe519cbda059a2caed64",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/3ba5106161f98120-latent.npz": "218cb7eec6c77ec3e76e4ae6a22eeee72fc20efacd6b5168ff9adc8a4b41eeaa",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/3ba5106161f98120-text_mas.npz": "be6d36e384531b2ff82a85696ea0698242bd7362408da3990fe757788f04b402",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/4efae708e7e2684a-baseline.npz": "f5c5b4fcb76037847caf54fbfd98e6109c10bddf16358bb1310fab4fe2821c71",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/4efae708e7e2684a-latent.npz": "793777be6fa9ac867eaf41097cf4aa8e0c9739cdfebacfb77140c271864c8686",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/4efae708e7e2684a-text_mas.npz": "633f4e20c8e9243644a990f3ddb865cabb388d0ea031c8ab1ec6f395ad9e6503",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/6009a0548732cff5-baseline.npz": "ca2f6730f7a520d72b1bb011da29a9510765841d7c75548cef9cf1b14e7e6466",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/6009a0548732cff5-latent.npz": "04ee9b2d04499778aa95e42c6112c47e6820beb27d8a4c93b1885126168fe02c",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/6009a0548732cff5-text_mas.npz": "37da2111f0bab8e3a307be7c48799c27c3cdc06bed38d257cf8568f5476b1a13",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/9152f16ca3a15ba4-baseline.npz": "40c08ac67ff8efdf6ed41901cdc7ae0cf2ea26507ff5172d119040f62ba0f469",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/9152f16ca3a15ba4-latent.npz": "24a352cfa6d5f5c7846d0e00c55f8f19ccc20f9963ecd0318cfd5a6429bf2a78",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/9152f16ca3a15ba4-text_mas.npz": "17bbc7d7faba00cc35faa1ac48d4ae8dd7673e6fd3c75b04cab05900c3f00f00",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/9d4e7ddc68957874-baseline.npz": "41871ada6c4c627698ae2a9e5ce14421ec63c1e89c9020e163ada787fda034e7",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/9d4e7ddc68957874-latent.npz": "89d49ed7b5e02e557aff33b7861a59a61797cbbf131d61d6306ac4974b00647a",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/9d4e7ddc68957874-text_mas.npz": "8ee08b1f461a3382321f33fa62e01f78961549795e796292756ad99bfa09870b",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/aa8882383c77efee-baseline.npz": "b737530fe551fdc43da500bcc87b69052a6e1fde03813c32d9c5424f6f312936",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/aa8882383c77efee-latent.npz": "3c6814169b5e172a8e0661b76fe314a833299445ad1c86b4008888f1a95628dd",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/aa8882383c77efee-text_mas.npz": "3632fce65db95126093140afd520c71797a0e969786bd2a5040b07f15a00bf3f",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/b4386c0c635dcfdb-baseline.npz": "bf551aad080a81f7b405399b6109627b6b663eeb6ee35464b4be75032ee2d042",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/b4386c0c635dcfdb-latent.npz": "3d72c689f09de98a8382bfe1fb398f79601aae04eb60ea5b9c15e881b031b904",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/b4386c0c635dcfdb-text_mas.npz": "d8beff4afb22830bb031312f2987a317aa23ace6127f044e5fc7483e1e1da823",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/e2422e3b910d9f3f-baseline.npz": "24c214ee64af56f7333a86c96297784da5c6e8bff6307cb4cd25963e1be9a1b4",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/e2422e3b910d9f3f-latent.npz": "d193f664be673c155a3edc8de1e77e32461ff8f42503858255a1a848b0d4bafb",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/representations/e2422e3b910d9f3f-text_mas.npz": "39346013c20eb77355acc69ca27955e61633e3a18d0a41b983326f75b962fd4c",
+    "experiments/performance/20261119T151317Z-16430/validate-graphs-p2048/gpu-bec2f04de1a7.jsonl": "34f5928f33754429ff36a0ab86ffec18fc7d0c7d7c9715c0ff4feb644387efa4"
+  },
+  "session": "/mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/experiments/performance/20261119T151317Z-16430",
+  "policy": "Fastest measured median over two 3-question/four-condition pilots; errors, empty finals, >26GiB telemetry and excess final-limit counts excluded; winner validated on 9 questions. No accuracy guarantee."
+}

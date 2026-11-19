@@ -1,0 +1,60 @@
+[1/4] Frozen suite: 3 questions; output: /mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/experiments/performance/20261119T151317Z-16430/graphs-p2048-r1
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 217.48it/s]
+INFO 11-19 18:30:45 [utils.py:253] non-default args: {'enable_prompt_embeds': True, 'dtype': 'bfloat16', 'max_model_len': 32768, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.45, 'max_num_batched_tokens': 2048, 'max_num_seqs': 1, 'disable_log_stats': True, 'enable_chunked_prefill': True, 'worker_extension_cls': 'latentmas_hybrid.worker.CleanupExtension', 'generation_config': 'vllm', 'model': '/home/pc_7467/hf-cache/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c'}
+INFO 11-19 18:30:45 [model.py:631] Resolved architecture: Qwen3ForCausalLM
+INFO 11-19 18:30:45 [model.py:1745] Using max model len 32768
+INFO 11-19 18:30:46 [scheduler.py:216] Chunked prefill is enabled with max_num_batched_tokens=2048.
+WARNING 11-19 18:30:46 [interface.py:409] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:31:19 [core.py:93] Initializing a V1 LLM engine (v0.11.2) with config: model='/home/pc_7467/hf-cache/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c', speculative_config=None, tokenizer='/home/pc_7467/hf-cache/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/home/pc_7467/hf-cache/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'use_inductor': None, 'compile_sizes': [], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {}, 'max_cudagraph_capture_size': 2, 'local_cache_dir': None}
+[1;36m(EngineCore_DP0 pid=18146)[0;0m WARNING 11-19 18:31:21 [interface.py:409] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:31:22 [worker_base.py:283] Injected <class 'latentmas_hybrid.worker.CleanupExtension'> into <class 'vllm.v1.worker.gpu_worker.Worker'> for extended collective_rpc calls ['latentmas_cleanup_distributed']
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:31:22 [parallel_state.py:1208] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.20.78.3:49933 backend=nccl
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:31:25 [parallel_state.py:1394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:31:25 [gpu_model_runner.py:3259] Starting to load model /home/pc_7467/hf-cache/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c...
+[1;36m(EngineCore_DP0 pid=18146)[0;0m /mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/.venv-wsl/lib/python3.12/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+[1;36m(EngineCore_DP0 pid=18146)[0;0m We recommend installing via `pip install torch-c-dlpack-ext`
+[1;36m(EngineCore_DP0 pid=18146)[0;0m   warnings.warn(
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:31:34 [cuda.py:418] Valid backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION']
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:31:34 [cuda.py:427] Using FLASH_ATTN backend.
+[1;36m(EngineCore_DP0 pid=18146)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+[1;36m(EngineCore_DP0 pid=18146)[0;0m Loading safetensors checkpoint shards:  67% Completed | 2/3 [00:00<00:00,  4.77it/s]
+[1;36m(EngineCore_DP0 pid=18146)[0;0m Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:00<00:00,  3.36it/s]
+[1;36m(EngineCore_DP0 pid=18146)[0;0m Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:00<00:00,  3.57it/s]
+[1;36m(EngineCore_DP0 pid=18146)[0;0m 
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:31:35 [default_loader.py:314] Loading weights took 0.85 seconds
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:31:36 [gpu_model_runner.py:3338] Model loading took 7.5552 GiB memory and 10.338238 seconds
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:31:55 [backends.py:631] Using cache directory: /home/pc_7467/.cache/vllm/torch_compile_cache/71f1ff1ef6/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:31:55 [backends.py:647] Dynamo bytecode transform time: 19.35 s
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:32:03 [backends.py:251] Cache the graph for dynamic shape for later use
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:32:11 [backends.py:282] Compiling a graph for dynamic shape takes 15.40 s
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:32:12 [monitor.py:34] torch.compile takes 34.75 s in total
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:32:13 [gpu_worker.py:359] Available KV cache memory: 6.51 GiB
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:32:13 [kv_cache_utils.py:1229] GPU KV cache size: 47,408 tokens
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:32:13 [kv_cache_utils.py:1234] Maximum concurrency for 32,768 tokens per request: 1.45x
+[1;36m(EngineCore_DP0 pid=18146)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 2/2 [00:00<00:00, 28.50it/s]
+[1;36m(EngineCore_DP0 pid=18146)[0;0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 1/1 [00:00<00:00, 12.45it/s]
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:32:14 [gpu_model_runner.py:4244] Graph capturing finished in 1 secs, took 0.05 GiB
+[1;36m(EngineCore_DP0 pid=18146)[0;0m INFO 11-19 18:32:14 [core.py:250] init engine (profile, create kv cache, warmup model) took 37.98 seconds
+INFO 11-19 18:32:13 [llm.py:352] Supported tasks: ['generate']
+[2/4] Unscored warmup (excluded from question timings)
+Policy: 4096 thinking + 1024 answer tokens per text agent; forced transition recorded.
+[3/4] Running; completed records resume by question and condition
+  1/3 baseline: 23.35s, 3119 tokens
+  1/3 text_mas: 32.15s, 4128 tokens
+  1/3 latent_mas: 33.08s, 4181 tokens
+  1/3 latent_mas_direct: 2.22s, 125 tokens
+  2/3 baseline: 33.72s, 4428 tokens
+  2/3 text_mas: 62.07s, 7680 tokens
+  2/3 latent_mas: 34.95s, 4259 tokens
+  2/3 latent_mas_direct: 8.26s, 900 tokens
+  3/3 baseline: 34.43s, 4506 tokens
+  3/3 text_mas: 55.19s, 6827 tokens
+  3/3 latent_mas: 36.17s, 4469 tokens
+  3/3 latent_mas_direct: 3.54s, 308 tokens
+[4/4] Saved results: /mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/experiments/performance/20261119T151317Z-16430/graphs-p2048-r1/results.jsonl. Accuracy remains pending manual review.

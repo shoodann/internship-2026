@@ -1,0 +1,154 @@
+[
+  {
+    "engine_mode": "eager",
+    "prefill_tokens": 2048,
+    "passed": true,
+    "median_seconds": 34.48625800079208,
+    "repeat_seconds": [
+      34.49297908516746,
+      34.47953691641669
+    ],
+    "final_limits": [
+      0,
+      0
+    ],
+    "repeat_tokens": [
+      43619,
+      43619
+    ],
+    "output_id_agreement": [
+      1.0,
+      1.0
+    ],
+    "gpu_mean_utilization": [
+      79.49509803921569,
+      78.42364532019704
+    ],
+    "peak_resident_mib": [
+      25310.0,
+      25325.0
+    ],
+    "initialization_seconds": [
+      [
+        97.69078611100122
+      ],
+      [
+        93.39861352499793
+      ]
+    ]
+  },
+  {
+    "engine_mode": "graphs",
+    "prefill_tokens": 2048,
+    "passed": true,
+    "median_seconds": 29.95661118466569,
+    "repeat_seconds": [
+      29.928577622415407,
+      29.984644746915972
+    ],
+    "final_limits": [
+      0,
+      0
+    ],
+    "repeat_tokens": [
+      44930,
+      44930
+    ],
+    "output_id_agreement": [
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "gpu_mean_utilization": [
+      88.38418079096046,
+      88.19318181818181
+    ],
+    "peak_resident_mib": [
+      25373.0,
+      25439.0
+    ],
+    "initialization_seconds": [
+      [
+        131.68725785999777
+      ],
+      [
+        111.5593654559998
+      ]
+    ]
+  },
+  {
+    "engine_mode": "eager",
+    "prefill_tokens": 4096,
+    "passed": true,
+    "median_seconds": 38.062923882000476,
+    "repeat_seconds": [
+      38.04400331375109,
+      38.08184445024987
+    ],
+    "final_limits": [
+      0,
+      0
+    ],
+    "repeat_tokens": [
+      47978,
+      47978
+    ],
+    "output_id_agreement": [
+      0.25,
+      0.25
+    ],
+    "gpu_mean_utilization": [
+      80.07142857142857,
+      79.40444444444445
+    ],
+    "peak_resident_mib": [
+      25527.0,
+      25527.0
+    ],
+    "initialization_seconds": [
+      [
+        93.53729172000021
+      ],
+      [
+        93.60163869900134
+      ]
+    ]
+  },
+  {
+    "engine_mode": "graphs",
+    "prefill_tokens": 4096,
+    "passed": true,
+    "median_seconds": 35.18430225633347,
+    "repeat_seconds": [
+      35.42113468466596,
+      34.947469828000976
+    ],
+    "final_limits": [
+      2,
+      2
+    ],
+    "repeat_tokens": [
+      51181,
+      51181
+    ],
+    "output_id_agreement": [
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "gpu_mean_utilization": [
+      87.29665071770334,
+      86.53883495145631
+    ],
+    "peak_resident_mib": [
+      25892.0,
+      25778.0
+    ],
+    "initialization_seconds": [
+      [
+        115.65529167399654
+      ],
+      [
+        115.95101887499914
+      ]
+    ]
+  }
+]

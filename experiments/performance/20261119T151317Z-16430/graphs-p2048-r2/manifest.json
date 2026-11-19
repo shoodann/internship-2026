@@ -1,0 +1,41 @@
+{
+  "version": "hybrid-v1",
+  "settings": {
+    "backend": "vllm",
+    "conditioning": "replay",
+    "suite": "data/mixed600-v1.json",
+    "smoke": true,
+    "steps": 20,
+    "max_new_tokens": 4096,
+    "max_answer_tokens": 1024,
+    "max_model_len": 32768,
+    "gpu_fraction": 0.45,
+    "budget_gib": 26,
+    "engine_mode": "graphs",
+    "prefill_tokens": 2048,
+    "pilot_per_benchmark": 1,
+    "methods": [
+      "baseline",
+      "text_mas",
+      "latent_pair"
+    ]
+  },
+  "suite_hash": "126d114cbb5cf9227c91dfc5610d1e782bfc934e839556d93495d971f38559fd",
+  "code_hash": "386eb0b5be386ae52ec06f0d9409fa0ba94d92185f08199fc1fccb895c0bdc4f",
+  "model": "Qwen/Qwen3-4B",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "prompt_version": "roles-v1",
+  "dtype": "bfloat16",
+  "representation_dtype": "float32",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k_disabled": true,
+  "latent_transfer": "upstream-vllm-user-embedding-insertion",
+  "prefix_caching": false,
+  "batch_size": 1,
+  "scoring": "pending_manual",
+  "reference_hash": "dae43f7fa95b51438472963b09c5e2a6910b0a0a07d777ac360dd39bea75b715",
+  "generation_policy": "thinking-budget-v1",
+  "thinking_budget": 4096,
+  "answer_budget": 1024
+}
