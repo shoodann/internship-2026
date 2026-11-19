@@ -9,10 +9,14 @@ param(
     [ValidateSet("baseline", "text_mas", "latent_mas", "latent_mas_direct")]
     [string[]]$Methods = @("baseline", "text_mas", "latent_mas", "latent_mas_direct"),
     [string]$OutputRoot = "",
-    [string]$Python = ".\.venv-cuda\Scripts\python.exe"
+    [string]$Python = ".\.venv-cuda\Scripts\python.exe",
+    [switch]$LegacyWindows
 )
 
 $ErrorActionPreference = "Stop"
+if (-not $LegacyWindows) {
+    throw "OLD Windows/8B runner blocked. Current experiment runs inside WSL: bash scripts/mixed_wsl.sh check, then ready, then full. Read README.md. Use -LegacyWindows only to intentionally resume the archived Windows experiment."
+}
 Set-Location (Join-Path $PSScriptRoot "..")
 
 function Invoke-Checked {
