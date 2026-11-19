@@ -1,5 +1,7 @@
 # RTX 5090 — deneyi çalıştırma
 
+Performans sorunları, kod konumları, kanıtlar ve uygulanacak çözüm/test listesi: [PERFORMANCE_REVIEW_README.md](PERFORMANCE_REVIEW_README.md). Bu belge bir plandır; optimizasyonlar henüz uygulanmadı.
+
 Qwen3-8B ile CRUXEval-O'nun **800 sorusunu dört koşulda** çalıştırıyoruz: tek ajan, TextMAS, final reasoning açık LatentMAS ve final reasoning kapalı LatentMAS. Toplam **3.200 cevap**; 20 latent adım ve metin üretimi başına 4096 token. Sonuçlar ayrı klasörlere kaydedilir.
 
 ## 1. Repo klasöründe PowerShell aç
