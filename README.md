@@ -30,6 +30,20 @@ bash scripts/mixed_wsl.sh ready
 
 Bu tek komut ortamı, HF/KV, HF/replay ve vLLM/replay yollarını test eder; ardından CUDA Graph açık/kapalı × prefill2048/4096 performans taramasını yapar. Aynı üç smoke sorusunda iki tekrar sonrası en hızlı geçerli ayar dokuz smoke sorusunda yeniden doğrulanır. Token/TTFT, aktivasyonlar, ortak hazırlık ve GPU telemetrisi kontrol edilir. Sonunda seçilen flag'ler ve full komutu yazdırılır. Ayrı test komutları çalıştırman gerekmez. Log/takip yolları terminalde gösterilir; zaman alabilir.
 
+### Önceki üç smoke bittiyse: yalnız kalan performans testi
+
+19 Kasım oturumundaki tamamlanmış sonuçları koruyarak devam etmek için:
+
+```bash
+bash scripts/mixed_wsl.sh performance experiments/readiness/20261119T100100Z-8040
+```
+
+Bu yol önce ucuz ortam kontrollerini, eski kayıtların bütünlüğünü, aynı model/soru/bütçeleri ve güncel prompt'larla eşleşmesini denetler. Eski üç uzun GPU smoke'u tekrarlamaz; ardından **güncel kodla** performans pilotlarını ve kazananın dokuz soruluk doğrulamasını çalıştırır. Eksik/uyumsuz kayıt varsa FAIL verir. Eski koşular yeni HF kodunun GPU doğrulaması sayılmaz; bu devam yolu yalnız yeni vLLM full koşusuna izin verir. Yeni HF full karşılaştırması için `ready` kullan.
+
+Önceki ölçümler ve sınırlamaları: [19 Kasım smoke raporu](READINESS_RESULTS_20261119.md). ZebraLogic'in eski donmuş `gold` alanı boş şablondur; doğru, yayımlanmış anahtar `data/mixed600-v1-answers.json` içinde ayrı tutulur. 609 sorunun tamamı için ID/soru eşleşmesi ve hash denetlenir; yeni kayıtların `verified_gold` alanı kullanılır. Eski sonuç dosyaları değiştirilmez.
+
+Güncel üretim politikası: metin üreten her thinking ajanına **4096 düşünme + 1024 cevap tokenı**. Model `</think>` üretirse erken cevaba geçilir; düşünme bütçesi dolarsa Qwen'in resmî örneğindeki “I have to give the solution … now” yönlendirmesi ve `</think>` eklenip cevap aşaması başlatılır. Baseline, TextMAS'ın dört ajanı ve LatentMAS final solver'ı thinking açıktır. Dördüncü ablasyonun latent-direct solver'ı thinking kapalıdır ve yalnız 1024 cevap tokenı kullanır; latent hazırlık iki final arasında ortaktır. Latent ara ajanlar hâlâ 20'şer adımdır. Bu politika eski toplam-4096 koşusundan farklıdır; performans pilotu yeni politikayı baştan sınar.
+
 ## 4. Yalnız READY aldıktan sonra full
 
 ```bash
@@ -44,4 +58,4 @@ Full, güncel GPU kontrolü ve performans profili olmadan başlamaz; seçilmiş 
 - [Performans incelemesi ve plan](PERFORMANCE_REVIEW_README.md)
 - [Arşiv: eski Windows/8B talimatları](LEGACY_WINDOWS_8B.md) — yeni deneyde kullanma.
 
-CPU regresyon testleri geçmiştir. Hedef RTX5090/WSL üzerinde gerçek GPU kontrollerini kullanıcı çalıştırmalıdır; bu makine için henüz READY iddiası yoktur.
+CPU regresyon testleri geçmiştir. Yeni runtime düzeltmeleri ve performans ayarları hedef RTX5090/WSL üzerinde yukarıdaki komutla doğrulanmalıdır; henüz performans READY iddiası yoktur.

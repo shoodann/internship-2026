@@ -1,0 +1,244 @@
+{
+  "hf-kv": {
+    "baseline": {
+      "n": 9,
+      "mean_seconds": 42.065828968999995,
+      "mean_tokens": 2626.777777777778,
+      "aggregate_generation_tokens_per_sec": 62.4576002395971,
+      "mean_ttft": 0.038610482444305996,
+      "max_ttft": 0.05789149599877419,
+      "final_limits": 2,
+      "preparation_seconds": 0
+    },
+    "latent_mas": {
+      "n": 9,
+      "mean_seconds": 40.05270296655585,
+      "mean_tokens": 2395.4444444444443,
+      "aggregate_generation_tokens_per_sec": 61.487210155892654,
+      "mean_ttft": 0.047869223555810296,
+      "max_ttft": 0.08395098999972106,
+      "final_limits": 2,
+      "preparation_seconds": 1.081489264333464
+    },
+    "latent_mas_direct": {
+      "n": 9,
+      "mean_seconds": 13.356948777889151,
+      "mean_tokens": 759.1111111111111,
+      "aggregate_generation_tokens_per_sec": 61.878654736971995,
+      "mean_ttft": 0.04781427733339822,
+      "max_ttft": 0.08479694299967377,
+      "final_limits": 1,
+      "preparation_seconds": 1.081489264333464
+    },
+    "text_mas": {
+      "n": 9,
+      "mean_seconds": 82.87438956311092,
+      "mean_tokens": 5002.777777777777,
+      "aggregate_generation_tokens_per_sec": 60.39858011664274,
+      "mean_ttft": 0.18006454822221307,
+      "max_ttft": 0.8971534129996144,
+      "final_limits": 0,
+      "preparation_seconds": 0
+    },
+    "gpu": {
+      "samples": 787,
+      "mean_util": 67.5412960609911,
+      "median_util": 68.0,
+      "median_resident_mib": 9707.0,
+      "peak_resident_mib": 14214.0,
+      "mean_power": 301.22959339263025
+    },
+    "text_history_integrity": {
+      "checked": 27,
+      "matched": 27
+    }
+  },
+  "hf-replay": {
+    "baseline": {
+      "n": 9,
+      "mean_seconds": 42.32899106566705,
+      "mean_tokens": 2626.777777777778,
+      "aggregate_generation_tokens_per_sec": 62.07024437312342,
+      "mean_ttft": 0.03779578655505449,
+      "max_ttft": 0.05770016799942823,
+      "final_limits": 2,
+      "preparation_seconds": 0
+    },
+    "latent_mas": {
+      "n": 9,
+      "mean_seconds": 37.322881118111276,
+      "mean_tokens": 2226.6666666666665,
+      "aggregate_generation_tokens_per_sec": 61.46225306082995,
+      "mean_ttft": 0.09278333611129913,
+      "max_ttft": 0.17810479200124973,
+      "final_limits": 2,
+      "preparation_seconds": 1.0768798586666688
+    },
+    "latent_mas_direct": {
+      "n": 9,
+      "mean_seconds": 14.443529024444514,
+      "mean_tokens": 818.1111111111111,
+      "aggregate_generation_tokens_per_sec": 61.27213199159489,
+      "mean_ttft": 0.09290772111105777,
+      "max_ttft": 0.17758668900023622,
+      "final_limits": 0,
+      "preparation_seconds": 1.0768798586666688
+    },
+    "text_mas": {
+      "n": 9,
+      "mean_seconds": 83.23183977766692,
+      "mean_tokens": 5002.777777777777,
+      "aggregate_generation_tokens_per_sec": 60.13869960731156,
+      "mean_ttft": 0.18076726377805447,
+      "max_ttft": 0.8946785610005463,
+      "final_limits": 0,
+      "preparation_seconds": 0
+    },
+    "gpu": {
+      "samples": 783,
+      "mean_util": 67.13793103448276,
+      "median_util": 68.0,
+      "median_resident_mib": 9784.0,
+      "peak_resident_mib": 14323.0,
+      "mean_power": 301.0881098339719
+    },
+    "text_history_integrity": {
+      "checked": 27,
+      "matched": 27
+    }
+  },
+  "vllm-replay": {
+    "baseline": {
+      "n": 9,
+      "mean_seconds": 25.4518504079998,
+      "mean_tokens": 2822.3333333333335,
+      "aggregate_generation_tokens_per_sec": 110.89848977381268,
+      "mean_ttft": 0.02910866599995643,
+      "max_ttft": 0.04840586999853258,
+      "final_limits": 3,
+      "preparation_seconds": 0
+    },
+    "latent_mas": {
+      "n": 9,
+      "mean_seconds": 20.10845938222216,
+      "mean_tokens": 2055.6666666666665,
+      "aggregate_generation_tokens_per_sec": 108.2909954075199,
+      "mean_ttft": 0.08801377133345846,
+      "max_ttft": 0.1796213830002671,
+      "final_limits": 2,
+      "preparation_seconds": 1.1217126617777669
+    },
+    "latent_mas_direct": {
+      "n": 9,
+      "mean_seconds": 6.355921040666443,
+      "mean_tokens": 569.3333333333334,
+      "aggregate_generation_tokens_per_sec": 108.83588370354485,
+      "mean_ttft": 0.08740310866717967,
+      "max_ttft": 0.17879263000031642,
+      "final_limits": 0,
+      "preparation_seconds": 1.1217126617777669
+    },
+    "text_mas": {
+      "n": 9,
+      "mean_seconds": 49.48466577244431,
+      "mean_tokens": 5248.444444444444,
+      "aggregate_generation_tokens_per_sec": 106.10634111420956,
+      "mean_ttft": 0.15997463250015345,
+      "max_ttft": 0.8626167380007246,
+      "final_limits": 0,
+      "preparation_seconds": 0
+    },
+    "gpu": {
+      "samples": 449,
+      "mean_util": 78.77728285077951,
+      "median_util": 80.0,
+      "median_resident_mib": 24494.0,
+      "peak_resident_mib": 25360.0,
+      "mean_power": 402.61440979955455
+    },
+    "text_history_integrity": {
+      "checked": 27,
+      "matched": 27
+    }
+  },
+  "conditioning_comparison": {
+    "total": 36,
+    "prompt_mismatches": {},
+    "prep_mismatches": [],
+    "text_prompt_mismatches_by_role": {
+      "planner": 0,
+      "critic": 0,
+      "refiner": 0,
+      "solver": 0
+    }
+  },
+  "backend_comparison": {
+    "total": 36,
+    "prompt_mismatches": {
+      "text_mas": 9
+    },
+    "prep_mismatches": [],
+    "text_prompt_mismatches_by_role": {
+      "planner": 0,
+      "critic": 8,
+      "refiner": 9,
+      "solver": 9
+    }
+  },
+  "latent_vector_bitwise_equality": [
+    {
+      "item_id": "cruxeval_o:sample_406",
+      "raw_hidden": true,
+      "matrix_output": true,
+      "aligned": true
+    },
+    {
+      "item_id": "cruxeval_o:sample_752",
+      "raw_hidden": true,
+      "matrix_output": true,
+      "aligned": true
+    },
+    {
+      "item_id": "cruxeval_o:sample_531",
+      "raw_hidden": true,
+      "matrix_output": true,
+      "aligned": true
+    },
+    {
+      "item_id": "zebralogic:lgp-test-6x2-23",
+      "raw_hidden": true,
+      "matrix_output": true,
+      "aligned": true
+    },
+    {
+      "item_id": "zebralogic:lgp-test-6x6-34",
+      "raw_hidden": true,
+      "matrix_output": true,
+      "aligned": true
+    },
+    {
+      "item_id": "zebralogic:lgp-test-3x2-16",
+      "raw_hidden": true,
+      "matrix_output": true,
+      "aligned": true
+    },
+    {
+      "item_id": "gtbench:sample-hamiltonian_circuit-dense-0005:list",
+      "raw_hidden": true,
+      "matrix_output": true,
+      "aligned": true
+    },
+    {
+      "item_id": "gtbench:sample-shortest_path-sparse-0008:list",
+      "raw_hidden": true,
+      "matrix_output": true,
+      "aligned": true
+    },
+    {
+      "item_id": "gtbench:sample-minimum_cycle-sparse-0006:list",
+      "raw_hidden": true,
+      "matrix_output": true,
+      "aligned": true
+    }
+  ]
+}

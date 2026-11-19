@@ -21,6 +21,8 @@ from . import VERSION
 from .data import digest, load, pilot_items
 from .prompts import render
 from .runtime import HF, VLLM, MODEL_REVISION, memory, replay_prompt, sampled_embeddings
+from .budget import POLICY, FORCE_ANSWER
+from .references import load_references
 
 
 def utc():
@@ -75,7 +77,9 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--smoke',action='store_true')
     parser.add_argument('--steps',type=int,default=20)
-    parser.add_argument('--max-new-tokens',type=int,default=4096)
+    parser.add_argument('--thinking-budget','--max-new-tokens',dest='max_new_tokens',type=int,default=4096,
+                        help='Thinking-stage generated-token budget per text agent; legacy flag is an alias')
+    parser.add_argument('--max-answer-tokens',type=int,default=1024)
     parser.add_argument('--max-model-len',type=int,default=32768)
     parser.add_argument('--gpu-fraction',type=float,default=.45)
     parser.add_argument('--budget-gib',type=float,default=26)
@@ -84,7 +88,7 @@ def main():
     parser.add_argument('--pilot-per-benchmark',type=int,choices=(0,1,2,3),default=0)
     parser.add_argument('--methods',nargs='+',choices=('baseline','text_mas','latent_pair'),default=['baseline','text_mas','latent_pair'])
     args=parser.parse_args()
-    if args.steps<=0 or args.max_new_tokens<=0 or not 0<args.gpu_fraction<1:
+    if args.steps<=0 or args.max_new_tokens<=0 or args.max_answer_tokens<=0 or not 0<args.gpu_fraction<1:
         parser.error('Positive steps/token budget and GPU fraction in (0,1) required')
     if args.backend=='vllm' and args.conditioning=='kv':
         parser.error('vLLM requires replay; native HF KV is not a vLLM input')
@@ -95,14 +99,20 @@ def main():
     if not args.smoke:
         from .readiness import require_ready
         require_ready()
+        if args.backend=='hf':
+            from .readiness import RECEIPT
+            receipt=json.loads(RECEIPT.read_text(encoding='utf-8'))
+            if 'hf' not in receipt.get('validated_backends',['hf','vllm']):
+                parser.error('Historical smoke reuse validates the new vLLM target only. Run ready before a new HF full run.')
         if args.backend=='vllm':
             from .tune import require_tuned
             require_tuned(args.engine_mode,args.prefill_tokens)
-        if (args.steps,args.max_new_tokens,args.max_model_len,args.gpu_fraction,args.budget_gib)!=(20,4096,32768,.45,26):
-            parser.error('Full readiness covers only the tested default profile: 20 steps, 4096 tokens, 32768 context, .45 fraction, 26 GiB')
+        if (args.steps,args.max_new_tokens,args.max_answer_tokens,args.max_model_len,args.gpu_fraction,args.budget_gib)!=(20,4096,1024,32768,.45,26):
+            parser.error('Full readiness covers only: 20 steps, 4096 thinking + 1024 answer tokens, 32768 context, .45 fraction, 26 GiB')
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise RuntimeError('CUDA with BF16 support is required; no CPU fallback')
     items,suite_hash=load(args.suite,args.smoke)
+    references,reference_hash=load_references(args.suite)
     items=pilot_items(items,args.pilot_per_benchmark)
     if not args.smoke:
         _,validated_hash=load(Path('data/mixed600-v1.json'))
@@ -115,7 +125,8 @@ def main():
                   model='Qwen/Qwen3-4B',model_revision=MODEL_REVISION,prompt_version='roles-v1',dtype='bfloat16',
                   representation_dtype='float32',temperature=.6,top_p=.95,top_k_disabled=True,
                   latent_transfer='native-layer-kv' if args.conditioning=='kv' else 'upstream-vllm-user-embedding-insertion',
-                  prefix_caching=False,batch_size=1,scoring='pending_manual')
+                  prefix_caching=False,batch_size=1,scoring='pending_manual',reference_hash=reference_hash,
+                  generation_policy=POLICY,thinking_budget=args.max_new_tokens,answer_budget=args.max_answer_tokens)
     mp=args.output/'manifest.json'
     if mp.exists() and json.loads(mp.read_text(encoding='utf-8'))!=manifest:
         raise RuntimeError('Settings/code differ: use a new output folder')
@@ -147,10 +158,13 @@ def main():
         if estimated>args.budget_gib*2**30:
             raise RuntimeError('HF reserved + vLLM reservation exceeds budget; lower --gpu-fraction in a new run')
     backend=hf if args.backend=='hf' else VLLM(snapshot,args.max_model_len,args.gpu_fraction,args.engine_mode,args.prefill_tokens)
+    if args.backend=='vllm': backend.embed=hf.embed
     append(args.output/'sessions.jsonl',dict(session=session,phase='model_initialized',utc=utc(),initialization_seconds=time.perf_counter()-initialization_started))
     warm=dict(id='warmup',benchmark='cruxeval_o',question='def f(x): return x + 1\nCall arguments: 1')
     print('[2/4] Unscored warmup (excluded from question timings)',flush=True)
     backend.text(render(hf.tokenizer,warm,'baseline'),123,8)
+    bridge_tokens=len(hf.ids(FORCE_ANSWER))
+    print(f'Policy: {args.max_new_tokens} thinking + {args.max_answer_tokens} answer tokens per text agent; forced transition recorded.',flush=True)
     vector_root=args.output/'representations'
     vector_root.mkdir(exist_ok=True)
     print('[3/4] Running; completed records resume by question and condition',flush=True)
@@ -183,10 +197,12 @@ def main():
                             torch.cuda.reset_peak_memory_stats()
                             direct=condition=='latent_mas_direct'
                             prompt=render(hf.tokenizer,item,'solver',direct=direct)
-                            context_guard(hf,prompt,args.max_new_tokens,args.max_model_len,prefix.shape[1])
+                            budget=args.max_answer_tokens+(0 if direct else args.max_new_tokens+bridge_tokens)
+                            context_guard(hf,prompt,budget,args.max_model_len,prefix.shape[1])
                             embeds=replay_prompt(hf,prefix,prompt) if args.conditioning=='replay' else None
                             call=backend.text(prompt,request_seed(item['id'],condition,'solver'),args.max_new_tokens,
-                                              past=past if args.conditioning=='kv' else None,embeds=embeds)
+                                              past=past if args.conditioning=='kv' else None,embeds=embeds,
+                                              answer_limit=args.max_answer_tokens,thinking=not direct)
                             del embeds
                             record=dict(condition=condition,agents=prep_agents+[dict(role='solver',prompt=prompt,thinking_enabled=not direct,
                                         start_utc=final_start_utc,end_utc=utc(),**call)],preparation_memory=preparation_memory,
@@ -195,6 +211,7 @@ def main():
                                         final_stage_seconds=time.perf_counter()-final_started,representation_file=vector_file,
                                         representation_io_seconds=io_seconds,generated_tokens=call['generated_tokens'])
                             record.update(item_id=item['id'],benchmark=item['benchmark'],group=item['group'],gold=item['gold'],question=item['question'],
+                                          verified_gold=references[item['id']],reference_hash=reference_hash,
                                           session=session,start_utc=start_utc,end_utc=utc(),memory=memory(),correct=None,evaluation_status='pending_manual')
                             append(results,record); done.add((item['id'],condition))
                             print(f'  {index}/{len(items)} {condition}: {record["elapsed_sec"]:.2f}s, {call["generated_tokens"]} tokens',flush=True)
@@ -206,9 +223,9 @@ def main():
                         roles=['baseline'] if method=='baseline' else ['planner','critic','refiner','solver']
                         for role in roles:
                             prompt=render(hf.tokenizer,item,role,context)
-                            context_guard(hf,prompt,args.max_new_tokens,args.max_model_len)
+                            context_guard(hf,prompt,args.max_new_tokens+args.max_answer_tokens+bridge_tokens,args.max_model_len)
                             tick=utc()
-                            call=backend.text(prompt,request_seed(item['id'],method,role),args.max_new_tokens)
+                            call=backend.text(prompt,request_seed(item['id'],method,role),args.max_new_tokens,answer_limit=args.max_answer_tokens)
                             positions,values=sampled_embeddings(hf,call['output_ids'],request_seed(item['id'],method,role))
                             sampled[role+'_positions']=positions; sampled[role+'_input_embeddings']=values
                             agents.append(dict(role=role,prompt=prompt,thinking_enabled=True,start_utc=tick,end_utc=utc(),memory=memory(),**call))
@@ -217,6 +234,7 @@ def main():
                         vf=f'{key}-{method}.npz'
                         io=save_vectors(vector_root/vf,sampled)
                         record=dict(item_id=item['id'],benchmark=item['benchmark'],group=item['group'],gold=item['gold'],question=item['question'],
+                                    verified_gold=references[item['id']],reference_hash=reference_hash,
                                     condition=method,agents=agents,elapsed_sec=elapsed,generated_tokens=sum(a['generated_tokens'] for a in agents),
                                     representation_file=vf,representation_io_seconds=io,session=session,start_utc=start_utc,end_utc=utc(),
                                     memory=memory(),correct=None,evaluation_status='pending_manual')
@@ -229,4 +247,8 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    from .runtime import close_engines
+    try:
+        main()
+    finally:
+        close_engines()

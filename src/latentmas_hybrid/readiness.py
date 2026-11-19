@@ -24,7 +24,7 @@ def file_hash(path):
 def fingerprint():
     packages={name:importlib.metadata.version(name) for name in ('torch','vllm','transformers','numpy','datasets','psutil','matplotlib','safetensors','huggingface-hub')}
     gpu=subprocess.check_output(['nvidia-smi','--query-gpu=uuid,driver_version,name,memory.total','--format=csv,noheader,nounits'],text=True).strip()
-    files=list((ROOT/'src/latentmas_hybrid').glob('*.py'))+[ROOT/'requirements-wsl.txt',ROOT/'scripts/run_mixed_wsl.sh',ROOT/'scripts/check_wsl_ready.py',ROOT/'data/mixed600-v1.json']
+    files=list((ROOT/'src/latentmas_hybrid').glob('*.py'))+[ROOT/'requirements-wsl.txt',ROOT/'scripts/run_mixed_wsl.sh',ROOT/'scripts/check_wsl_ready.py',ROOT/'data/mixed600-v1.json',ROOT/'data/mixed600-v1-answers.json']
     code={str(p.relative_to(ROOT)):file_hash(p) for p in files}
     upstream=ROOT/'external/LatentMAS'
     pin=subprocess.check_output(['git','-c',f'safe.directory={upstream.as_posix()}','-C',str(upstream),'rev-parse','HEAD'],text=True).strip()

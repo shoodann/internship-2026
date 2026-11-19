@@ -18,6 +18,13 @@ def analyze(root):
                           mean_seconds=float(np.mean([r['elapsed_sec'] for r in values])),
                           median_seconds=float(np.median([r['elapsed_sec'] for r in values])),
                           mean_tokens=float(np.mean([r['generated_tokens'] for r in values])))
+        calls=[a for r in values for a in r['agents'] if 'output_ids' in a]
+        if calls and all('thinking_generated_tokens' in a for a in calls):
+            report[name].update(thinking_tokens=sum(a['thinking_generated_tokens'] for a in calls),
+                                answer_tokens=sum(a['answer_generated_tokens'] for a in calls),
+                                forced_transitions=sum(a['forced_thinking_close'] for a in calls),
+                                final_answer_limits=sum(r['agents'][-1]['hit_token_limit'] for r in values),
+                                total_prefill_tokens_processed=sum(a['prefill_tokens_processed'] for a in calls))
     (root/'cost-summary.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     import matplotlib
     matplotlib.use('Agg')

@@ -8,11 +8,13 @@ from pathlib import Path
 import numpy as np
 
 from .data import load, pilot_items
+from .references import load_references
 
 
 def check(root):
     manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
     config=manifest['settings']
+    references,reference_hash=load_references(Path(config['suite']))
     items,_=load(Path(config['suite']),config['smoke'])
     items=pilot_items(items,config.get('pilot_per_benchmark',0))
     rows=[json.loads(x) for x in (root/'results.jsonl').read_text(encoding='utf-8').splitlines()]
@@ -27,6 +29,9 @@ def check(root):
         original=source[row['item_id']]
         if any(row[k]!=original[k] for k in ('question','gold','benchmark','group')):
             raise ValueError('Question/gold differs from frozen suite')
+        if 'reference_hash' in manifest:
+            if (row.get('verified_gold')!=references[row['item_id']] or row.get('reference_hash')!=reference_hash or
+                manifest['reference_hash']!=reference_hash): raise ValueError('Verified answer key differs')
         if not math.isfinite(row['elapsed_sec']) or row['elapsed_sec']<=0:
             raise ValueError('Invalid time')
         file=root/'representations'/row['representation_file']
@@ -40,6 +45,13 @@ def check(root):
                     not 0<=agent['ttft_sec']<=agent['seconds']):
                     raise ValueError('Missing exact token count or TTFT')
                 if agent['hit_token_limit']: print(f'WARN token limit: {row["item_id"]}/{agent["role"]}')
+                if manifest.get('generation_policy')=='thinking-budget-v1':
+                    n=agent['thinking_generated_tokens']; m=agent['answer_generated_tokens']
+                    if not (0<=n<=config['max_new_tokens'] and 0<=m<=config['max_answer_tokens'] and n+m==len(agent['output_ids'])):
+                        raise ValueError('Thinking/answer accounting differs')
+                    if agent['forced_thinking_close']!=agent['thinking_budget_exhausted']:
+                        raise ValueError('Missing forced-transition provenance')
+                    if agent['thinking_budget_exhausted']: print(f'INFO forced answer transition: {row["item_id"]}/{agent["role"]}')
         if row['condition'].startswith('latent'):
             if [a['role'] for a in row['agents']]!=['planner','critic','refiner','solver']:
                 raise ValueError('Wrong latent role chain')

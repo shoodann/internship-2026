@@ -25,8 +25,10 @@ def replay(root):
                 for agent in row['agents']:
                     positions=sample[agent['role']+'_positions']
                     prompt=hf.ids(agent['prompt'])
-                    full=prompt+agent['output_ids']
-                    wanted={len(prompt)+int(v):i for i,v in enumerate(positions)}
+                    boundary=agent.get('thinking_generated_tokens',len(agent['output_ids']))
+                    injected=agent.get('continuation_injected_ids',[])
+                    full=prompt+agent['output_ids'][:boundary]+injected+agent['output_ids'][boundary:]
+                    wanted={len(prompt)+int(v)+(len(injected) if int(v)>=boundary else 0):i for i,v in enumerate(positions)}
                     states=torch.empty((len(positions),hf.model.config.hidden_size),dtype=torch.float32)
                     past=None
                     for start in range(0,len(full),256):

@@ -33,6 +33,10 @@ class RuntimeTests(unittest.TestCase):
                 return [types.SimpleNamespace(request_id='1',outputs=[output],finished=self.n==2,prompt_token_ids=[1])]
         provider=VLLM.__new__(VLLM)
         provider.engine=Engine(); provider.request=0
+        def add_request(*args):
+            provider.engine.add_request(*args)
+            return '1'
+        provider.llm=types.SimpleNamespace(_add_request=add_request)
         fake=types.ModuleType('vllm'); fake.SamplingParams=lambda **kw:kw
         with patch.dict(sys.modules,{'vllm':fake}): result=provider.text('prompt',42,2)
         self.assertEqual(result['generated_tokens'],2)
@@ -43,6 +47,7 @@ class RuntimeTests(unittest.TestCase):
         class Model:
             generation_config=types.SimpleNamespace(eos_token_id=2)
             def generate(self,**kwargs):
+                self.mask=kwargs['attention_mask']
                 kwargs['past_key_values'][0][0].fill_(99)
                 kwargs['streamer'].put(torch.tensor([1]))
                 kwargs['streamer'].put(torch.tensor([2]))
@@ -59,6 +64,19 @@ class RuntimeTests(unittest.TestCase):
             result=hf.text('prompt',42,2,past=cache)
         self.assertEqual(cache[0][0].sum().item(),0)
         self.assertEqual(result['output_ids'],[2])
+        self.assertEqual(hf.model.mask.tolist(),[[1,1,1,1]])
+
+    def test_close_owned_engine_once(self):
+        calls=[]
+        provider=VLLM.__new__(VLLM)
+        provider.closed=False
+        provider.llm=types.SimpleNamespace(collective_rpc=lambda *a,**kw:calls.append('worker'))
+        provider.engine=types.SimpleNamespace(engine_core=types.SimpleNamespace(shutdown=lambda:calls.append('core')))
+        module=types.ModuleType('vllm.distributed.parallel_state')
+        module.cleanup_dist_env_and_memory=lambda:calls.append('parent')
+        with patch.dict(sys.modules,{'vllm.distributed.parallel_state':module}):
+            provider.close(); provider.close()
+        self.assertEqual(calls,['worker','core','parent'])
 
 
 if __name__=='__main__': unittest.main()

@@ -16,6 +16,13 @@ fi
 case "${1:-check}" in
     check) "$python_bin" scripts/check_wsl_ready.py ;;
     ready) "$python_bin" scripts/check_wsl_ready.py --gpu-smoke ;;
+    performance)
+        if [[ -z "${2:-}" ]]; then
+            echo 'Usage: bash scripts/mixed_wsl.sh performance experiments/readiness/PREVIOUS_SESSION'
+            exit 2
+        fi
+        "$python_bin" scripts/check_wsl_ready.py --reuse-smoke "$2"
+        ;;
     full) bash scripts/run_mixed_wsl.sh full vllm replay ;;
-    *) echo 'Usage: bash scripts/mixed_wsl.sh check|ready|full'; exit 2 ;;
+    *) echo 'Usage: bash scripts/mixed_wsl.sh check|ready|performance PREVIOUS_SESSION|full'; exit 2 ;;
 esac
