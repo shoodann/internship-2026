@@ -145,6 +145,10 @@ def main():
                 try:
                     if method=='latent_pair':
                         past,prefix,prep_agents,prep_seconds,prep_id=hf.prepare(item,args.steps)
+                        preparation_memory=memory()
+                        previous=next((r for r in existing if r['item_id']==item['id'] and r['condition'].startswith('latent')),None)
+                        if previous and previous['preparation_id']!=prep_id:
+                            raise RuntimeError('Resumed latent preparation differs; keep old records and use a new run')
                         vectors={name:torch.cat([v[i] for v in hf.vectors]).numpy() for i,name in enumerate(('raw_hidden','matrix_output','aligned'))}
                         vectors['role_index']=np.repeat(np.arange(3),args.steps)
                         vectors['step_index']=np.tile(np.arange(1,args.steps+1),3)
@@ -154,6 +158,8 @@ def main():
                         for condition in conditions:
                             if (item['id'],condition) in done: continue
                             final_started=time.perf_counter()
+                            final_start_utc=utc()
+                            torch.cuda.reset_peak_memory_stats()
                             direct=condition=='latent_mas_direct'
                             prompt=render(hf.tokenizer,item,'solver',direct=direct)
                             context_guard(hf,prompt,args.max_new_tokens,args.max_model_len,prefix.shape[1])
@@ -161,7 +167,8 @@ def main():
                             call=backend.text(prompt,request_seed(item['id'],condition,'solver'),args.max_new_tokens,
                                               past=past if args.conditioning=='kv' else None,embeds=embeds)
                             del embeds
-                            record=dict(condition=condition,agents=prep_agents+[dict(role='solver',prompt=prompt,thinking_enabled=not direct,**call)],
+                            record=dict(condition=condition,agents=prep_agents+[dict(role='solver',prompt=prompt,thinking_enabled=not direct,
+                                        start_utc=final_start_utc,end_utc=utc(),**call)],preparation_memory=preparation_memory,
                                         preparation_id=prep_id,preparation_seconds=prep_seconds,
                                         elapsed_sec=prep_seconds+time.perf_counter()-final_started,
                                         final_stage_seconds=time.perf_counter()-final_started,representation_file=vector_file,

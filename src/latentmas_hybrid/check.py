@@ -41,8 +41,13 @@ def check(root):
             if row['agents'][-1]['thinking_enabled']!=(row['condition']=='latent_mas'):
                 raise ValueError('Wrong final thinking policy')
             peer=next((r for r in rows if r['item_id']==row['item_id'] and r['condition']!=row['condition'] and r['condition'].startswith('latent')),None)
-            if peer and (peer['preparation_id']!=row['preparation_id'] or peer['agents'][:3]!=row['agents'][:3]):
-                raise ValueError('Latent preparation differs across solvers')
+            if peer:
+                if peer['preparation_id']!=row['preparation_id']:
+                    raise ValueError('Latent preparation differs across solvers')
+                fields=('role','prompt','input_ids','latent_steps')
+                for left,right in zip(peer['agents'][:3],row['agents'][:3]):
+                    if any(left[k]!=right[k] for k in fields):
+                        raise ValueError('Latent prompt/budget differs across solvers')
     print(f'PASS: {len(items)} questions, {len(conditions)} conditions, {len(rows)} records. Answers still need grading.')
 
 

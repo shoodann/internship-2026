@@ -5,6 +5,7 @@ import hashlib
 import importlib
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -69,9 +70,11 @@ class HF:
             self.replay.append(self.embed(ids).cpu())
             sync()
             before, tick = memory(), time.perf_counter()
+            start_utc=datetime.now(timezone.utc).isoformat()
             past = self.wrapper.generate_latent_batch(torch.tensor([ids],device='cuda:0'), latent_steps=steps, past_key_values=past)
             sync()
             agents.append(dict(role=role,prompt=prompt,input_ids=ids,latent_steps=steps,
+                               start_utc=start_utc,end_utc=datetime.now(timezone.utc).isoformat(),
                                seconds=time.perf_counter()-tick,memory_before=before,memory_after=memory()))
         prefix = torch.cat(self.replay,dim=1).contiguous()
         sync()
