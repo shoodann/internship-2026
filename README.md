@@ -1,67 +1,73 @@
-# RTX 5090: WSL / vLLM karma benchmark
+# RTX 5090 / WSL — karma benchmark
 
-Güncel deney **main** dalında: Qwen3-4B; CRUXEval-O, ZebraLogicBench ve GT Bench'ten 200'er soru. WSL zaten mevcut; yeniden kurulum gerekmiyor. Windows `.venv-cuda` bu akışta kullanılmaz.
+Ana deney: Qwen3-4B BF16, CRUXEval-O + ZebraLogic + GT Bench, 200'er soru (600 toplam).
 
-## 1. WSL terminalinde repo klasörünü aç ve güncelle
+## Güncel yöntem
+
+| Koşul | Motor | Aktarım |
+|---|---|---|
+| Baseline | vLLM | Tek ajan, planla/kontrol et/iyileştir/cevapla |
+| TextMAS | vLLM | Planner → Critic → Refiner → Solver, metin |
+| LatentMAS ON | HF | Native katman KV; son solver thinking açık |
+| LatentMAS Direct | HF | Aynı native KV hazırlığı; son solver thinking kapalı |
+
+Latent planner/critic/refiner ajan başına 30, toplam 90 adım kullanır. İki final aynı hazırlığı paylaşır; cache her final için izole edilir. Metin ajanlarında 4096 thinking +1024 cevap, direct finalde yalnız 1024 cevap tokenı. HF latent son solver da HF'de kalır; vLLM'ye KV veya embedding taşınmaz. Bölümler ayrı süreçlerde, sırayla çalışır. vLLM text bölümünde temsil örneklemek için HF ağırlık kopyası hâlâ bellektedir; saf vLLM bellek maliyeti değildir.
+
+Bu düzen native-KV mekanizmasını korur. HF ve vLLM farklı motorlar olduğu için yöntemler arasındaki süre farkı yalnız iletişim biçiminin etkisi diye sunulamaz. Eski embedding-replay sonuçları ayrı deneydir; silinmez, native-KV sonuçlarıyla birleştirilmez.
+
+## Kurulum / kontrol
+
+WSL mevcut olmalı. Mevcut Linux ortamını kontrol et:
 
 ```bash
-git status --short
 git switch main
 git pull --ff-only origin main
-```
-
-Yerel değişiklik/hata varsa reset veya force kullanma; çıktıyı paylaş.
-
-## 2. Mevcut ortamı kontrol et
-
-```bash
 bash scripts/mixed_wsl.sh check
 ```
 
-`.venv-wsl` varsa otomatik seçilir. Kontrol her adım için **PASS/FAIL, hata ve FIX önerisi** yazar. Eksik paket/model/kurulum adımını gösterilen FIX ile düzelt; sonra aynı komutu tekrar çalıştır. Otomatik sudo, sürücü kurulumu veya ortam silme yok.
+Her kontrol PASS/FAIL ve FIX yönlendirmesi basar. `.venv-wsl` varsa otomatik seçilir. Eksikleri belirtilen komutlarla düzelt. Sistem sürücüsü veya WSL otomatik kurulmaz. Bağımlılıklar `requirements-wsl.txt` içindedir; eski Windows ortamını kullanma.
 
-## 3. Gerçek GPU kontrolleri
+## GPU doğrulaması
 
-Ön kontroller geçtikten sonra:
+Eski üç smoke kaydı mevcutsa:
+
+```bash
+unset VLLM_ALLOW_INSECURE_SERIALIZATION
+bash scripts/mixed_wsl.sh performance experiments/readiness/20261119T100100Z-8040
+```
+
+Bu komut eski kayıtları tarihsel olarak doğrular; **güncel 30-adımlık HF/native-KV latent çifti için 9 soruluk yeni GPU smoke** yapar. Ardından vLLM performans taraması yalnız baseline/TextMAS için çalışır: dört profil × iki tekrar × üç soru, kazanan dokuz soruda doğrulanır. Eski replay başarısı native-KV doğrulaması yerine geçmez. Performans taraması kesilirse yeniden başlar, kaldığı yerden devam etmez.
+
+Eski kayıtlar yoksa:
 
 ```bash
 bash scripts/mixed_wsl.sh ready
 ```
 
-Bu tek komut ortamı, HF/KV, HF/replay ve vLLM/replay yollarını test eder; ardından CUDA Graph açık/kapalı × prefill2048/4096 performans taramasını yapar. Aynı üç smoke sorusunda iki tekrar sonrası en hızlı geçerli ayar dokuz smoke sorusunda yeniden doğrulanır. Token/TTFT, aktivasyonlar, ortak hazırlık ve GPU telemetrisi kontrol edilir. Sonunda seçilen flag'ler ve full komutu yazdırılır. Ayrı test komutları çalıştırman gerekmez. Log/takip yolları terminalde gösterilir; zaman alabilir.
+Bu kapsamlı yol ayrıca tanısal HF/replay ve vLLM/replay smoke'larını da çalıştırır; bunlar ana full'ün latent aktarım yolu değildir. Sonuçta READY bekle; alt koşunun `[4/4]` mesajı yeterli değil.
 
-### Önceki üç smoke bittiyse: yalnız kalan performans testi
-
-19 Kasım oturumundaki tamamlanmış sonuçları koruyarak devam etmek için:
-
-```bash
-bash scripts/mixed_wsl.sh performance experiments/readiness/20261119T100100Z-8040
-```
-
-Serialization hatası için daha önce `VLLM_ALLOW_INSECURE_SERIALIZATION=1` eklediysen önce `unset VLLM_ALLOW_INSECURE_SERIALIZATION` çalıştır. Kapanış temizliği artık fonksiyon yerine isimli worker RPC kullanıyor. Ayrıntılar: [WSL hata ve darboğaz incelemesi](WSL_DIAGNOSTICS_20261119.md).
-
-Bu yol önce ucuz ortam kontrollerini, eski kayıtların bütünlüğünü, aynı model/soru/bütçeleri ve güncel prompt'larla eşleşmesini denetler. Eski üç uzun GPU smoke'u tekrarlamaz; ardından **güncel kodla** performans pilotlarını ve kazananın dokuz soruluk doğrulamasını çalıştırır. Eksik/uyumsuz kayıt varsa FAIL verir. Eski koşular yeni HF kodunun GPU doğrulaması sayılmaz; bu devam yolu yalnız yeni vLLM full koşusuna izin verir. Yeni HF full karşılaştırması için `ready` kullan.
-
-Önceki ölçümler ve sınırlamaları: [19 Kasım smoke raporu](READINESS_RESULTS_20261119.md). ZebraLogic'in eski donmuş `gold` alanı boş şablondur; doğru, yayımlanmış anahtar `data/mixed600-v1-answers.json` içinde ayrı tutulur. 609 sorunun tamamı için ID/soru eşleşmesi ve hash denetlenir; yeni kayıtların `verified_gold` alanı kullanılır. Eski sonuç dosyaları değiştirilmez.
-
-Güncel üretim politikası: metin üreten her thinking ajanına **4096 düşünme + 1024 cevap tokenı**. Model `</think>` üretirse erken cevaba geçilir; düşünme bütçesi dolarsa Qwen'in resmî örneğindeki “I have to give the solution … now” yönlendirmesi ve `</think>` eklenip cevap aşaması başlatılır. Baseline, TextMAS'ın dört ajanı ve LatentMAS final solver'ı thinking açıktır. Dördüncü ablasyonun latent-direct solver'ı thinking kapalıdır ve yalnız 1024 cevap tokenı kullanır; latent hazırlık iki final arasında ortaktır. Latent ara ajanlar hâlâ 30'ar adımdır. Bu politika eski toplam-4096 koşusundan farklıdır; performans pilotu yeni politikayı baştan sınar.
-
-## 4. Yalnız READY aldıktan sonra full
+## Full
 
 ```bash
 bash scripts/mixed_wsl.sh full
 ```
 
-Full, güncel GPU kontrolü ve performans profili olmadan başlamaz; seçilmiş `--engine-mode` ve `--prefill-tokens` flag'lerini otomatik kullanır ve çıktı klasörüne profil adını ekler. Kod/ortam veya doğrulanmış kayıtlar değişirse yeniden `ready` gerekir. Kesintide aynı full komutunu kullan; tamamlanan sonuçlar korunur. Altyapı PASS'i cevap doğruluğu veya her soruda en yüksek hız garantisi değildir.
+Önce vLLM baseline/TextMAS, sonra ayrı süreçte HF/native-KV latent ON/OFF çalışır. İlk bölüm kapanmadan ikinci açılmaz. 600 soru ×4 =2400 cevap. Seçilmiş vLLM profilini otomatik kullanır. Aynı full komutuyla kesinti sonrası tamamlanmış kayıtlar atlanır; değişen kod/ayar eski klasöre resume edilmez.
 
-## Ayrıntılar
+İki çıktı klasörü oluşturulur:
 
-Güncel latent bütçesi **ajan başına 30**, planner/critic/refiner toplam **90 adım**. ON/OFF solver aynı hazırlığı paylaşır. Eski 20-adımlık sonuçlar korunur; yeni klasör adı `s30` içerir. Tarihsel smoke denetimindeki 20 değeri eski kayıtları doğrulamak içindir; güncel pilot/full 30 kullanır. Bu değişiklik eski READY'yi geçersiz kılar; full öncesi aynı `performance` komutunu çalıştırıp READY bekle. Adım artışının doğruluğu artırdığı henüz ölçülmedi.
+- `experiments/mixed600-v1-vllm-text-full-PROFIL-s30-think4096-answer1024`
+- `experiments/mixed600-v1-hf-kv-latent-full-s30-think4096-answer1024`
 
-19 Kasım tamamlanan taramada CUDA Graph + prefill2048 seçildi. [Performans ve cevap raporu](PERFORMANCE_RESULTS_20261119.md). Yeni baseline sistemi kısa bir planla→kontrol et→iyileştir→cevapla talimatı içerir (`roles-v2-structured-baseline`); thinking açık kalır. Eski sonuçlar eski prompt'a aittir. Bu prompt değişikliği eski READY'yi geçersiz kılar; yukarıdaki `performance` komutuyla güncel pilotu doğrulamadan yeni full başlamaz.
+İkisini birlikte paylaş. Sonuçlar otomatik kaydedilir, otomatik push yok. Model/venv/cache'i Git'e ekleme. Native HF yolu için yeni GPU doğrulaması geçmeden full açılmaz; eski READY değişen kodla geçersizdir.
 
-- [WSL kurulum, FAIL çözümleri ve test kapsamı](WSL_MIXED_README.md)
-- [Performans incelemesi ve plan](PERFORMANCE_REVIEW_README.md)
-- [Arşiv: eski Windows/8B talimatları](LEGACY_WINDOWS_8B.md) — yeni deneyde kullanma.
+## Ölçümler ve belgeler
 
-CPU regresyon testleri geçmiştir. Yeni runtime düzeltmeleri ve performans ayarları hedef RTX5090/WSL üzerinde yukarıdaki komutla doğrulanmalıdır; henüz performans READY iddiası yoktur.
+Her bölüm manifest, soru/ajan cevapları, gerçek token ID'leri, thinking/answer bütçeleri, zorunlu geçiş, TTFT, süreler, GPU telemetrisi ve FP32 temsiller kaydeder. Yayımlanmış cevap anahtarı `data/mixed600-v1-answers.json`; yeni kayıtlarda `verified_gold`. Cevaplar model prompt'una verilmez. Accuracy ayrıca değerlendirilir.
+
+- [Son tamamlanan replay performans deneyi](PERFORMANCE_RESULTS_20261119.md) — yeni native-KV düzeninin sonucu değildir.
+- [WSL serialization ve darboğaz incelemesi](WSL_DIAGNOSTICS_20261119.md)
+- [Ayrıntılı önceki hibrit/replay protokolü](WSL_MIXED_README.md) — tarihsel ve tanısal ayrıntılar.
+- [Performans inceleme planı](PERFORMANCE_REVIEW_README.md)
+
+58 CPU testi geçti. Yeni split full ve named-worker kapanışı bu makinede GPU üzerinde çalıştırılmadı; yukarıdaki GPU doğrulaması gerekir.

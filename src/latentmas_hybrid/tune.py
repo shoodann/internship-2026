@@ -85,12 +85,12 @@ def tune():
     for mode,prefill in PROFILES:
         profile=dict(engine_mode=mode,prefill_tokens=prefill,passed=False)
         measurements=[]; paths=[]
-        print(f'PROFILE {mode}, prefill={prefill}; 2 repeats, same 3 held-out questions and four conditions',flush=True)
+        print(f'PROFILE {mode}, prefill={prefill}; 2 repeats, same 3 held-out questions; baseline and TextMAS only',flush=True)
         try:
             for repetition in range(2):
                 path=root/f'{mode}-p{prefill}-r{repetition+1}'
                 execute([sys.executable,'-u','-m','latentmas_hybrid.run','--backend','vllm','--conditioning','replay',
-                         '--smoke','--pilot-per-benchmark','1','--engine-mode',mode,'--prefill-tokens',str(prefill),
+                         '--methods','baseline','text_mas','--smoke','--pilot-per-benchmark','1','--engine-mode',mode,'--prefill-tokens',str(prefill),
                          '--output',str(path)],root/f'{mode}-p{prefill}-r{repetition+1}.log')
                 measurements.append(measure(path)); paths.append(path)
             if reference is None: reference=measurements
@@ -122,18 +122,18 @@ def tune():
             validation=root/f'validate-{mode}-p{prefill}'
             print(f'Validating winner on all 9 held-out smoke questions: {mode}/p{prefill}',flush=True)
             execute([sys.executable,'-u','-m','latentmas_hybrid.run','--backend','vllm','--conditioning','replay','--smoke',
-                     '--engine-mode',mode,'--prefill-tokens',str(prefill),'--output',str(validation)],root/f'validate-{mode}-p{prefill}.log')
+                     '--methods','baseline','text_mas','--engine-mode',mode,'--prefill-tokens',str(prefill),'--output',str(validation)],root/f'validate-{mode}-p{prefill}.log')
             validated=measure(validation)
             if any(validated['preparations'].get(k)!=v for k,v in reference[0]['preparations'].items()):
                 raise ValueError('Nine-question validation changed the shared latent preparation')
             paths=paths_by_profile[(mode,prefill)]+[validation]
             info=dict(passed=True,fingerprint=fingerprint(),engine_mode=mode,prefill_tokens=prefill,
                       ranking=candidates,artifacts=artifact_hashes(paths),session=str(root),
-                      policy='Fastest measured median over two 3-question/four-condition pilots; errors, empty finals, >26GiB telemetry and excess final-limit counts excluded; winner validated on 9 questions. No accuracy guarantee.')
+                      policy='Fastest measured median over two 3-question baseline/TextMAS pilots; errors, empty finals, >26GiB telemetry and excess final-limit counts excluded; winner validated on 9 questions. Latent conditions use HF/native-KV separately. No accuracy guarantee.')
             temp=SELECTED.with_suffix('.tmp'); temp.write_text(json.dumps(info,indent=2),encoding='utf-8'); temp.replace(SELECTED)
             print(f'PERFORMANCE READY: --engine-mode {mode} --prefill-tokens {prefill}',flush=True)
             print('Next: bash scripts/mixed_wsl.sh full',flush=True)
-            print(f'Explicit full: python -m latentmas_hybrid.run --backend vllm --conditioning replay --engine-mode {mode} --prefill-tokens {prefill} --output experiments/mixed600-vllm-{mode}-p{prefill}-full',flush=True)
+            print('Full uses vLLM for baseline/TextMAS and a separate HF/native-KV process for both latent finals.',flush=True)
             print('Output agreement and token totals are reported; accuracy is NOT validated. Best observed setting, not universal fastest.',flush=True)
             return
         except Exception as exc:

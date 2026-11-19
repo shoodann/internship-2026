@@ -183,6 +183,17 @@ def main():
                      f'Inspect {log}. For OOM close other GPU jobs and send the log; for embedding/kernel errors send the traceback. No full run until this passes.')
             if not ok: break
         passed=all(x['status']=='PASS' for x in checks) and len(paths)==3
+        native_paths=[]
+        if passed and args.reuse_smoke:
+            def native_smoke():
+                output=target/'hf-kv-current'
+                log=target/'hf-kv-current.log'
+                print(f'Current 30-step native HF KV smoke: tail -f {log}',flush=True)
+                command([sys.executable,'-u','-m','latentmas_hybrid.run','--backend','hf','--conditioning','kv',
+                         '--methods','latent_pair','--smoke','--output',str(output)],log,timeout=21600)
+                check_run(output)
+                native_paths.append(output)
+            passed=check('Current native HF KV latent pair',native_smoke,'Inspect hf-kv-current.log; native KV validation is required before full.')
         if passed:
             from latentmas_hybrid.compare import compare
             def compare_smokes():
@@ -196,9 +207,9 @@ def main():
             passed=all(x['status']=='PASS' for x in checks)
         if passed:
             def certify():
-                info=dict(passed=True,created_utc=datetime.now(timezone.utc).isoformat(),fingerprint=fingerprint(),artifacts=artifact_hashes(paths),
+                info=dict(passed=True,created_utc=datetime.now(timezone.utc).isoformat(),fingerprint=fingerprint(),artifacts=artifact_hashes(paths+native_paths),
                           historical_smokes=str(args.reuse_smoke) if args.reuse_smoke else None,
-                          validated_backends=['vllm'] if args.reuse_smoke else ['hf','vllm'])
+                          validated_backends=['hf','vllm'])
                 temp=RECEIPT.with_suffix('.tmp'); temp.write_text(json.dumps(info,indent=2),encoding='utf-8'); temp.replace(RECEIPT)
             passed=check('Smoke artifact and telemetry receipt',certify,'Inspect the GPU telemetry and saved artifacts in the readiness session; rerun --gpu-smoke after fixing the reported issue.')
         if passed:

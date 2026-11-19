@@ -1,3 +1,5 @@
+> **Güncelleme — ana akış değişti:** Latent hazırlık ve iki son solver HF/native-KV; yalnız baseline/TextMAS vLLM kullanır. Güncel kurulum/full komutları ve kayıt yolları [README](README.md) içindedir. Aşağıdaki replay aktarım açıklamaları önceki deney ve tanısal yolları belgeler; ana latent full yolu değildir. Tarihsel smoke yeniden kullanılsa da artık güncel native-KV GPU smoke zorunludur. Performans taraması yalnız iki metin koşulunu ölçer.
+
 # WSL / RTX 5090: 4B karma benchmark ve hibrit vLLM
 
 Yeni akış `latentmas_hybrid` paketidir. Eski `latentmas_official` runner ve sonuçları değişmedi. Bu sürüm GPU üzerinde henüz doğrulanmadı: CPU testlerinin geçmesi smoke yerine geçmez. Full koşuya aşağıdaki smoke kontrollerinden sonra geç.
