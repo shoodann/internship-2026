@@ -76,7 +76,7 @@ def main():
     parser.add_argument('--suite',type=Path,default=Path('data/mixed600-v1.json'))
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--smoke',action='store_true')
-    parser.add_argument('--steps',type=int,default=20)
+    parser.add_argument('--steps',type=int,default=30)
     parser.add_argument('--thinking-budget','--max-new-tokens',dest='max_new_tokens',type=int,default=4096,
                         help='Thinking-stage generated-token budget per text agent; legacy flag is an alias')
     parser.add_argument('--max-answer-tokens',type=int,default=1024)
@@ -107,8 +107,8 @@ def main():
         if args.backend=='vllm':
             from .tune import require_tuned
             require_tuned(args.engine_mode,args.prefill_tokens)
-        if (args.steps,args.max_new_tokens,args.max_answer_tokens,args.max_model_len,args.gpu_fraction,args.budget_gib)!=(20,4096,1024,32768,.45,26):
-            parser.error('Full readiness covers only: 20 steps, 4096 thinking + 1024 answer tokens, 32768 context, .45 fraction, 26 GiB')
+        if (args.steps,args.max_new_tokens,args.max_answer_tokens,args.max_model_len,args.gpu_fraction,args.budget_gib)!=(30,4096,1024,32768,.45,26):
+            parser.error('Full readiness covers only: 30 steps per latent agent, 4096 thinking + 1024 answer tokens, 32768 context, .45 fraction, 26 GiB')
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise RuntimeError('CUDA with BF16 support is required; no CPU fallback')
     items,suite_hash=load(args.suite,args.smoke)

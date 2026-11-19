@@ -20,7 +20,7 @@ Tüm ön kontroller geçince (istersen doğrudan bu komutla da başlayabilirsin;
 bash scripts/mixed_wsl.sh ready
 ```
 
-Bu, ön kontrolleri ve **HF/KV, HF/replay, vLLM/replay gerçek GPU smoke'larının üçünü** sırayla çalıştırır. Sonra aşağıdaki performans pilotu aynı komutun içinde otomatik yürür. Model yükleme ve çoklu smoke koşuları nedeniyle zaman alır; her logun `tail -f` komutu yazdırılır. Thinking bütçesi 4096, cevap sınırı 1024, latent adımlar 20. GPU alt koşusu başına 6 saat güvenlik zaman aşımı vardır; aşılırsa aday elenir veya referans kontrolü başarısız olur. Herhangi bir zorunlu FAIL full'ü bloke eder. Başarılıysa seçilen flag'ler, `READY` ve full komutu yazılır:
+Bu, ön kontrolleri ve **HF/KV, HF/replay, vLLM/replay gerçek GPU smoke'larının üçünü** sırayla çalıştırır. Sonra aşağıdaki performans pilotu aynı komutun içinde otomatik yürür. Model yükleme ve çoklu smoke koşuları nedeniyle zaman alır; her logun `tail -f` komutu yazdırılır. Thinking bütçesi 4096, cevap sınırı 1024, latent adımlar 30. GPU alt koşusu başına 6 saat güvenlik zaman aşımı vardır; aşılırsa aday elenir veya referans kontrolü başarısız olur. Herhangi bir zorunlu FAIL full'ü bloke eder. Başarılıysa seçilen flag'ler, `READY` ve full komutu yazılır:
 
 ```bash
 bash scripts/mixed_wsl.sh full
@@ -38,7 +38,7 @@ Engine/kernel/API hatası, eksik/bozuk kayıt, boş final veya gözlenen residen
 
 `experiments/performance/OTURUM/candidates.json` tekrar süreleri, token toplamları, referansla gerçek çıktı-ID anlaşması ve hataları saklar. Çıktı değişimleri doğruluk kazanımı/kaybı olarak otomatik yorumlanmaz. Bu küçük pilot ve sabit sıra evrensel optimum veya600 soruda sorunsuzluk garantisi değildir; dış GPU yükü, derleme cache'i ve farklı çıktı uzunlukları etkileyebilir. Kaydedilmiş sonuçlara bakıp değerlendirme sorusu eleme yoktur.
 
-Terminalde örneğin `--engine-mode graphs --prefill-tokens 4096` yazılır (bu yalnız örnek; gerçek seçim GPU ölçümünden çıkar). `bash scripts/mixed_wsl.sh full` seçimi otomatik kullanır. Manuel flag düzenlemesinde yalnız doğrulanmış profil kabul edilir; ölçülmemiş flag'lerle full başlamaz. Açık Python full komutu da pilot sonunda yazdırılır. Sonuç klasörü örneği `experiments/mixed600-v1-vllm-replay-full-graphs-p4096-think4096-answer1024` olur. Resume için aynı klasör/profil korunur.
+Terminalde örneğin `--engine-mode graphs --prefill-tokens 4096` yazılır (bu yalnız örnek; gerçek seçim GPU ölçümünden çıkar). `bash scripts/mixed_wsl.sh full` seçimi otomatik kullanır. Manuel flag düzenlemesinde yalnız doğrulanmış profil kabul edilir; ölçülmemiş flag'lerle full başlamaz. Açık Python full komutu da pilot sonunda yazdırılır. Sonuç klasörü örneği `experiments/mixed600-v1-vllm-replay-full-graphs-p4096-s30-think4096-answer1024` olur. Resume için aynı klasör/profil korunur.
 
 ### Kontrol kapsamı
 
@@ -66,7 +66,7 @@ PASS, **altyapının ve kayıtların doğrulanmasıdır**, cevapların doğru ol
 
 - Qwen3-4B, BF16 inference; model revision kodda sabit. Quantization yok.
 - CRUXEval-O, ZebraLogicBench grid_mode, GT Bench adjacency-list: yayımlanmış sorulardan 200'er, toplam 600. Yeni soru üretilmez. Smoke için ayrı 3'er, toplam 9 soru; final kümesiyle kesişmez.
-- Dört koşul: baseline, TextMAS, LatentMAS, LatentMAS Direct. Thinking ajanı başına 4096 düşünme + 1024 cevap tokenı; direct finalde yalnız 1024 cevap; ara ajan başına sabit 20 latent adım; batch1. Erken latent durdurma yok.
+- Dört koşul: baseline, TextMAS, LatentMAS, LatentMAS Direct. Thinking ajanı başına 4096 düşünme + 1024 cevap tokenı; direct finalde yalnız 1024 cevap; ara ajan başına sabit 30 latent adım; batch1. Erken latent durdurma yok.
 - Bir soruda HF Planner → Critic → Refiner yalnız bir kez hesaplanır. Aynı hazırlık thinking açık Solver ve kapalı Direct Solver'a sırayla gider. Final RNG seed'leri ayrı ve soru/koşul/role göre deterministiktir. Solver sonucu diğerine verilmez.
 - Tüm temsiller FP32 kaydedilir. Text tokenlarından ajan başına en fazla 64 input embedding örneklenir; gerçek token ID'lerinin tamamı saklanır. Text hidden-state örnekleri, istenirse deney bittikten sonra ayrı offline komutla hesaplanır. Çıktı üretimi tekrar edilmez.
 
@@ -192,9 +192,9 @@ HF üretiminde attention mask açıkça verilir. vLLM 0.11.2'nin `LLM._add_reque
 
 Sampling `temperature=0.6, top_p=0.95` korunur: bir performans ayarı diye değiştirilmez. Prefix caching kapalıdır; böylece önceki soruların prefix hit'leri sıra etkisi yaratmaz. Bir isteğin kendi KV cache'i kullanılmaya devam eder. Bu politika sıcak-prefix üretim servisinin en yüksek throughput testi değildir.
 
-Qwen3-4B'nin yerleşik `low/medium/high` anahtarı yoktur. [Resmî thinking-budget örneğine](https://github.com/QwenLM/Qwen3/blob/main/docs/source/getting_started/thinking_budget.md) uygun yeni iki aşamalı politika: `--thinking-budget 4096 --max-answer-tokens 1024`. Eski `--max-new-tokens` flag'i artık thinking-budget alias'ıdır. Bunlar metin üreten **ajan başına** bütçelerdir; latent ara ajanlar 20'şer forward adımı kullanır. Erken `</think>` üretiminde düşünme hemen biter. 4096 düşünme tokenı dolarsa yönlendirme + `</think>` eklenir ve aynı mevcut çıkarımlarla en fazla 1024 cevap tokenı üretilir. EOS daha erken bitirebilir; 1024 sınırının asla aşılmayacağı değil, her cevaba yeteceği garanti edilmez.
+Qwen3-4B'nin yerleşik `low/medium/high` anahtarı yoktur. [Resmî thinking-budget örneğine](https://github.com/QwenLM/Qwen3/blob/main/docs/source/getting_started/thinking_budget.md) uygun yeni iki aşamalı politika: `--thinking-budget 4096 --max-answer-tokens 1024`. Eski `--max-new-tokens` flag'i artık thinking-budget alias'ıdır. Bunlar metin üreten **ajan başına** bütçelerdir; latent ara ajanlar 30'ar forward adımı kullanır. Erken `</think>` üretiminde düşünme hemen biter. 4096 düşünme tokenı dolarsa yönlendirme + `</think>` eklenir ve aynı mevcut çıkarımlarla en fazla 1024 cevap tokenı üretilir. EOS daha erken bitirebilir; 1024 sınırının asla aşılmayacağı değil, her cevaba yeteceği garanti edilmez.
 
-Baseline thinking açık; TextMAS planner/critic/refiner/solver thinking açık; latent hazırlık üç latent ajan ×20 adım, sonra solver ON veya OFF. OFF yalnız cevap kotasını kullanır. Sonuçlar `thinking-budget-v1` ile etiketlenir, eski toplam-4096 dosyalarına resume edilmez. İki aşama ayrı isteklerdir; cevap aşamasında bağlam yeniden prefill edilir, gecikmesi toplam süreye dahil edilir. Bu yüzden tek aşamalı eski HF ölçümleri yeni vLLM koşusuyla saf backend karşılaştırması sayılmaz. Performans pilotları kendi aralarında aynı yeni politikayı kullanır.
+Baseline thinking açık; TextMAS planner/critic/refiner/solver thinking açık; latent hazırlık üç latent ajan ×30 adım, sonra solver ON veya OFF. OFF yalnız cevap kotasını kullanır. Sonuçlar `thinking-budget-v1` ile etiketlenir, eski toplam-4096 dosyalarına resume edilmez. İki aşama ayrı isteklerdir; cevap aşamasında bağlam yeniden prefill edilir, gecikmesi toplam süreye dahil edilir. Bu yüzden tek aşamalı eski HF ölçümleri yeni vLLM koşusuyla saf backend karşılaştırması sayılmaz. Performans pilotları kendi aralarında aynı yeni politikayı kullanır.
 
 `thinking_generated_tokens`, `answer_generated_tokens`, `thinking_seconds`, `answer_seconds`, `thinking_budget_exhausted`, `forced_thinking_close`, `continuation_injected_ids`, `prefill_tokens_processed`, `answer_stage_ttft_sec` ve başlangıçtan cevabın ilk tokenına `answer_ttft_sec` saklanır. İlk model tokenına TTFT ayrıca korunur. Enjekte edilen geçiş metni modelin token kullanımına eklenmez; tam bağlamın sonradan doğru replay edilmesi için ID'leri saklanır. Offline hidden replay bu yerleşimi dikkate alır.
 

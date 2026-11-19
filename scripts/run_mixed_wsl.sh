@@ -21,7 +21,7 @@ if [[ "$stage" == full ]]; then
         echo "Using validated profile: ${profile[*]}"
     fi
 fi
-output="experiments/mixed600-v1-${backend}-${conditioning}-${stage}${suffix}-think4096-answer1024"
+output="experiments/mixed600-v1-${backend}-${conditioning}-${stage}${suffix}-s30-think4096-answer1024"
 python -m latentmas_hybrid.run --backend "$backend" --conditioning "$conditioning" --output "$output" "${extra[@]}" "${profile[@]}"
 python -m latentmas_hybrid.check --input "$output"
 echo "Completed and checked: $output"

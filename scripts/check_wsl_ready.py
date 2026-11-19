@@ -121,7 +121,7 @@ def main():
         maximum=0
         for item in items:
             lengths={role:len(tok.encode(render(tok,item,role),add_special_tokens=False)) for role in ('baseline','planner','critic','refiner','solver')}
-            latent=sum(lengths[r] for r in ('planner','critic','refiner','solver'))+60+generated
+            latent=sum(lengths[r] for r in ('planner','critic','refiner','solver'))+90+generated
             text=max(lengths.values())+3*generated+1024+generated
             maximum=max(maximum,latent,text)
         require(maximum<=32768,f'Conservative full-suite context budget {maximum} exceeds 32768; report this before changing limits')
