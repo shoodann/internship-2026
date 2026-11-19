@@ -1,5 +1,9 @@
 # RTX 5090 — deneyi çalıştırma
 
+## Yeni ana akış: WSL + 4B + karma600
+
+**Yeni deney için [WSL_MIXED_README.md](WSL_MIXED_README.md) rehberini izle.** CRUXEval-O, ZebraLogicBench ve GT Bench; ortak latent hazırlıktan iki solver; HF/vLLM smoke karşılaştırması. Kurulum `requirements-wsl.txt` ile ayrı Linux ortamındadır. GPU smoke henüz hedef makinede doğrulanmadı. Aşağıdaki Windows/8B talimatları önceki koşuyu belgelemek için korunuyor.
+
 Performans sorunları, kod konumları, kanıtlar ve uygulanacak çözüm/test listesi: [PERFORMANCE_REVIEW_README.md](PERFORMANCE_REVIEW_README.md). Bu belge bir plandır; optimizasyonlar henüz uygulanmadı.
 
 Qwen3-8B ile CRUXEval-O'nun **800 sorusunu dört koşulda** çalıştırıyoruz: tek ajan, TextMAS, final reasoning açık LatentMAS ve final reasoning kapalı LatentMAS. Toplam **3.200 cevap**; 20 latent adım ve metin üretimi başına 4096 token. Sonuçlar ayrı klasörlere kaydedilir.

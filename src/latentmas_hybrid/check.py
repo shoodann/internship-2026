@@ -1,0 +1,52 @@
+"""Validate complete smoke/full records and shared latent provenance without pretending to grade answers."""
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+from .data import load
+
+
+def check(root):
+    manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
+    config=manifest['settings']
+    items,_=load(Path(config['suite']),config['smoke'])
+    rows=[json.loads(x) for x in (root/'results.jsonl').read_text(encoding='utf-8').splitlines()]
+    methods=config['methods']
+    conditions=[c for m in methods for c in (['latent_mas','latent_mas_direct'] if m=='latent_pair' else [m])]
+    expected={(item['id'],c) for item in items for c in conditions}
+    observed={(row['item_id'],row['condition']) for row in rows}
+    if len(rows)!=len(observed) or observed!=expected:
+        raise ValueError(f'Missing/extra/duplicate records: {len(observed)} vs {len(expected)}')
+    source={item['id']:item for item in items}
+    for row in rows:
+        original=source[row['item_id']]
+        if any(row[k]!=original[k] for k in ('question','gold','benchmark','group')):
+            raise ValueError('Question/gold differs from frozen suite')
+        if not math.isfinite(row['elapsed_sec']) or row['elapsed_sec']<=0:
+            raise ValueError('Invalid time')
+        file=root/'representations'/row['representation_file']
+        with np.load(file,allow_pickle=False) as arrays:
+            if not all(np.isfinite(arrays[k]).all() for k in arrays.files):
+                raise ValueError('Nonfinite representation')
+        for agent in row['agents']:
+            if 'output_ids' in agent:
+                if agent['generated_tokens']!=len(agent['output_ids']) or agent['ttft_sec'] is None:
+                    raise ValueError('Missing exact token count or TTFT')
+                if agent['hit_token_limit']: print(f'WARN token limit: {row["item_id"]}/{agent["role"]}')
+        if row['condition'].startswith('latent'):
+            if row['agents'][-1]['thinking_enabled']!=(row['condition']=='latent_mas'):
+                raise ValueError('Wrong final thinking policy')
+            peer=next((r for r in rows if r['item_id']==row['item_id'] and r['condition']!=row['condition'] and r['condition'].startswith('latent')),None)
+            if peer and (peer['preparation_id']!=row['preparation_id'] or peer['agents'][:3]!=row['agents'][:3]):
+                raise ValueError('Latent preparation differs across solvers')
+    print(f'PASS: {len(items)} questions, {len(conditions)} conditions, {len(rows)} records. Answers still need grading.')
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('--input',type=Path,required=True)
+    check(p.parse_args().input)
