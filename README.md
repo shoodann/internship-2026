@@ -38,6 +38,8 @@ Bu tek komut ortamı, HF/KV, HF/replay ve vLLM/replay yollarını test eder; ard
 bash scripts/mixed_wsl.sh performance experiments/readiness/20261119T100100Z-8040
 ```
 
+Serialization hatası için daha önce `VLLM_ALLOW_INSECURE_SERIALIZATION=1` eklediysen önce `unset VLLM_ALLOW_INSECURE_SERIALIZATION` çalıştır. Kapanış temizliği artık fonksiyon yerine isimli worker RPC kullanıyor. Ayrıntılar: [WSL hata ve darboğaz incelemesi](WSL_DIAGNOSTICS_20261119.md).
+
 Bu yol önce ucuz ortam kontrollerini, eski kayıtların bütünlüğünü, aynı model/soru/bütçeleri ve güncel prompt'larla eşleşmesini denetler. Eski üç uzun GPU smoke'u tekrarlamaz; ardından **güncel kodla** performans pilotlarını ve kazananın dokuz soruluk doğrulamasını çalıştırır. Eksik/uyumsuz kayıt varsa FAIL verir. Eski koşular yeni HF kodunun GPU doğrulaması sayılmaz; bu devam yolu yalnız yeni vLLM full koşusuna izin verir. Yeni HF full karşılaştırması için `ready` kullan.
 
 Önceki ölçümler ve sınırlamaları: [19 Kasım smoke raporu](READINESS_RESULTS_20261119.md). ZebraLogic'in eski donmuş `gold` alanı boş şablondur; doğru, yayımlanmış anahtar `data/mixed600-v1-answers.json` içinde ayrı tutulur. 609 sorunun tamamı için ID/soru eşleşmesi ve hash denetlenir; yeni kayıtların `verified_gold` alanı kullanılır. Eski sonuç dosyaları değiştirilmez.

@@ -127,6 +127,8 @@ def main():
         require(maximum<=32768,f'Conservative full-suite context budget {maximum} exceeds 32768; report this before changing limits')
         print(f'  Full-suite conservative context requirement: {maximum}/32768 tokens',flush=True)
     repair_env='source .venv-wsl/bin/activate; python -m pip install -r requirements-wsl.txt; python -m pip check'
+    check('Safe vLLM serialization',lambda:require(os.environ.get('VLLM_ALLOW_INSECURE_SERIALIZATION','0')=='0',
+          'Callable RPC workaround is no longer needed'),'unset VLLM_ALLOW_INSECURE_SERIALIZATION; repeat this command')
     check('Linux/WSL Python 3.12 and venv',lambda:require(platform.system()=='Linux' and sys.version_info[:2]==(3,12) and sys.prefix!=sys.base_prefix,'Run inside the existing WSL, using its .venv-wsl Python 3.12'),
           'Inside WSL: python3.12 -m venv .venv-wsl; source .venv-wsl/bin/activate. If Python/venv is unavailable, ask your administrator; do not reinstall WSL.')
     check('Git and Git LFS',lambda:command(['git','lfs','version'],target/'git-lfs.log'),

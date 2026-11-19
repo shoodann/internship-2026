@@ -70,7 +70,11 @@ class RuntimeTests(unittest.TestCase):
         calls=[]
         provider=VLLM.__new__(VLLM)
         provider.closed=False
-        provider.llm=types.SimpleNamespace(collective_rpc=lambda *a,**kw:calls.append('worker'))
+        def rpc(method,**kwargs):
+            self.assertEqual(method,'latentmas_cleanup_distributed')
+            self.assertIsInstance(method,str)
+            calls.append('worker')
+        provider.llm=types.SimpleNamespace(collective_rpc=rpc)
         provider.engine=types.SimpleNamespace(engine_core=types.SimpleNamespace(shutdown=lambda:calls.append('core')))
         module=types.ModuleType('vllm.distributed.parallel_state')
         module.cleanup_dist_env_and_memory=lambda:calls.append('parent')

@@ -19,12 +19,6 @@ MODEL_REVISION = '1cfa9a7208912126459214e8b04321603b3df60c'
 ACTIVE_VLLM=[]
 
 
-def cleanup_worker_distributed(worker):
-    """Run inside the owned vLLM worker after its final request."""
-    from vllm.distributed.parallel_state import cleanup_dist_env_and_memory
-    cleanup_dist_env_and_memory()
-
-
 def close_engines():
     while ACTIVE_VLLM:
         ACTIVE_VLLM.pop().close()
@@ -163,6 +157,7 @@ class VLLM:
         self.closed=False
         ACTIVE_VLLM.append(self)
         self.llm=LLM(model=str(snapshot),dtype='bfloat16',max_model_len=max_length,
+                     worker_extension_cls='latentmas_hybrid.worker.CleanupExtension',
                      gpu_memory_utilization=fraction,max_num_seqs=1,enable_prefix_caching=False,
                      enable_prompt_embeds=True,enable_chunked_prefill=True,max_num_batched_tokens=prefill_tokens,
                      generation_config='vllm',enforce_eager=engine_mode=='eager')
@@ -210,7 +205,7 @@ class VLLM:
         engine=getattr(self,'engine',None)
         if engine is None: return
         try:
-            self.llm.collective_rpc(cleanup_worker_distributed,timeout=30)
+            self.llm.collective_rpc('latentmas_cleanup_distributed',timeout=30)
         finally:
             try:
                 engine.engine_core.shutdown()
