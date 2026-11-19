@@ -1,0 +1,2 @@
+uuid, name, memory.total [MiB], utilization.gpu [%], power.draw [W], temperature.gpu
+GPU-a2a8906a-eeaf-4a78-7012-b56577491d8d, NVIDIA GeForce RTX 5090, 32607 MiB, 0 %, 16.01 W, 42
