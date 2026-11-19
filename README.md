@@ -56,6 +56,8 @@ Full, güncel GPU kontrolü ve performans profili olmadan başlamaz; seçilmiş 
 
 ## Ayrıntılar
 
+19 Kasım tamamlanan taramada CUDA Graph + prefill2048 seçildi. [Performans ve cevap raporu](PERFORMANCE_RESULTS_20261119.md). Yeni baseline sistemi kısa bir planla→kontrol et→iyileştir→cevapla talimatı içerir (`roles-v2-structured-baseline`); thinking açık kalır. Eski sonuçlar eski prompt'a aittir. Bu prompt değişikliği eski READY'yi geçersiz kılar; yukarıdaki `performance` komutuyla güncel pilotu doğrulamadan yeni full başlamaz.
+
 - [WSL kurulum, FAIL çözümleri ve test kapsamı](WSL_MIXED_README.md)
 - [Performans incelemesi ve plan](PERFORMANCE_REVIEW_README.md)
 - [Arşiv: eski Windows/8B talimatları](LEGACY_WINDOWS_8B.md) — yeni deneyde kullanma.

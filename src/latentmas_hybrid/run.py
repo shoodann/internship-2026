@@ -19,7 +19,7 @@ import torch
 
 from . import VERSION
 from .data import digest, load, pilot_items
-from .prompts import render
+from .prompts import render, PROMPT_VERSION
 from .runtime import HF, VLLM, MODEL_REVISION, memory, replay_prompt, sampled_embeddings
 from .budget import POLICY, FORCE_ANSWER
 from .references import load_references
@@ -122,7 +122,7 @@ def main():
     settings=vars(args).copy()
     settings={k:str(v) if isinstance(v,Path) else v for k,v in settings.items() if k!='output'}
     manifest=dict(version=VERSION,settings=settings,suite_hash=suite_hash,code_hash=code_hash,
-                  model='Qwen/Qwen3-4B',model_revision=MODEL_REVISION,prompt_version='roles-v1',dtype='bfloat16',
+                  model='Qwen/Qwen3-4B',model_revision=MODEL_REVISION,prompt_version=PROMPT_VERSION,dtype='bfloat16',
                   representation_dtype='float32',temperature=.6,top_p=.95,top_k_disabled=True,
                   latent_transfer='native-layer-kv' if args.conditioning=='kv' else 'upstream-vllm-user-embedding-insertion',
                   prefix_caching=False,batch_size=1,scoring='pending_manual',reference_hash=reference_hash,

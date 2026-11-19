@@ -7,7 +7,7 @@ from pathlib import Path
 from .check import check
 from .compare import compare
 from .data import load
-from .prompts import render
+from .prompts import render, SYSTEM, LEGACY_BASELINE
 from .runtime import MODEL_REVISION
 
 
@@ -36,6 +36,8 @@ def audit_smokes(session,output,tokenizer):
             context=''
             for agent in row['agents']:
                 wanted=render(tokenizer,row,agent['role'],context,direct=row['condition']=='latent_mas_direct' and agent['role']=='solver')
+                if agent['role']=='baseline' and manifest['prompt_version']=='roles-v1':
+                    wanted=wanted.replace(SYSTEM['baseline'],LEGACY_BASELINE,1)
                 if wanted!=agent['prompt']:
                     raise ValueError(f'Current prompt differs: {row["item_id"]}/{agent["role"]}')
                 if row['condition']=='text_mas' and agent['role']!='solver':

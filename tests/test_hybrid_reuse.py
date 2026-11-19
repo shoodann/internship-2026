@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from latentmas_hybrid import reuse
-from latentmas_hybrid.prompts import render
+from latentmas_hybrid.prompts import render, SYSTEM, LEGACY_BASELINE
 
 
 class Tokenizer:
@@ -33,6 +33,7 @@ class ReuseTests(unittest.TestCase):
             row=dict(item_id='q',benchmark='cruxeval_o',question='QUESTION',gold='False',condition='baseline',
                      agents=[dict(role='baseline',prompt=render(self.tokenizer,dict(benchmark='cruxeval_o',question='QUESTION'),'baseline'),
                                   output_ids=[1],thinking_enabled=True)],elapsed_sec=1,generated_tokens=1)
+            row['agents'][0]['prompt']=row['agents'][0]['prompt'].replace(SYSTEM['baseline'],LEGACY_BASELINE,1)
             (root/'results.jsonl').write_text(json.dumps(row),encoding='utf-8')
         self.patches=[patch.object(reuse,'load',return_value=([],'suite')),patch.object(reuse,'check'),
                       patch.object(reuse.importlib.metadata,'version',return_value='old')]

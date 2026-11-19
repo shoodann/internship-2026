@@ -15,6 +15,11 @@ class FakeTokenizer:
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_baseline_internal_review(self):
+        system=messages(dict(benchmark='cruxeval_o',question='QUESTION'),'baseline')[0]['content']
+        for action in ('plan','critically check','refine','final answer'):
+            self.assertIn(action,system)
+
     def test_published_frozen_suite(self):
         path=Path('data/mixed600-v1.json')
         if not path.exists(): self.skipTest('Frozen suite not downloaded')

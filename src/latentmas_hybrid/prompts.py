@@ -1,8 +1,10 @@
 """Build short role-specific instructions without revealing benchmark labels or transport details."""
 
 ROLES = ('planner', 'critic', 'refiner', 'solver')
+PROMPT_VERSION='roles-v2-structured-baseline'
+LEGACY_BASELINE='Solve the supplied task accurately. Follow its output contract.'
 SYSTEM = {
-    'baseline': 'Solve the supplied task accurately. Follow its output contract.',
+    'baseline': 'Solve the supplied task accurately: plan an approach, critically check it for errors, refine it, then give the final answer. Follow the output contract.',
     'planner': 'Identify dependencies and a concise solution plan. Do not give the final answer.',
     'critic': 'Check the preceding work for incorrect assumptions and operations. Give concise corrections; do not copy it.',
     'refiner': 'Use the preceding work and corrections to form a consistent, concise solution approach.',
