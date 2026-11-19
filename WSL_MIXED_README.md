@@ -2,6 +2,54 @@
 
 Yeni akış `latentmas_hybrid` paketidir. Eski `latentmas_official` runner ve sonuçları değişmedi. Bu sürüm GPU üzerinde henüz doğrulanmadı: CPU testlerinin geçmesi smoke yerine geçmez. Full koşuya aşağıdaki smoke kontrollerinden sonra geç.
 
+## En kısa kullanım: mevcut WSL içinde kontrol → hazırla → full
+
+**WSL zaten var. Yeniden kurmayacağız.** WSL terminalinde güncel repo klasörünü aç:
+
+```bash
+git status --short
+git pull --ff-only origin main
+bash scripts/mixed_wsl.sh check
+```
+
+Bu komut kurulum yapmaz. Mevcut `.venv-wsl` varsa otomatik seçer; her adımı `PASS`/`FAIL`, hata ve `FIX` komutuyla gösterir. Logların tam yolu terminalde çıkar. Eksik paket/model/upstream varsa yalnız ilgili FIX adımını uygula ve aynı kontrolü yeniden çalıştır. Python/venv yoksa aşağıdaki kurulum bölümünü kullan; driver/sistem yetkisi sorunu için yöneticine danış. Sudo, sistem güncellemesi veya ortamın silinmesi otomatik yapılmaz.
+
+Tüm ön kontroller geçince:
+
+```bash
+bash scripts/mixed_wsl.sh ready
+```
+
+Bu, ön kontrolleri yeniden yapar ve **HF/KV, HF/replay, vLLM/replay gerçek GPU smoke'larının üçünü** sırayla çalıştırır. Model yükleme ve 9 soru×4 koşul×3 yol nedeniyle zaman alır; ilerlemeyi izlemek için her logun `tail -f` komutu yazdırılır. Final token kotası 4096 ve latent adımlar20 kalır. GPU smoke başına 6 saat güvenlik zaman aşımı vardır; aşılırsa FAIL olur, full açılmaz. Herhangi bir FAIL'de tam hata ve önerilen işlem gösterilir. Başarılıysa `READY` ve full komutu yazılır:
+
+```bash
+bash scripts/mixed_wsl.sh full
+```
+
+Full komutu ancak **aynı Python/paketler/GPU-sürücü/kod/veri/upstream** ve değişmemiş doğrulanmış smoke dosyaları için çalışır. Bu kontrol doğrudan `python -m latentmas_hybrid.run` full çağrısında da vardır. Sadece ön kontrolün PASS olması full yetkisi vermez. Ortam/kod değişirse `ready` tekrar gerekir. Tamamlanan yeni kontrol başarısızsa eski READY belgesi kullanılamaz. Hazır belgesi `experiments/readiness/ready.json`, adım raporları ve loglar `experiments/readiness/OTURUM/` içindedir.
+
+### Kontrol kapsamı
+
+| Adım | Ne doğrulanır? | FAIL halinde |
+|---|---|---|
+| Ortam | Linux, Python3.12, ayrı venv | Var olan WSL'de `.venv-wsl` oluştur/etkinleştir |
+| Git/LFS | Komutlar kullanılabilir | WSL içinde Git LFS kurulumu/aktivasyonu; gerekirse yönetici |
+| Paketler | Sabit vLLM/Transformers, `pip check` | `python -m pip install -r requirements-wsl.txt` |
+| GPU | nvidia-smi ve gereken telemetri alanları | WSL GPU/Windows driver erişimini incele |
+| CUDA | Tek görünür GPU, BF16 allocation, matmul, finite sonuç | CUDA logunu paylaş; körlemesine driver değiştirme |
+| vLLM | Import ve prompt-embedding API | Paket uyumunu düzelt; gerçek engine ayrıca smoke'da sınanır |
+| Resmî kod | Doğru commit, izlenen kaynaklarda değişiklik yok | `python scripts/setup_official_latentmas.py`; yerel editleri koru |
+| Dataset | Hash, 600+9, 200'er, ID ayrılığı | Sabit paketi geri getir; kasti değişikliği kaybetme |
+| Model | Tam shard'lar, config/tokenizer, thinking açık/kapalı template | Eksik model için gösterilen `hf download` komutu |
+| Context | 600 sorunun muhafazakâr giriş+çıktı bütçesi | Uzunluk raporunu paylaş; sessiz soru eleme yok |
+| Disk | Yazma/okuma, sonuçlar için en az8GiB | Alan aç veya writable Linux checkout seç |
+| CPU testleri | Prompt, sampling, cache izolasyonu, gate regresyonları | Test logunu incele/paylaş |
+| Gerçek smoke | Üç backend/conditioning yolunda model ve generation | İlk başarısız yolun tam logu; full bloke |
+| Artefact | Aynı soru/gold, token/TTFT, FP32 trajectory, shared-prep | Eksik/bozuk kaydı veya kodu düzelt |
+| Telemetri | Kullanılabilir GPU kayıtları, smoke resident kullanım≤26GiB | Başka GPU işleri/bellek baskısını incele; otomatik limit değişmez |
+
+PASS, **altyapının ve kayıtların doğrulanmasıdır**, cevapların doğru olduğu veya600 soruda hiç hata olmayacağı garantisi değildir. Yanıt doğruluğu manuel değerlendirilecek. Token tavanına ulaşma WARN'dür, tek başına altyapı FAIL'i değil. nvidia-smi2s örnekleri aradaki kısa bellek zirvelerini kaçırabilir;26GiB kontrolü hard cap değildir. Değişken dış GPU yükü bir READY belgesinin gelecekte bütün kaynak koşullarını sabitlemesini engeller. Full'da OOM/context/kernel hataları yine kaydedilip koşu durdurulur.
+
 ## Deney kararı
 
 - Qwen3-4B, BF16 inference; model revision kodda sabit. Quantization yok.

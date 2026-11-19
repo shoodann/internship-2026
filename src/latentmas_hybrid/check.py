@@ -34,10 +34,18 @@ def check(root):
                 raise ValueError('Nonfinite representation')
         for agent in row['agents']:
             if 'output_ids' in agent:
-                if agent['generated_tokens']!=len(agent['output_ids']) or agent['ttft_sec'] is None:
+                if (agent['generated_tokens']!=len(agent['output_ids']) or not agent['output_ids'] or
+                    agent['ttft_sec'] is None or not math.isfinite(agent['ttft_sec']) or
+                    not 0<=agent['ttft_sec']<=agent['seconds']):
                     raise ValueError('Missing exact token count or TTFT')
                 if agent['hit_token_limit']: print(f'WARN token limit: {row["item_id"]}/{agent["role"]}')
         if row['condition'].startswith('latent'):
+            if [a['role'] for a in row['agents']]!=['planner','critic','refiner','solver']:
+                raise ValueError('Wrong latent role chain')
+            with np.load(file,allow_pickle=False) as arrays:
+                for name in ('raw_hidden','matrix_output','aligned'):
+                    if arrays[name].shape!=(3*config['steps'],2560) or arrays[name].dtype!=np.float32:
+                        raise ValueError('Missing/malformed FP32 latent trajectory')
             if row['agents'][-1]['thinking_enabled']!=(row['condition']=='latent_mas'):
                 raise ValueError('Wrong final thinking policy')
             peer=next((r for r in rows if r['item_id']==row['item_id'] and r['condition']!=row['condition'] and r['condition'].startswith('latent')),None)

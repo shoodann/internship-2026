@@ -85,9 +85,17 @@ def main():
         parser.error('Positive steps/token budget and GPU fraction in (0,1) required')
     if args.backend=='vllm' and args.conditioning=='kv':
         parser.error('vLLM requires replay; native HF KV is not a vLLM input')
+    if not args.smoke:
+        from .readiness import require_ready
+        require_ready()
+        if (args.steps,args.max_new_tokens,args.max_model_len,args.gpu_fraction,args.budget_gib)!=(20,4096,32768,.45,26):
+            parser.error('Full readiness covers only the tested default profile: 20 steps, 4096 tokens, 32768 context, .45 fraction, 26 GiB')
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise RuntimeError('CUDA with BF16 support is required; no CPU fallback')
     items,suite_hash=load(args.suite,args.smoke)
+    if not args.smoke:
+        _,validated_hash=load(Path('data/mixed600-v1.json'))
+        if suite_hash!=validated_hash: raise RuntimeError('Full suite differs from readiness-validated suite')
     args.output.mkdir(parents=True,exist_ok=True)
     code_hash=hashlib.sha256(b''.join(p.read_bytes() for p in sorted(Path(__file__).parent.glob('*.py')))).hexdigest()
     settings=vars(args).copy()
