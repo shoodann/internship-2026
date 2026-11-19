@@ -23,6 +23,6 @@ case "${1:-check}" in
         fi
         "$python_bin" scripts/check_wsl_ready.py --reuse-smoke "$2"
         ;;
-    full) bash scripts/run_mixed_wsl.sh full vllm replay ;;
+    full) bash scripts/run_mixed_wsl.sh full vllm replay "${@:2}" ;;
     *) echo 'Usage: bash scripts/mixed_wsl.sh check|ready|performance PREVIOUS_SESSION|full'; exit 2 ;;
 esac

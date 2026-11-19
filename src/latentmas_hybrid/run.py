@@ -76,6 +76,7 @@ def main():
     parser.add_argument('--suite',type=Path,default=Path('data/mixed600-v1.json'))
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--smoke',action='store_true')
+    parser.add_argument('--skip-validation',action='store_true',help='Explicitly bypass readiness/performance receipts; record the override in the manifest')
     parser.add_argument('--steps',type=int,default=30)
     parser.add_argument('--thinking-budget','--max-new-tokens',dest='max_new_tokens',type=int,default=4096,
                         help='Thinking-stage generated-token budget per text agent; legacy flag is an alias')
@@ -96,7 +97,7 @@ def main():
         parser.error('vLLM tuning flags cannot be applied to HF')
     if args.pilot_per_benchmark and not args.smoke:
         parser.error('Pilot subsets are smoke-only')
-    if not args.smoke:
+    if not args.smoke and not args.skip_validation:
         from .readiness import require_ready
         require_ready()
         if args.backend=='hf':
@@ -122,6 +123,7 @@ def main():
     settings=vars(args).copy()
     settings={k:str(v) if isinstance(v,Path) else v for k,v in settings.items() if k!='output'}
     manifest=dict(version=VERSION,settings=settings,suite_hash=suite_hash,code_hash=code_hash,
+                  validation_status='skipped_by_user' if args.skip_validation else 'smoke' if args.smoke else 'validated',
                   model='Qwen/Qwen3-4B',model_revision=MODEL_REVISION,prompt_version=PROMPT_VERSION,dtype='bfloat16',
                   representation_dtype='float32',temperature=.6,top_p=.95,top_k_disabled=True,
                   latent_transfer='native-layer-kv' if args.conditioning=='kv' else 'upstream-vllm-user-embedding-insertion',

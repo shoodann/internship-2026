@@ -48,6 +48,15 @@ Bu kapsamlı yol ayrıca tanısal HF/replay ve vLLM/replay smoke'larını da ça
 
 ## Full
 
+Ön doğrulamayı açıkça atlayarak doğrudan full başlatmak için:
+
+```bash
+git pull --ff-only origin main
+bash scripts/mixed_wsl.sh full --skip-validation
+```
+
+Bu seçenek READY/performance receipt şartlarını atlar; vLLM text için graphs/prefill2048 kullanır, latent yine HF/native-KV'dir. Manifest `validation_status=skipped_by_user` taşır; çıktı adları `unvalidated` içerir. Kaynak/hash, context, CUDA/BF16, çalışma anı bellek ve sonuç bütünlük kontrolleri korunur. Aynı override komutuyla resume edilir. Bu bir smoke çalıştırmaz, doğrudan 600 soruya başlar.
+
 ```bash
 bash scripts/mixed_wsl.sh full
 ```
