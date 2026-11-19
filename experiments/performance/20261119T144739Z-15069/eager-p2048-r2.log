@@ -1,0 +1,8 @@
+[1/4] Frozen suite: 3 questions; output: /mnt/c/Users/PC_7467/Desktop/LatCom/new_repo/internship-2026/experiments/performance/20261119T144739Z-15069/eager-p2048-r2
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 209.51it/s]
+INFO 11-19 17:57:01 [utils.py:253] non-default args: {'enable_prompt_embeds': True, 'dtype': 'bfloat16', 'max_model_len': 32768, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.45, 'max_num_batched_tokens': 2048, 'max_num_seqs': 1, 'disable_log_stats': True, 'enforce_eager': True, 'enable_chunked_prefill': True, 'worker_extension_cls': 'latentmas_hybrid.worker.CleanupExtension', 'generation_config': 'vllm', 'model': '/home/pc_7467/hf-cache/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c'}
+INFO 11-19 17:57:01 [model.py:631] Resolved architecture: Qwen3ForCausalLM
+INFO 11-19 17:57:01 [model.py:1745] Using max model len 32768
+INFO 11-19 17:57:02 [scheduler.py:216] Chunked prefill is enabled with max_num_batched_tokens=2048.
+INFO 11-19 17:57:02 [vllm.py:500] Cudagraph is disabled under eager mode
+WARNING 11-19 17:57:03 [interface.py:409] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.

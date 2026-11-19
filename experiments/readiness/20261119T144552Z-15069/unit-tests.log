@@ -1,0 +1,44 @@
+test_direct_only_uses_answer_budget (test_hybrid_budget.BudgetTests.test_direct_only_uses_answer_budget) ... ok
+test_embedding_replay_preserves_original_prefix (test_hybrid_budget.BudgetTests.test_embedding_replay_preserves_original_prefix) ... ok
+test_eos_before_boundary_is_not_a_completed_answer (test_hybrid_budget.BudgetTests.test_eos_before_boundary_is_not_a_completed_answer) ... ok
+test_forced_close_keeps_injected_ids_out_of_usage (test_hybrid_budget.BudgetTests.test_forced_close_keeps_injected_ids_out_of_usage) ... ok
+test_native_cache_passed_to_both_independent_phases (test_hybrid_budget.BudgetTests.test_native_cache_passed_to_both_independent_phases) ... ok
+test_natural_close_uses_remaining_answer_phase (test_hybrid_budget.BudgetTests.test_natural_close_uses_remaining_answer_phase) ... ok
+test_changed_system_is_visible (test_hybrid_compare.ComparisonTests.test_changed_system_is_visible) ... ok
+test_different_valid_histories (test_hybrid_compare.ComparisonTests.test_different_valid_histories) ... ok
+test_roles_rejected (test_hybrid_compare.ComparisonTests.test_roles_rejected) ... ok
+test_wrong_own_history_rejected (test_hybrid_compare.ComparisonTests.test_wrong_own_history_rejected) ... ok
+test_balanced_and_deterministic (test_hybrid_protocol.ProtocolTests.test_balanced_and_deterministic) ... ok
+test_frozen_hash (test_hybrid_protocol.ProtocolTests.test_frozen_hash) ... ok
+test_published_frozen_suite (test_hybrid_protocol.ProtocolTests.test_published_frozen_suite) ... ok
+test_roles_and_no_gold (test_hybrid_protocol.ProtocolTests.test_roles_and_no_gold) ... ok
+test_changed_artifact (test_hybrid_readiness.ReadinessTests.test_changed_artifact) ... ok
+test_changed_environment (test_hybrid_readiness.ReadinessTests.test_changed_environment) ... ok
+test_failed_check (test_hybrid_readiness.ReadinessTests.test_failed_check) ... ok
+test_missing_artifact (test_hybrid_readiness.ReadinessTests.test_missing_artifact) ... ok
+test_missing_receipt (test_hybrid_readiness.ReadinessTests.test_missing_receipt) ... ok
+test_valid_receipt (test_hybrid_readiness.ReadinessTests.test_valid_receipt) ... ok
+test_masked_or_malformed_table_rejected (test_hybrid_references.ReferenceTests.test_masked_or_malformed_table_rejected) ... ok
+test_published_keys_cover_every_question (test_hybrid_references.ReferenceTests.test_published_keys_cover_every_question) ... ok
+test_changed_budget_rejected (test_hybrid_reuse.ReuseTests.test_changed_budget_rejected) ... ok
+test_changed_environment_rejected (test_hybrid_reuse.ReuseTests.test_changed_environment_rejected) ... ok
+test_changed_prompt_rejected (test_hybrid_reuse.ReuseTests.test_changed_prompt_rejected) ... ok
+test_historical_code_hash_is_preserved (test_hybrid_reuse.ReuseTests.test_historical_code_hash_is_preserved) ... Saved 1 paired comparisons: /tmp/tmp5vo2vc2u/audit/conditioning-comparison.json
+Output agreement is not accuracy; inspect gold and raw answers separately.
+Saved 1 paired comparisons: /tmp/tmp5vo2vc2u/audit/backend-comparison.json
+Output agreement is not accuracy; inspect gold and raw answers separately.
+PASS historical smoke audit: old code hashes are preserved; current vLLM runtime is tested next, not assumed validated.
+ok
+test_close_owned_engine_once (test_hybrid_runtime.RuntimeTests.test_close_owned_engine_once) ... ok
+test_embedding_insertion (test_hybrid_runtime.RuntimeTests.test_embedding_insertion) ... ok
+test_native_cache_isolation (test_hybrid_runtime.RuntimeTests.test_native_cache_isolation) ... ok
+test_vllm_first_token_and_length (test_hybrid_runtime.RuntimeTests.test_vllm_first_token_and_length) ... ok
+test_identical_pilot_subset (test_hybrid_tune.TuneTests.test_identical_pilot_subset) ... ok
+test_missing_selection_blocks_full (test_hybrid_tune.TuneTests.test_missing_selection_blocks_full) ... ok
+test_only_valid_candidates_rank (test_hybrid_tune.TuneTests.test_only_valid_candidates_rank) ... ok
+test_rejects_unvalidated_flags (test_hybrid_tune.TuneTests.test_rejects_unvalidated_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 7.788s
+
+OK

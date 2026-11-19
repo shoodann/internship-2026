@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "created_utc": "2026-11-19T12:19:56.805356+00:00",
+  "created_utc": "2026-11-19T14:47:38.482915+00:00",
   "fingerprint": {
     "python": "/usr/bin/python3.12",
     "python_version": "3.12.3",
@@ -16,7 +16,6 @@
       "huggingface-hub": "0.36.2"
     },
     "environment": {
-      "VLLM_ALLOW_INSECURE_SERIALIZATION": "1",
       "HF_HOME": "/home/pc_7467/hf-cache",
       "VLLM_WORKER_MULTIPROC_METHOD": "spawn"
     },
@@ -33,12 +32,13 @@
       "src/latentmas_hybrid/replay_hidden.py": "2154e6ab565941bd16c736ce0b56df7d18d444a903cbe79999435926f7103403",
       "src/latentmas_hybrid/reuse.py": "fdd74815c7f02a5d9cec6888b2daa8023393efc6cfb61c39b4ec4093417fdbe4",
       "src/latentmas_hybrid/run.py": "13708f6397816b2500d5c4a48fcdea15580a8b5d6b13aedc1bc62a87e0ee2c0e",
-      "src/latentmas_hybrid/runtime.py": "bc99ad50dd905c106300602099ebd744afdb8ca10e077aa4cc19031c8b147eb0",
+      "src/latentmas_hybrid/runtime.py": "bf2041b5972c7670406087bc4360c73e21717c5b0d2ade6c04c22dd5c8408f6b",
       "src/latentmas_hybrid/tune.py": "286cc20f9fb0c80c52213a5caff0f63a0ba81cc6f1b7f05945bde0e50d47d420",
+      "src/latentmas_hybrid/worker.py": "43cbcc849163bede5f376459863cfbb2ffe6fbc9f6e5902f7a6e857ded979a91",
       "src/latentmas_hybrid/__init__.py": "a6a67164a62d3b8f954463fe4d1af503c95a1f35edd52ef0a275e098e30905be",
       "requirements-wsl.txt": "446e325bb06af35b732169b1d00b17dd9da93fabbb15d6ba3c3b9e1aebcc3fa0",
       "scripts/run_mixed_wsl.sh": "47ceff04d903a67fef9b44624e33b8eda96146aa8ae06f4d2aee77173d73708a",
-      "scripts/check_wsl_ready.py": "cde4a2edd049ff0774ea850d99b81e2120ce2f696389e1007a63efc6d54b3224",
+      "scripts/check_wsl_ready.py": "91b6c034127b04a2afbdddeb76b04ffb946cb302ced4e9470a89f98e4a833ece",
       "data/mixed600-v1.json": "1afca686cfa0ea19322d9a3e97d0597871566a1d632729230d4fe2400b848798",
       "data/mixed600-v1-answers.json": "1fbee497440cdf82ff7fb827707f147f032f4feee4329e6e2bd787a91adc14bf"
     },
