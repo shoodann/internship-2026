@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Safe vLLM serialization",
+    "status": "PASS"
+  },
+  {
+    "name": "Linux/WSL Python 3.12 and venv",
+    "status": "PASS"
+  },
+  {
+    "name": "Git and Git LFS",
+    "status": "PASS"
+  },
+  {
+    "name": "Package versions",
+    "status": "PASS"
+  },
+  {
+    "name": "Dependency consistency",
+    "status": "PASS"
+  },
+  {
+    "name": "GPU driver and telemetry",
+    "status": "PASS"
+  },
+  {
+    "name": "CUDA/BF16 allocation and kernel",
+    "status": "PASS"
+  },
+  {
+    "name": "vLLM imports and embedding API",
+    "status": "PASS"
+  },
+  {
+    "name": "Pinned upstream code",
+    "status": "PASS"
+  },
+  {
+    "name": "Frozen dataset integrity",
+    "status": "PASS"
+  },
+  {
+    "name": "Published answer keys and exact question matching",
+    "status": "PASS"
+  },
+  {
+    "name": "Output storage and write access",
+    "status": "PASS"
+  },
+  {
+    "name": "Cached 4B model and real chat templates",
+    "status": "PASS"
+  },
+  {
+    "name": "CPU protocol/runtime regression tests",
+    "status": "PASS"
+  }
+]
